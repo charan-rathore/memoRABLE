@@ -617,7 +617,9 @@ export function NumberChapter() {
     vals.forEach((v, i) => {
       const t = EASE_OUT(span(p, 0.08 + i * 0.16, 0.5 + i * 0.16));
       if (bars.current[i]) bars.current[i]!.style.transform = `scaleX(${(v * t).toFixed(4)})`;
-      if (nums.current[i]) nums.current[i]!.style.opacity = (0.35 + 0.65 * EASE_OUT(span(p, 0.08 + i * 0.16, 0.3 + i * 0.16))).toFixed(3);
+      // Rest at 0.68, not 0.35: a dim number is still a claim, and at 88px a 35% ink-3
+      // reads 1.6:1 on the black stage. The fade stays, the unreadable floor goes.
+      if (nums.current[i]) nums.current[i]!.style.opacity = (0.68 + 0.32 * EASE_OUT(span(p, 0.08 + i * 0.16, 0.3 + i * 0.16))).toFixed(3);
     });
   });
   return (

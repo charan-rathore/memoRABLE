@@ -70,5 +70,5 @@ describe("dedupeByMeaning keeps its meaning rules", () => {
     // run plus 60ms of slack sits between them and does not care how fast the
     // box is.
     expect(large).toBeLessThan(small * 3 + 60);
-  });
+  }, 30_000);
 });

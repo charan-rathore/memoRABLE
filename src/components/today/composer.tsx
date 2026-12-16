@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
 import { detectKind, formatMs, highlight, KIND_LABEL, parseReplaces } from "./compose";
+import { DRAFT_KEY, readDraft, writeDraft, type Draft } from "./draft";
 import { Glyph } from "./glyph";
 
 const KINDS: EntryKind[] = ["worked", "learned", "decided", "task"];
@@ -29,6 +30,92 @@ export function Composer({
   const [sources, setSources] = useState<Array<{ id: string; name: string }>>([]);
   const [fileError, setFileError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // Unsaved text lives on this device too (draft.ts), so a reload or a
+  // navigation does not lose it. `kept` means the device copy matches the box.
+  const draft = useRef({ loaded: false, restoring: false, rev: 0, last: "" });
+  const [keep, setKeep] = useState<"kept" | "unavailable" | { newer: Draft }>("kept");
+  const textNow = useRef(text);
+  useEffect(() => { textNow.current = text; }, [text]);
+
+  useEffect(() => {
+    const d = readDraft();
+    const ref = draft.current;
+    ref.rev = d?.rev ?? 0;
+    ref.last = d?.text ?? "";
+    ref.restoring = Boolean(d?.text);
+    ref.loaded = !ref.restoring;
+    if (d?.text) setText(d.text);
+  }, []);
+
+  useEffect(() => {
+    const ref = draft.current;
+    if (ref.restoring) {
+      // Wait for the restored text to reach the box before writing again,
+      // or the empty first render would overwrite the draft it restores.
+      if (text === ref.last) { ref.restoring = false; ref.loaded = true; }
+      return;
+    }
+    if (!ref.loaded || text === ref.last) return;
+    const r = writeDraft(text, ref.rev);
+    if (r.ok) { ref.rev = r.rev; ref.last = text; setKeep("kept"); }
+    else setKeep(r.reason === "newer" ? { newer: r.newer } : "unavailable");
+  }, [text]);
+
+  // Another tab changed the draft. Follow it unless this tab has edits of its own.
+  useEffect(() => {
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key !== DRAFT_KEY) return;
+      const d = readDraft();
+      const ref = draft.current;
+      if (!d || d.rev <= ref.rev) return;
+      if (textNow.current !== ref.last) { setKeep({ newer: d }); return; }
+      ref.rev = d.rev;
+      ref.last = d.text;
+      setText(d.text);
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
+  // Leaving is only worth a warning when the text exists nowhere else.
+  const unsafe = text.trim() !== "" && keep !== "kept";
+  useEffect(() => {
+    if (!unsafe) return;
+    const onLeave = (ev: BeforeUnloadEvent) => { ev.preventDefault(); ev.returnValue = ""; };
+    window.addEventListener("beforeunload", onLeave);
+    return () => window.removeEventListener("beforeunload", onLeave);
+  }, [unsafe]);
+
+  /**
+   * Clear the box and the stored draft, but only the revision this tab saved:
+   * if another tab's draft took over while the save was in flight, that text
+   * is not ours to clear, so leave the box and the device copy alone.
+   * Returns whether the box was cleared. Escape clears whatever is there.
+   */
+  function clearDraft(submittedRev?: number): boolean {
+    const ref = draft.current;
+    if (submittedRev !== undefined && ref.rev !== submittedRev) return false;
+    const r = writeDraft("", ref.rev);
+    if (r.ok) ref.rev = r.rev;
+    else if (r.reason === "newer") return false;
+    ref.last = "";
+    setKeep("kept");
+    return true;
+  }
+
+  function resolveConflict(choice: "theirs" | "mine") {
+    if (typeof keep !== "object") return;
+    const ref = draft.current;
+    if (choice === "theirs") {
+      ref.rev = keep.newer.rev; ref.last = keep.newer.text;
+      setText(keep.newer.text);
+      setKeep("kept");
+      return;
+    }
+    const r = writeDraft(text, ref.rev, { force: true });
+    if (r.ok) { ref.rev = r.rev; ref.last = text; setKeep("kept"); } else setKeep("unavailable");
+  }
 
   useEffect(() => {
     if (!prefill) return;
@@ -66,9 +153,12 @@ export function Composer({
   async function save() {
     const body = text.trim();
     if (!body) return;
+    // Remember which revision we are saving before the await: another tab's
+    // draft may land in this one while the save is in flight.
+    const submittedRev = draft.current.rev;
     const e = await run((en) => en.record({ kind, text: body, sourceIds: sources.map((s) => s.id), ...(replaceTarget ? { supersedes: replaceTarget.id } : {}) }));
     if (!e) return;
-    setText(""); setPicked(null); setSources([]);
+    if (clearDraft(submittedRev)) { setText(""); setPicked(null); setSources([]); }
     onSaved(`Saved as ${KIND_LABEL[e.kind].toLowerCase()} #${e.handle}${replaceTarget ? `, replacing #${replaceTarget.handle}` : ""}`, e.id);
   }
 
@@ -119,7 +209,7 @@ export function Composer({
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void save(); }
             if (e.altKey && /^[1-4]$/.test(e.key)) { e.preventDefault(); setPicked(KINDS[Number(e.key) - 1]!); }
-            if (e.key === "Escape" && text) { e.preventDefault(); setText(""); setPicked(null); }
+            if (e.key === "Escape" && text) { e.preventDefault(); clearDraft(); setText(""); setPicked(null); }
           }}
         />
         <div className="td-input-bar">
@@ -141,6 +231,16 @@ export function Composer({
         </div>
       </div>
       {fileError && <p className="td-error" role="alert">{fileError}</p>}
+      {typeof keep === "object" && (
+        <div className="td-error" role="alert">
+          This draft changed in another tab. Your text here is not kept until you choose.{" "}
+          <button type="button" className="td-ghost" onClick={() => resolveConflict("theirs")}>Use the other tab&apos;s</button>{" "}
+          <button type="button" className="td-ghost" onClick={() => resolveConflict("mine")}>Keep this one</button>
+        </div>
+      )}
+      {keep === "unavailable" && text.trim() !== "" && (
+        <p className="td-error" role="status">This browser won&apos;t keep a draft. Save the entry before you leave.</p>
+      )}
 
       {related && related.hits.length > 0 && (
         <div className="td-related" aria-live="polite">

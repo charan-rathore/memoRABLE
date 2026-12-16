@@ -1,0 +1,62 @@
+/**
+ * The Today composer's unsaved text, kept on this device so a reload, a
+ * navigation or a crash does not lose it.
+ *
+ * Several tabs share one slot. Each write carries a revision, and a tab may
+ * only write over the revision it last read or wrote (compare-and-set). A tab
+ * that slept through another tab's edit therefore cannot save its stale copy
+ * over the newer one: the write is refused and the tab is told.
+ */
+
+export const DRAFT_KEY = "memorable.today.draft";
+
+export type Draft = { text: string; rev: number; at: number };
+
+type Slot = Pick<Storage, "getItem" | "setItem">;
+
+function slot(): Slot | null {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage;
+  } catch {
+    return null; // storage disabled: reading the property itself throws
+  }
+}
+
+export function readDraft(key = DRAFT_KEY, s: Slot | null = slot()): Draft | null {
+  try {
+    const raw = s?.getItem(key);
+    if (!raw) return null;
+    const d = JSON.parse(raw) as Partial<Draft>;
+    if (typeof d.text !== "string" || typeof d.rev !== "number") return null;
+    return { text: d.text, rev: d.rev, at: typeof d.at === "number" ? d.at : 0 };
+  } catch {
+    return null;
+  }
+}
+
+export type WriteResult =
+  | { ok: true; rev: number }
+  | { ok: false; reason: "newer"; newer: Draft }
+  | { ok: false; reason: "unavailable" };
+
+/**
+ * Write `text` if the stored draft is still at `baseRev`. An empty `text`
+ * clears the draft, under the same rule. `force` writes over a newer revision
+ * and is only for when the person has chosen to keep this tab's copy.
+ */
+export function writeDraft(text: string, baseRev: number, opts: { key?: string; force?: boolean; now?: number } = {}, s: Slot | null = slot()): WriteResult {
+  const key = opts.key ?? DRAFT_KEY;
+  if (!s) return { ok: false, reason: "unavailable" };
+  const current = readDraft(key, s);
+  const currentRev = current?.rev ?? 0;
+  if (!opts.force && currentRev > baseRev) return { ok: false, reason: "newer", newer: current! };
+  const rev = Math.max(currentRev, baseRev) + 1;
+  try {
+    // A cleared draft is kept as an empty revision, not removed: revisions
+    // only grow, so a stale tab can never count up to a newer one's number.
+    s.setItem(key, JSON.stringify({ text: text.trim() === "" ? "" : text, rev, at: opts.now ?? Date.now() } satisfies Draft));
+    return { ok: true, rev };
+  } catch {
+    return { ok: false, reason: "unavailable" };
+  }
+}

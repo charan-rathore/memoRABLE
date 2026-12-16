@@ -41,14 +41,34 @@ describe("dedupeByMeaning keeps its meaning rules", () => {
     expect(ms).toBeLessThan(3000);
   });
 
-  it("imports a header-heavy document within its performance budget", () => {
+  it("imports a header-heavy document without going quadratic", () => {
     // dropContainedPhrases re-tokenized every kept concept per comparison.
-    const doc = Array.from({ length: 4000 }, (_, i) => `# H${i}\ntext ${i}`).join("\n");
-    const t0 = performance.now();
-    const r = importSource({ raw: doc, label: "header-perf" });
-    const ms = performance.now() - t0;
-    expect(r.ok).toBe(true);
-    // Base: ~3.5s here (quadratic). Fixed: ~0.55s. Budget 2s splits them.
-    expect(ms).toBeLessThan(2000);
+    //
+    // A wall-clock budget measured the box, not the code: this test failed at
+    // 2.7s under the parallel suite while passing in 0.5s alone, and two
+    // commits back it failed the same way. What it should pin is the growth.
+    // The quadratic version took about four times as long for twice the lines;
+    // the fixed one stays near linear. Each size is the fastest of three runs,
+    // so a busy machine can delay a run without inflating the number, and the
+    // ratio is what gets asserted. The absolute budget lives in
+    // tests/bench/dedupe-scale.bench.ts, which `npm test` does not run.
+    const docOf = (lines: number) =>
+      Array.from({ length: lines }, (_, i) => `# H${i}\ntext ${i}`).join("\n");
+    const fastestImport = (raw: string) => {
+      let best = Number.POSITIVE_INFINITY;
+      for (let run = 0; run < 3; run += 1) {
+        const t0 = performance.now();
+        const r = importSource({ raw, label: "header-scale" });
+        best = Math.min(best, performance.now() - t0);
+        expect(r.ok).toBe(true);
+      }
+      return best;
+    };
+    const small = fastestImport(docOf(2000));
+    const large = fastestImport(docOf(4000));
+    // Linear doubles (~2x), quadratic quadruples (~4x). Three times the small
+    // run plus 60ms of slack sits between them and does not care how fast the
+    // box is.
+    expect(large).toBeLessThan(small * 3 + 60);
   });
 });

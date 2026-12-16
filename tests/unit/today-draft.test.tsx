@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, within } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Composer } from "@/components/today/composer";
@@ -21,8 +21,10 @@ async function mount(e: DailyEngine) {
   const onSaved = vi.fn();
   const view = render(<Composer engine={e} rev={0} run={run} onSaved={onSaved} inputRef={inputRef} />);
   await act(async () => {});
-  const box = () => view.getByRole("textbox", { name: "Entry text" }) as HTMLTextAreaElement;
-  return { view, box, onSaved };
+  // Each mounted composer stands for one browser tab; query inside it only.
+  const tab = within(view.container);
+  const box = () => tab.getByRole("textbox", { name: "Entry text" }) as HTMLTextAreaElement;
+  return { view, tab, box, onSaved };
 }
 
 function type(el: HTMLTextAreaElement, value: string) {
@@ -53,7 +55,7 @@ describe("Today composer draft", () => {
     const e = await engine();
     const first = await mount(e);
     type(first.box(), "Shipped the importer");
-    await act(async () => { fireEvent.click(first.view.getByRole("button", { name: /save/i })); });
+    await act(async () => { fireEvent.click(first.tab.getByRole("button", { name: /save/i })); });
     expect(first.onSaved).toHaveBeenCalled();
     first.view.unmount();
 
@@ -81,7 +83,7 @@ describe("Today composer draft", () => {
     // The old tab never heard about that edit and now types over its own copy.
     type(oldTab.box(), "Stale copy");
 
-    expect(screen.getByRole("alert")).toHaveTextContent(/another tab/i);
+    expect(oldTab.tab.getByRole("alert")).toHaveTextContent(/another tab/i);
     oldTab.view.unmount();
     newTab.view.unmount();
 

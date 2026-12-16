@@ -8,7 +8,7 @@ Write down what you worked on, learned and decided. Find it again when it matter
 
 **For** engineers and small teams who make decisions in code every day and lose the reasons a few weeks later.
 
-![The live memoRABLE site. Desktop: searching the sample memory for "why did we stop using Redis?" shows the current decision (Edge Config instead of Redis) first, and the older Redis decision struck through and marked "Replaced by a newer decision". Phone: the first screen, "Your work, remembered."](docs/images/desktop-and-phone.jpg)
+![The live memoRABLE site: a desktop search for a past decision, and the phone's first screen](docs/images/desktop-and-phone.jpg)
 
 ![How a note becomes memory: 1 write, 2 append to an event log, 3 replay into a projection, 4 search, 5 suggest the next task, 6 resurface decisions before their reasons fade, 7 look back to any date, 8 ask whether a decision still holds; A GitHub issues sync in the browser, B an optional on-device embedding model, C documents become source-linked briefs](docs/images/architecture.png)
 

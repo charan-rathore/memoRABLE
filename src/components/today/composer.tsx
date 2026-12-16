@@ -29,6 +29,7 @@ export function Composer({
   const [picked, setPicked] = useState<EntryKind | null>(null);
   const [sources, setSources] = useState<Array<{ id: string; name: string }>>([]);
   const [fileError, setFileError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   // Unsaved text lives on this device too (draft.ts), so a reload or a
@@ -92,11 +93,13 @@ export function Composer({
    * if another tab's draft took over while the save was in flight, that text
    * is not ours to clear, so leave the box and the device copy alone.
    * Returns whether the box was cleared. Escape clears whatever is there.
+   * `saved` names the text being committed, so a stale tab can tell that this
+   * draft was saved rather than thrown away.
    */
-  function clearDraft(submittedRev?: number): boolean {
+  function clearDraft(submittedRev?: number, saved?: string): boolean {
     const ref = draft.current;
     if (submittedRev !== undefined && ref.rev !== submittedRev) return false;
-    const r = writeDraft("", ref.rev);
+    const r = writeDraft("", ref.rev, saved ? { saved } : {});
     if (r.ok) ref.rev = r.rev;
     else if (r.reason === "newer") return false;
     ref.last = "";
@@ -156,9 +159,19 @@ export function Composer({
     // Remember which revision we are saving before the await: another tab's
     // draft may land in this one while the save is in flight.
     const submittedRev = draft.current.rev;
+    // Another tab may already have saved this exact text while this one was
+    // behind. Recording it again would put the same entry in twice.
+    const device = readDraft();
+    if (device && device.rev > submittedRev && device.text === "" && device.saved === body) {
+      draft.current.rev = device.rev;
+      draft.current.last = "";
+      setText(""); setPicked(null); setSources([]);
+      setNotice("Already saved in another tab. Nothing was recorded here.");
+      return;
+    }
     const e = await run((en) => en.record({ kind, text: body, sourceIds: sources.map((s) => s.id), ...(replaceTarget ? { supersedes: replaceTarget.id } : {}) }));
     if (!e) return;
-    if (clearDraft(submittedRev)) { setText(""); setPicked(null); setSources([]); }
+    if (clearDraft(submittedRev, body)) { setText(""); setPicked(null); setSources([]); }
     onSaved(`Saved as ${KIND_LABEL[e.kind].toLowerCase()} #${e.handle}${replaceTarget ? `, replacing #${replaceTarget.handle}` : ""}`, e.id);
   }
 
@@ -205,7 +218,7 @@ export function Composer({
           rows={1}
           placeholder="What did you work on, learn or decide?"
           aria-label="Entry text"
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => { setNotice(null); setText(e.target.value); }}
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); void save(); }
             if (e.altKey && /^[1-4]$/.test(e.key)) { e.preventDefault(); setPicked(KINDS[Number(e.key) - 1]!); }
@@ -231,6 +244,7 @@ export function Composer({
         </div>
       </div>
       {fileError && <p className="td-error" role="alert">{fileError}</p>}
+      {notice && <p className="td-error" role="status">{notice}</p>}
       {typeof keep === "object" && (
         <div className="td-error" role="alert">
           This draft changed in another tab. Your text here is not kept until you choose.{" "}

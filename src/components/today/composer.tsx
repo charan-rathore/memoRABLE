@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
 import { detectKind, formatMs, highlight, KIND_LABEL, parseReplaces } from "./compose";
-import { DRAFT_KEY, readDraft, writeDraft, type Draft } from "./draft";
+import { DRAFT_KEY, draftId, readDraft, writeDraft, type Draft } from "./draft";
 import { Glyph } from "./glyph";
 
 const KINDS: EntryKind[] = ["worked", "learned", "decided", "task"];
@@ -93,8 +93,8 @@ export function Composer({
    * if another tab's draft took over while the save was in flight, that text
    * is not ours to clear, so leave the box and the device copy alone.
    * Returns whether the box was cleared. Escape clears whatever is there.
-   * `saved` names the text being committed, so a stale tab can tell that this
-   * draft was saved rather than thrown away.
+   * `saved` fingerprints the entry being committed, so a stale tab can tell
+   * that this draft was saved rather than thrown away.
    */
   function clearDraft(submittedRev?: number, saved?: string): boolean {
     const ref = draft.current;
@@ -162,7 +162,7 @@ export function Composer({
     // Another tab may already have saved this exact text while this one was
     // behind. Recording it again would put the same entry in twice.
     const device = readDraft();
-    if (device && device.rev > submittedRev && device.text === "" && device.saved === body) {
+    if (device && device.rev > submittedRev && device.text === "" && device.saved === draftId(kind, body, sources.map((s) => s.id))) {
       draft.current.rev = device.rev;
       draft.current.last = "";
       setText(""); setPicked(null); setSources([]);
@@ -171,7 +171,7 @@ export function Composer({
     }
     const e = await run((en) => en.record({ kind, text: body, sourceIds: sources.map((s) => s.id), ...(replaceTarget ? { supersedes: replaceTarget.id } : {}) }));
     if (!e) return;
-    if (clearDraft(submittedRev, body)) { setText(""); setPicked(null); setSources([]); }
+    if (clearDraft(submittedRev, draftId(kind, body, sources.map((s) => s.id)))) { setText(""); setPicked(null); setSources([]); }
     onSaved(`Saved as ${KIND_LABEL[e.kind].toLowerCase()} #${e.handle}${replaceTarget ? `, replacing #${replaceTarget.handle}` : ""}`, e.id);
   }
 

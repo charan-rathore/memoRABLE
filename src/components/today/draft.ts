@@ -34,6 +34,22 @@ export function readDraft(key = DRAFT_KEY, s: Slot | null = slot()): Draft | nul
   }
 }
 
+/**
+ * A short, stable fingerprint of one submitted entry: kind, text and the
+ * sources attached to it. Two tabs that mean the same entry agree on this;
+ * the same text filed under a different kind or with different sources does
+ * not, so it is not mistaken for a duplicate.
+ */
+export function draftId(kind: string, text: string, sourceIds: string[] = []): string {
+  const input = `${kind}\u0000${text}\u0000${sourceIds.join("\u0001")}`;
+  let h = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
 export type WriteResult =
   | { ok: true; rev: number }
   | { ok: false; reason: "newer"; newer: Draft }
@@ -43,8 +59,10 @@ export type WriteResult =
  * Write `text` if the stored draft is still at `baseRev`. An empty `text`
  * clears the draft, under the same rule. `force` writes over a newer revision
  * and is only for when the person has chosen to keep this tab's copy.
- * `saved` records the text a clear committed, so another tab holding that same
- * text can tell it was already saved rather than save it a second time.
+ * `saved` records a fingerprint of the entry a clear committed, so another tab
+ * holding that same entry can tell it was already saved rather than save it a
+ * second time. It is a fingerprint, not the text: the slot must not keep a copy
+ * of an entry the person may later delete.
  */
 export function writeDraft(text: string, baseRev: number, opts: { key?: string; force?: boolean; now?: number; saved?: string } = {}, s: Slot | null = slot()): WriteResult {
   const key = opts.key ?? DRAFT_KEY;

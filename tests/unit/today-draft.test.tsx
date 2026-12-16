@@ -3,6 +3,7 @@ import { act, fireEvent, render, within } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Composer } from "@/components/today/composer";
+import { DRAFT_KEY, readDraft } from "@/components/today/draft";
 import { DailyEngine } from "@/daily/engine";
 import { MemoryStore } from "@/daily/store";
 
@@ -15,8 +16,10 @@ async function engine() {
   return DailyEngine.open({ workspaceId: "w", store: new MemoryStore(), now: () => new Date("2026-12-16T09:00:00Z"), deviceId: "t" });
 }
 
-async function mount(e: DailyEngine) {
-  const run = async <T,>(fn: (x: DailyEngine) => Promise<T> | T) => fn(e);
+type Run = <T>(fn: (x: DailyEngine) => Promise<T> | T) => Promise<T | undefined>;
+
+async function mount(e: DailyEngine, runOverride?: Run) {
+  const run: Run = runOverride ?? (async <T,>(fn: (x: DailyEngine) => Promise<T> | T) => fn(e));
   const inputRef = createRef<HTMLTextAreaElement>();
   const onSaved = vi.fn();
   const view = render(<Composer engine={e} rev={0} run={run} onSaved={onSaved} inputRef={inputRef} />);
@@ -89,6 +92,30 @@ describe("Today composer draft", () => {
 
     const reopened = await mount(e);
     expect(reopened.box().value).toBe("The newer draft, written in the second tab");
+  });
+
+  it("leaves a newer draft alone when another tab writes it mid-save", async () => {
+    const e = await engine();
+    let release!: () => void;
+    const gate = new Promise<void>((r) => { release = r; });
+    // The save hangs until we let it finish, so another tab can write first.
+    const tab = await mount(e, <T,>(fn: (x: DailyEngine) => Promise<T> | T) => gate.then(() => fn(e)));
+    type(tab.box(), "Saved from this tab");
+
+    await act(async () => { fireEvent.click(tab.tab.getByRole("button", { name: /save/i })); });
+
+    await act(async () => {
+      const before = readDraft();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({ text: "Written in the other tab", rev: (before?.rev ?? 0) + 1, at: 0 }));
+      window.dispatchEvent(new StorageEvent("storage", { key: DRAFT_KEY }));
+    });
+    expect(tab.box().value).toBe("Written in the other tab");
+
+    await act(async () => { release(); });
+
+    expect(tab.onSaved).toHaveBeenCalled();
+    expect(readDraft()?.text).toBe("Written in the other tab");
+    expect(tab.box().value).toBe("Written in the other tab");
   });
 
   it("warns before leaving when the draft could not be kept", async () => {

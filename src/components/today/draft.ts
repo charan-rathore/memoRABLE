@@ -51,12 +51,21 @@ export function writeDraft(text: string, baseRev: number, opts: { key?: string; 
   const currentRev = current?.rev ?? 0;
   if (!opts.force && currentRev > baseRev) return { ok: false, reason: "newer", newer: current! };
   const rev = Math.max(currentRev, baseRev) + 1;
+  const stored = text.trim() === "" ? "" : text;
   try {
     // A cleared draft is kept as an empty revision, not removed: revisions
     // only grow, so a stale tab can never count up to a newer one's number.
-    s.setItem(key, JSON.stringify({ text: text.trim() === "" ? "" : text, rev, at: opts.now ?? Date.now() } satisfies Draft));
-    return { ok: true, rev };
+    s.setItem(key, JSON.stringify({ text: stored, rev, at: opts.now ?? Date.now() } satisfies Draft));
   } catch {
     return { ok: false, reason: "unavailable" };
   }
+  // Read it back. Two tabs can pass the check above at the same revision and
+  // both write; the loser would otherwise believe its text was kept while the
+  // other tab's write is what is stored. Reporting that as a conflict turns a
+  // silent loss into the same "another tab changed this" choice as any other.
+  const after = readDraft(key, s);
+  if (after && after.rev === rev && after.text !== stored) {
+    return { ok: false, reason: "newer", newer: after };
+  }
+  return { ok: true, rev };
 }

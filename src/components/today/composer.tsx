@@ -87,13 +87,21 @@ export function Composer({
     return () => window.removeEventListener("beforeunload", onLeave);
   }, [unsafe]);
 
-  /** Clear the box and, unless another tab has moved on, the stored draft. */
-  function clearDraft() {
+  /**
+   * Clear the box and the stored draft, but only the revision this tab saved:
+   * if another tab's draft took over while the save was in flight, that text
+   * is not ours to clear, so leave the box and the device copy alone.
+   * Returns whether the box was cleared. Escape clears whatever is there.
+   */
+  function clearDraft(submittedRev?: number): boolean {
     const ref = draft.current;
+    if (submittedRev !== undefined && ref.rev !== submittedRev) return false;
     const r = writeDraft("", ref.rev);
     if (r.ok) ref.rev = r.rev;
+    else if (r.reason === "newer") return false;
     ref.last = "";
     setKeep("kept");
+    return true;
   }
 
   function resolveConflict(choice: "theirs" | "mine") {
@@ -145,10 +153,12 @@ export function Composer({
   async function save() {
     const body = text.trim();
     if (!body) return;
+    // Remember which revision we are saving before the await: another tab's
+    // draft may land in this one while the save is in flight.
+    const submittedRev = draft.current.rev;
     const e = await run((en) => en.record({ kind, text: body, sourceIds: sources.map((s) => s.id), ...(replaceTarget ? { supersedes: replaceTarget.id } : {}) }));
     if (!e) return;
-    clearDraft();
-    setText(""); setPicked(null); setSources([]);
+    if (clearDraft(submittedRev)) { setText(""); setPicked(null); setSources([]); }
     onSaved(`Saved as ${KIND_LABEL[e.kind].toLowerCase()} #${e.handle}${replaceTarget ? `, replacing #${replaceTarget.handle}` : ""}`, e.id);
   }
 

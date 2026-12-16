@@ -118,6 +118,51 @@ describe("Today composer draft", () => {
     expect(tab.box().value).toBe("Written in the other tab");
   });
 
+  it("does not record a second entry when another tab already saved the draft", async () => {
+    const e = await engine();
+    const first = await mount(e);
+    const second = await mount(e);
+    // Both tabs end up holding the same text, and the second is told it is behind.
+    type(first.box(), "Shipped the importer");
+    type(second.box(), "Shipped the importer");
+    expect(second.tab.getByRole("alert")).toHaveTextContent(/another tab/i);
+
+    await act(async () => { fireEvent.click(first.tab.getByRole("button", { name: /save/i })); });
+    expect(first.onSaved).toHaveBeenCalled();
+
+    // The second tab saves its stale copy anyway: it must not land twice.
+    await act(async () => { fireEvent.click(second.tab.getByRole("button", { name: /save/i })); });
+
+    expect(e.timeline(20).filter((x) => x.text === "Shipped the importer")).toHaveLength(1);
+    expect(second.box().value).toBe("");
+    expect(second.tab.getByRole("status")).toHaveTextContent(/already saved/i);
+  });
+
+  it("records the same text filed under a different kind", async () => {
+    const e = await engine();
+    const first = await mount(e);
+    const second = await mount(e);
+    type(first.box(), "Shipped the importer");
+    type(second.box(), "Shipped the importer");
+    await act(async () => { fireEvent.click(first.tab.getByRole("button", { name: /save/i })); });
+
+    // Same words, but this tab is filing a different kind: not the same entry.
+    fireEvent.click(second.tab.getByRole("radio", { name: "Learned" }));
+    await act(async () => { fireEvent.click(second.tab.getByRole("button", { name: /save/i })); });
+
+    const entries = e.timeline(20).filter((x) => x.text === "Shipped the importer");
+    expect(entries.map((x) => x.kind).sort()).toEqual(["learned", "worked"]);
+  });
+
+  it("keeps no copy of the entry text in the draft slot once it is saved", async () => {
+    const e = await engine();
+    const tab = await mount(e);
+    type(tab.box(), "Something I would rather not leave behind");
+    await act(async () => { fireEvent.click(tab.tab.getByRole("button", { name: /save/i })); });
+    expect(tab.onSaved).toHaveBeenCalled();
+    expect(localStorage.getItem(DRAFT_KEY) ?? "").not.toContain("leave behind");
+  });
+
   it("warns before leaving when the draft could not be kept", async () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new DOMException("blocked", "SecurityError"); });
     const e = await engine();

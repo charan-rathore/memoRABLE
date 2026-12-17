@@ -559,7 +559,9 @@ function trendOf(text: string): "up" | "flat" | "down" | undefined {
   const lower = text.toLowerCase();
   if (/(^|\s)(up|grew|growth|increase|increased|▲|\+)/.test(lower)) return "up";
   if (/(^|\s)(down|fell|decline|declined|decrease|decreased|▼|-\d)/.test(lower)) return "down";
-  if (/(^|\s)(flat|steady|unchanged|→|holds?)\b/.test(lower)) return "flat";
+  // The arrow is not a word character, so it cannot sit inside a group
+  // anchored with \b: "₹4.2M →" would never match. It gets its own branch.
+  if (/(^|\s)(flat|steady|unchanged|holds?)\b|(^|\s)→/.test(lower)) return "flat";
   return undefined;
 }
 

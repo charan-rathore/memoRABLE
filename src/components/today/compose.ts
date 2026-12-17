@@ -6,7 +6,7 @@ export function detectKind(text: string): EntryKind | null {
   const t = text.trimStart().toLowerCase();
   if (/^(decided|decision|approved|agreed|going with|we will|we'll|propose|proposal|should we|open question)\b/.test(t)) return "decided";
   if (/^(learned|learnt|til\b|noticed|found that|turns out)/.test(t)) return "learned";
-  if (/^(todo|to do|task|next:|need to|follow up|remember to)\b/.test(t)) return "task";
+  if (/^(?:(?:todo|to do|task|need to|follow up|remember to)\b|next:)/.test(t)) return "task";
   if (/^(worked on|built|fixed|shipped|wrote|refactored|profiled|did)\b/.test(t)) return "worked";
   return null;
 }

@@ -12,6 +12,11 @@ describe("today composer helpers", () => {
     expect(detectKind("embeddings in sqlite")).toBeNull();
   });
 
+  it("treats a line that starts with next: as a task", () => {
+    expect(detectKind("next: rotate the secret")).toBe("task");
+    expect(detectKind("Next: rotate")).toBe("task");
+  });
+
   it("parses an explicit replacement handle", () => {
     expect(parseReplaces("Decided SQLite. Replaces #A1b2C3")).toBe("a1b2c3");
     expect(parseReplaces("supersedes #abc")).toBeNull();

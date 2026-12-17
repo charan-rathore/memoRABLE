@@ -184,6 +184,15 @@ node scripts/codegraph.mjs . docs/codegraph   # regenerate the code graph
 - "Look back" uses the time something was *recorded*. Validity stated in the text ("from Q3 onward") isn't modelled.
 - Deletion removes local text and derived state. It doesn't erase GitHub content, backups or other devices.
 
+## More
+
+- [docs/architecture/DAILY_SYSTEM.md](docs/architecture/DAILY_SYSTEM.md): how the daily system works, loop by loop.
+- [docs/adr/002-daily-memory-engine.md](docs/adr/002-daily-memory-engine.md): why the memory is an append-only event log.
+- [docs/search/ARCHITECTURE.md](docs/search/ARCHITECTURE.md): the search arms, the benchmark method and every result, including the ones that lost.
+- [docs/why-memory.md](docs/why-memory.md): why a document is the start of memory, not the end.
+- [docs/design-principles.md](docs/design-principles.md): the interface's design rules and where they are encoded.
+- [docs/semantic-json-v2.md](docs/semantic-json-v2.md): the import format and how versions 1 and 2 differ.
+
 ## License
 
 MIT — © 2026 Charan Rathore. See [LICENSE](LICENSE).

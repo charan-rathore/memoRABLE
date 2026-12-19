@@ -447,8 +447,6 @@ export const documentArchetypeInfoSchema = z
   })
   .strict();
 
-export type DocumentArchetypeInfo = z.infer<typeof documentArchetypeInfoSchema>;
-
 /**
  * The strict JSON import format. A discriminated union on `kind` validates
  * each payload against exactly its own schema, so malformed fields produce

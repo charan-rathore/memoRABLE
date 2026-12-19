@@ -1,14 +1,22 @@
-# memoRABLE
+<h1 align="center">memo<b>RABLE</b></h1>
 
-**Engineering memory that knows when it's out of date.**
+<p align="center">
+  <b>Your work, remembered: a daily log for engineers that knows when it's out of date.</b><br>
+  Write a line when you fix, learn or decide something. Find it next month, next to your repos' issues.<br>
+  Before you forget <i>why</i> a decision holds, it comes back and asks whether it still does.
+</p>
 
-Write down what you worked on, learned and decided. Find it again when it matters. Before you forget *why* a decision holds, it comes back and asks whether it still does. It runs in your browser with no server and no model in the loop.
+<p align="center">
+  <a href="https://memo-rable.vercel.app/#workspace"><b>Open the live workspace</b></a> ·
+  <a href="#search-measured-on-real-duplicate-issues">Search evals</a> ·
+  <a href="https://memo-rable.vercel.app/#try">Sample memory</a> ·
+  <a href="docs/architecture/DAILY_SYSTEM.md">Architecture</a> ·
+  <a href="#honest-limits">Limits</a>
+</p>
 
-[**Try the live workspace**](https://memo-rable.vercel.app/#workspace) · [Real search demo](https://memo-rable.vercel.app/#proof) · [Sample brief](https://memo-rable.vercel.app/#briefs) · [Daily system architecture](docs/architecture/DAILY_SYSTEM.md) · [Code graph](docs/codegraph/README.md)
+**For** engineers and small teams who make decisions in code every day and lose the reasons a few weeks later. It runs in your browser: no account, no server copy, and no model in the loop unless you turn on on-device semantic search.
 
-**For** engineers and small teams who make decisions in code every day and lose the reasons a few weeks later.
-
-![The live memoRABLE site: a desktop search for a past decision, and the phone's first screen](docs/images/desktop-and-phone.jpg)
+![The live memoRABLE site on a desktop, "Your work, remembered.", and the Today workspace on a phone: the composer and a recall search answering in 0.04 ms.](docs/images/landing-and-today.jpg)
 
 ![How a note becomes memory: 1 write, 2 append to an event log, 3 replay into a projection, 4 search, 5 suggest the next task, 6 resurface decisions before their reasons fade, 7 look back to any date, 8 ask whether a decision still holds; A GitHub issues sync in the browser, B an optional on-device embedding model, C documents become source-linked briefs](docs/images/architecture.png)
 
@@ -29,7 +37,7 @@ So memoRABLE treats memory as something that **decays and must be maintained**, 
 
 | Loop | What happens | How |
 |---|---|---|
-| **Capture** | Write a note, link earlier entries with `#handle`, or replace a decision outright | Append-only events in IndexedDB; delete redacts stored text ([`engine.ts`](src/daily/engine.ts)) |
+| **Capture** | Write a note, link earlier entries with `#handle`, or replace a decision outright. A line starting with "Decided", "Learned" or "next:" is filed by kind. An unsaved draft survives reloads and navigation, and a second tab can't overwrite it with stale text | Append-only events in IndexedDB; delete redacts stored text ([`engine.ts`](src/daily/engine.ts)); the draft is versioned compare-and-set ([`draft.ts`](src/components/today/draft.ts)) |
 | **Recall** | Search notes plus connected GitHub issues and PRs | BM25F over title, body, labels and error signature, plus optional on-device `bge-small` vectors ([`src/search`](src/search/)) |
 | **Next** | One suggested task, with a readable reason for every point of its score | A deterministic planner, not a model ([`planner.ts`](src/daily/planner.ts)) |
 | **Still true?** | Decisions and lessons return when predicted recall drops below 90%: *Still holds* · *Not sure* · *Changed* | FSRS-5 memory model; *Changed* reopens the decision ([`fsrs.ts`](src/daily/fsrs.ts)) |
@@ -50,20 +58,27 @@ stateDiagram-v2
 
 ## Search, measured on real duplicate issues
 
-A frozen [benchmark](bench/search/) of **179 duplicate-issue queries** from VS Code and Next.js. Each query may only retrieve issues created before it, and the right answer is the earlier issue that maintainers linked.
+A frozen [benchmark](bench/search/) of **179 duplicate-issue queries** from VS Code and Next.js, built from GitHub's own duplicate links. Each query may only retrieve issues created before it, and the right answer is the earlier issue the maintainers linked. Every arm runs on the same 179 queries, so gains are paired: the interval is a bootstrap over queries, and an arm ships only if its interval against the current default clears zero.
 
-| Retrieval arm | Whole-issue Recall@10 | Title-only Recall@10 |
-| --- | ---: | ---: |
-| Plain BM25 | 72.6% | 88.3% |
-| Fielded BM25F | 83.2% | 88.3% |
-| bge-small-en-v1.5, quantized, dense | **96.6%** | 93.3% |
-| Hybrid weighted fusion (bge-small + keyword) | 95.0% | **91.6%** |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-gains-dark.svg">
+  <img alt="nDCG@10 gained over plain BM25 with 95% intervals on 179 duplicate issues. Whole issue text: fielded BM25F +0.090 [0.051, 0.133], checked in CI; bge-small on device +0.260 [0.204, 0.318], run in the search lab. Title only: fielded BM25F +0.023 [0.008, 0.040], checked in CI; hybrid bge-small + keyword +0.080 [0.053, 0.108], run in the search lab." src="docs/images/search-gains-light.svg">
+</picture>
 
-- **int8 vectors** lost no measurable ranking quality against float32 (nDCG@10 0.876 vs 0.877).
-- **Exact search was fast enough** on a 2,540-item exact scan, so no ANN index is used.
-- **Error fingerprints and the synonym lexicon** made no meaningful difference, and the [search architecture](docs/search/ARCHITECTURE.md) says so, with confidence intervals.
+| Retrieval arm (n = 179) | Whole issue: Recall@10 | nDCG@10 vs BM25, 95% interval | Title only: Recall@10 | nDCG@10 vs BM25, 95% interval |
+| --- | ---: | --- | ---: | --- |
+| Plain BM25 | 72.6% | baseline (0.617) | 88.3% | baseline (0.761) |
+| Fielded BM25F | 83.2% | +0.090 [0.051, 0.133] | 88.3% | +0.023 [0.008, 0.040] |
+| bge-small-en-v1.5, quantized, on device | **96.6%** | **+0.260 [0.204, 0.318]** | 93.3% | +0.065 |
+| Hybrid weighted fusion (bge-small + keyword) | 95.0% | +0.222 | **91.6%** | **+0.080 [0.053, 0.108]** |
 
-These are retrieval scores on this dataset, not answer correctness.
+**What CI enforces.** The keyword arms run on every change, and [`search-bench.test.ts`](tests/unit/search-bench.test.ts) fails the build if whole-issue Recall@10 drops under **0.80**, title-only under **0.86**, or p95 latency reaches **50 ms**. The semantic arms need a model download, so they run in the `search-lab` workflow; the full tables and per-repo breakdowns are in [docs/search/ARCHITECTURE.md](docs/search/ARCHITECTURE.md).
+
+**What didn't help, kept and reported:** error fingerprints and the developer synonym lexicon (+0.002 on short queries, an interval that includes zero). int8 vectors lost nothing measurable against float32 (nDCG@10 0.876 vs 0.877), and an exact scan of 2,540 vectors (p95 under 0.6 ms) was fast enough that no ANN index is used.
+
+These are retrieval scores on one dataset of two repositories, not answer correctness.
+
+![The live Today workspace on a desktop: the composer with Worked on, Learned, Decided and Task, recall answering "default retrieval" in 0.04 ms, and the Next, Still true? and Recall panels.](docs/images/workspace-desktop.jpg)
 
 ## Research behind it
 
@@ -168,6 +183,15 @@ node scripts/codegraph.mjs . docs/codegraph   # regenerate the code graph
 - The planner and the re-confirmation schedule are explicit rules and a published memory model, not neural reasoning.
 - "Look back" uses the time something was *recorded*. Validity stated in the text ("from Q3 onward") isn't modelled.
 - Deletion removes local text and derived state. It doesn't erase GitHub content, backups or other devices.
+
+## More
+
+- [docs/architecture/DAILY_SYSTEM.md](docs/architecture/DAILY_SYSTEM.md): how the daily system works, loop by loop.
+- [docs/adr/002-daily-memory-engine.md](docs/adr/002-daily-memory-engine.md): why the memory is an append-only event log.
+- [docs/search/ARCHITECTURE.md](docs/search/ARCHITECTURE.md): the search arms, the benchmark method and every result, including the ones that lost.
+- [docs/why-memory.md](docs/why-memory.md): why a document is the start of memory, not the end.
+- [docs/design-principles.md](docs/design-principles.md): the interface's design rules and where they are encoded.
+- [docs/semantic-json-v2.md](docs/semantic-json-v2.md): the import format and how versions 1 and 2 differ.
 
 ## License
 

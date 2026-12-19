@@ -122,13 +122,17 @@ export function Composer({
 
   useEffect(() => {
     if (!prefill) return;
-    setText(prefill.text);
+    // Never overwrite what's already typed: the template goes below it, and
+    // the selection lands on the template's placeholder either way.
+    const typed = textNow.current.replace(/\s+$/, "");
+    const offset = typed.trim() ? typed.length + 2 : 0;
+    setText(offset ? `${typed}\n\n${prefill.text}` : prefill.text);
     setPicked("decided");
     requestAnimationFrame(() => {
       const el = inputRef.current;
       if (!el) return;
       el.focus();
-      el.setSelectionRange(prefill.select[0], prefill.select[1]);
+      el.setSelectionRange(prefill.select[0] + offset, prefill.select[1] + offset);
     });
   }, [prefill, inputRef]);
 

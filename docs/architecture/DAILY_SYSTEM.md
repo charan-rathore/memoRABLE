@@ -6,7 +6,7 @@ This document describes the **implemented** daily-workspace pipeline. The separa
 
 1. A note is written in the [today composer](../../src/components/today/composer.tsx) and assigned a kind: worked, learned, decided or task.
 2. The [daily engine](../../src/daily/engine.ts) records the operation in an append-only event history. Storage is [IndexedDB](../../src/daily/idb-store.ts) on this browser, with explicit failure states when storage is denied.
-3. The [projection](../../src/daily/projection.ts) rebuilds the current view of entries. A decision is superseded **only through an explicit link**, not because another sentence sounds newer.
+3. The [projection](../../src/daily/projection.ts) rebuilds the current view of entries. A decision is superseded **only through an explicit link**, not because another sentence sounds newer. While a decision is being typed, [the clash check](../../src/daily/clash.ts) asks whether it replaces an earlier one it can't hold together with ([measured](../../bench/clash/README.md)); only a yes creates the link.
 4. [Recall](../../src/daily/recall.ts) searches an incrementally maintained local index; a changed note invalidates affected cached retrieval. Query results keep current decisions ahead of their explicitly superseded predecessors.
 5. [Planner](../../src/daily/planner.ts) ranks potential next actions by inspectable, deterministic rules. Accept, revise and skip produce new events.
 6. [Review](../../src/daily/review.ts) reports recorded work, timing measurements and local cache behavior—not model-generated guesses about productivity.

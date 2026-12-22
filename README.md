@@ -30,6 +30,10 @@ So memoRABLE treats memory as something that **decays and must be maintained**, 
 
 - **Every change is an event.** Revisions, status changes, replacements and deletions are appended, so any view can be rebuilt and audited.
 - **Replaced decisions are marked as replaced.** Recall demotes them and shows the replacement first.
+- **It notices when you contradict yourself.** Type "sessions move to Postgres" and it finds "store sessions in Redis" and asks whether this replaces it. On [144 decisions from public decision logs](bench/clash/README.md) it asked about the right earlier decision 6 times out of 10, and never wrongly said two decisions can't both be true.
+
+![Typing a decision that contradicts an earlier one: the composer shows the old decision and asks whether this replaces it](docs/images/clash.png)
+
 - **Decisions and lessons come back.** Each one carries a memory model, so it returns when you're likely to have forgotten the reasoning.
 - **You can ask what was in force on any date.** The log answers it directly.
 
@@ -180,6 +184,7 @@ node scripts/codegraph.mjs . docs/codegraph   # regenerate the code graph
 - The search benchmark covers two repositories and 179 queries. It isn't proof of quality on every personal notebook.
 - Everything is browser-local: no multi-device sync and no cloud backup. Clearing browser data removes it.
 - A GitHub token is held in browser storage unencrypted, so use a narrowly scoped one.
+- The clash check compares words, so a decision that comes back in completely different words is missed.
 - The planner and the re-confirmation schedule are explicit rules and a published memory model, not neural reasoning.
 - "Look back" uses the time something was *recorded*. Validity stated in the text ("from Q3 onward") isn't modelled.
 - Deletion removes local text and derived state. It doesn't erase GitHub content, backups or other devices.

@@ -8,6 +8,7 @@
  */
 import { DESIRED_RETENTION, dueOf, intervalDays, review } from "@/daily/fsrs";
 import type { Entry, WorkspaceState } from "@/daily/types";
+import { standing } from "@/daily/validity";
 
 const DAY = 86_400_000;
 const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
@@ -108,7 +109,7 @@ export function weekLetter(state: WorkspaceState, now: Date, opts: WeekOptions =
   const decided: LetterDecision[] = thisWeek
     .filter((e) => e.kind === "decided")
     .map((e) => {
-      const next = e.supersededBy ? byId.get(e.supersededBy) : undefined;
+      const next = e.supersededBy && standing(state, e, now).now === "replaced" ? byId.get(e.supersededBy) : undefined;
       return {
         handle: e.handle,
         text: clean(e.text),
@@ -120,7 +121,7 @@ export function weekLetter(state: WorkspaceState, now: Date, opts: WeekOptions =
   // The one most likely forgotten, across the whole log, not just this week.
   const due = live
     .filter((e): e is Entry & { memory: NonNullable<Entry["memory"]> } =>
-      !!e.memory && (e.kind === "decided" || e.kind === "learned") && !e.supersededBy && e.status !== "proposed" && e.status !== "unresolved")
+      !!e.memory && (e.kind === "decided" || e.kind === "learned") && !e.supersededBy && e.status !== "proposed" && e.status !== "unresolved" && standing(state, e, now).now !== "later")
     .map((e) => ({ e, d: dueOf(e.memory, now) }))
     .filter((x) => x.d.retrievability < DESIRED_RETENTION)
     .sort((a, b) => a.d.retrievability - b.d.retrievability || (a.e.id < b.e.id ? -1 : 1));

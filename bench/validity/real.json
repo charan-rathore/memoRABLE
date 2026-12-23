@@ -1,0 +1,997 @@
+{
+ "about": "Titles other people wrote on public GitHub issues, found by searching for date phrases on 23 December 2026. `from` and `until` were labelled by hand before the code was run on them: the first day it applies and the first day it no longer does. Null means the title sets no such date.",
+ "titles": [
+  {
+   "written": "2023-03-02",
+   "text": "Approach to Credential Revocation (hold until Q2, 2024)",
+   "from": null,
+   "until": "2024-04-01",
+   "url": "https://github.com/Open-Credentialing-Initiative/OCI-Change-Requests/issues/8",
+   "split": "dev"
+  },
+  {
+   "written": "2025-01-09",
+   "text": "Suspend auto-delete until end of March",
+   "from": null,
+   "until": "2025-04-01",
+   "url": "https://github.com/deardurham/dear-petition/issues/525",
+   "split": "dev"
+  },
+  {
+   "written": "2026-04-14",
+   "text": "Q2 release (1.38.0) delayed until 21st April",
+   "from": null,
+   "until": "2026-04-22",
+   "url": "https://github.com/envoyproxy/envoy/issues/44444",
+   "split": "dev"
+  },
+  {
+   "written": "2026-05-18",
+   "text": "Security patch release (Q2) delayed until 23rd June (expected)",
+   "from": null,
+   "until": "2026-06-24",
+   "url": "https://github.com/envoyproxy/envoy/issues/45117",
+   "split": "dev"
+  },
+  {
+   "written": "2026-08-20",
+   "text": "[Deprecation] Phase 1 — Selenium browser engine, supported until 1 March 2027",
+   "from": null,
+   "until": "2027-03-02",
+   "url": "https://github.com/Fortigi/OmadaWeb.PS/issues/50",
+   "split": "dev"
+  },
+  {
+   "written": "2026-09-28",
+   "text": "[CA] Page changed: Vital records fees (effective January 1, 2026)",
+   "from": "2026-01-01",
+   "until": null,
+   "url": "https://github.com/amaiaaguilar1-create/trans-nav/issues/17",
+   "split": "dev"
+  },
+  {
+   "written": "2026-10-21",
+   "text": "[Nebius NS-09] Package judge testing instructions and access through December 15",
+   "from": null,
+   "until": "2026-12-16",
+   "url": "https://github.com/isayahc/Real-Time-Video-Agents-Hack-NYC/issues/43",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-04",
+   "text": "🆕 PAI Partners — Valuation Intern | Paris | 6 Months | Starting January 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/Gatorlaligator-iu/vs2027/issues/17",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-10",
+   "text": "[MPWG Website members Update ] Oracle removal - Effective January 1st,  2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/microprofile/microprofile-marketing/issues/1158",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-19",
+   "text": "AcoustID lookups will require a user API key from January 1, 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/beetbox/beets/issues/7196",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-21",
+   "text": "Switch to Strava's new API base URL (from January 4, 2027)",
+   "from": "2027-01-04",
+   "until": null,
+   "url": "https://github.com/SaSteffen/RynkePoints/issues/420",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-23",
+   "text": "Track work through December 2026",
+   "from": null,
+   "until": "2027-01-01",
+   "url": "https://github.com/SaiDotFun/nibiru/issues/2950",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-26",
+   "text": "[RFC]: World Model Roadmap through December 18, 2026",
+   "from": null,
+   "until": "2026-12-19",
+   "url": "https://github.com/vllm-project/vllm-omni/issues/11195",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-25",
+   "text": "Approve January only from 1 January",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/sebastian-kostecki/household-treasurer/issues/298",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-29",
+   "text": "Build and assignment checklist: local setup through December 8 demo",
+   "from": null,
+   "until": "2026-12-09",
+   "url": "https://github.com/gen-ai-lab-f26/Academic-Weapon-Bot/issues/2",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-29",
+   "text": "CI admission trial through December 2: two PRs in full validation",
+   "from": null,
+   "until": "2026-12-03",
+   "url": "https://github.com/hubuum/hubuum/issues/708",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-01",
+   "text": "Extend the Fair Event integration fee waiver until 1 March 2027",
+   "from": null,
+   "until": "2027-03-02",
+   "url": "https://github.com/marcin-wosinek/fair-event-plugins/issues/2606",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-30",
+   "text": "To do until Friday",
+   "from": null,
+   "until": "2026-12-05",
+   "url": "https://github.com/sohail-baig/Netherlands-Railroad-Network/issues/1",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-02",
+   "text": "Seed /starty with batch 3: races from January to March 2027",
+   "from": "2027-01-01",
+   "until": "2027-04-01",
+   "url": "https://github.com/mrapp-pl/wydolni/issues/233",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-10",
+   "text": "Don't post playoff series until March",
+   "from": null,
+   "until": "2027-03-01",
+   "url": "https://github.com/pbulsink/HockeyModel/issues/114",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-11",
+   "text": "Require authenticated link submissions starting January 1, 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/Dauksza/ytboob/issues/33",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-11",
+   "text": "chore: pause dependency updates until March 2027",
+   "from": null,
+   "until": "2027-03-01",
+   "url": "https://github.com/xdelmo/Portfolio-minimal/issues/824",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-12",
+   "text": "Task: Review updated online banking service agreement effective January 25",
+   "from": "2027-01-25",
+   "until": null,
+   "url": "https://github.com/hurkin/ShipperXL-Issues/issues/95",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-13",
+   "text": "Project roadmap until end of January",
+   "from": null,
+   "until": "2027-02-01",
+   "url": "https://github.com/genhttp/genhttp-lambda/issues/275",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-17",
+   "text": "SpiritualTech interviews: one a month from January 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/nickumia/world/issues/217",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-20",
+   "text": "CKW: support dynamic feed-in tariff from January 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/evcc-io/evcc/issues/37335",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-20",
+   "text": "Waitlist odds: collect daily waitlist numbers from January 11, then measure",
+   "from": "2027-01-11",
+   "until": null,
+   "url": "https://github.com/Thomastienn/uofc3dcampus/issues/22",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-21",
+   "text": "[Windows] PostgreSQL 14 will be replaced with PostgreSQL 17 on Windows Server 2022 starting January 26, 2027",
+   "from": "2027-01-26",
+   "until": null,
+   "url": "https://github.com/actions/runner-images/issues/15566",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-22",
+   "text": "Show fireworks from January 1 to 10",
+   "from": "2027-01-01",
+   "until": "2027-01-11",
+   "url": "https://github.com/EltonRuhanii/portfolio/issues/25",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-08",
+   "text": "Direct commit to main added 149 Finder duplicates: PRs only until Friday",
+   "from": null,
+   "until": "2026-12-12",
+   "url": "https://github.com/kevintstephen/steward/issues/146",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-22",
+   "text": "Version: continuous build counter instead of daily (from January 2027)",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/mvanrijnen/RDCManagerX/issues/67",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-03",
+   "text": "Player proposals through December 3: monk tuning, balance, equipment, ships, lockers and QoL",
+   "from": null,
+   "until": "2026-12-04",
+   "url": "https://github.com/durissbs/Duris/issues/69",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-23",
+   "text": "IV index has no points for 2026-11-13 to 2026-11-25, so no recipe can hold until March 2027",
+   "from": null,
+   "until": "2027-03-01",
+   "url": "https://github.com/fernandolisboa/fetha/issues/479",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-02",
+   "text": "Report TSC Decisions to Stefan until Friday",
+   "from": null,
+   "until": "2026-12-05",
+   "url": "https://github.com/ase-compas/sovtech-organisation/issues/71",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-21",
+   "text": "Add long-prompt list prices, starting January 1, 2027",
+   "from": "2027-01-01",
+   "until": null,
+   "url": "https://github.com/attunehq/tidegate/issues/22",
+   "split": "dev"
+  },
+  {
+   "written": "2023-09-12",
+   "text": "Disks from Q1 computer",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/davidgiven/fluxengine/issues/714",
+   "split": "dev"
+  },
+  {
+   "written": "2024-12-14",
+   "text": "GGUF: Dequantization from Q7_0 ~ Q1_0",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/hikettei/Caten/issues/332",
+   "split": "dev"
+  },
+  {
+   "written": "2023-10-08",
+   "text": "Expression#inferTypes produce wrong type from Tpch Q1 of TpchQueryBuilder",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/velox-foundation/velox/issues/6957",
+   "split": "dev"
+  },
+  {
+   "written": "2025-07-24",
+   "text": "Defer baseline comparisons until end of test",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/microsoft/TypeScript/issues/63777",
+   "split": "dev"
+  },
+  {
+   "written": "2026-08-18",
+   "text": "`libusb::usb-1.0` is incorrect until the next release",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/libusb/libusb-cmake/issues/62",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-10",
+   "text": "fix(appraisals): remove L-level rating from Q1–Q3; annual only",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/gcloudailabs/woms-bugs/issues/211",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-09",
+   "text": "add ability to start calendar from Monday",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/Jaxboards/Jaxboards/issues/231",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-01",
+   "text": "Sleep timer until end of chapter",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/fer0n/Unwatched/issues/240",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-13",
+   "text": "Let app load whole list until end of screen space.",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/poetaster/fahrplan/issues/72",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-19",
+   "text": "[BUG] Vietnamese weekday headers all read “Thứ” from Monday to Saturday",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/Sqrrl/wc-datepicker/issues/91",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-06",
+   "text": "text_layer_drops: `_SPACED_GROUPS_RE` lookbehind invents `1,234` from `Q1 234` and hides a real drop",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/r-uben/socr/issues/1278",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-15",
+   "text": "2.3D (new) · Q1 from the new Figma design: start here (flow, bars, table and the findings card)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/winnie-c8/evidencejam2026-whimsy/issues/84",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-02",
+   "text": "A trip starting on 1 January is counted in the previous year's Travel Board",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/rohitkumbhar/surmai/issues/367",
+   "split": "dev"
+  },
+  {
+   "written": "2026-10-15",
+   "text": "[Bug] Recurring Expenses | Employee recurring expenses starting in January are rejected with a 400",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/ever-co/gauzy/issues/10692",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-14",
+   "text": "grammar: a range that ends on a named quarter leaves the quarter out (from Q1 2020 to Q2 2020)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/ai-pipestream/turboembed/issues/4205",
+   "split": "dev"
+  },
+  {
+   "written": "2026-10-15",
+   "text": "Open decisions from Phase 0 audit (Q1–Q11)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/it-koncept/Proxmox-VE-Updater-Gui/issues/8",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-09",
+   "text": "FF6: no logo on the second screen during the title sequence, until the snow march",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/iosue-iulianus/retro-ds/issues/77",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-29",
+   "text": "Bookmarks bar: a deleted button in the reflow; buttons turning black until hovered (next release)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/NullSector-2077/IKE-Browser/issues/257",
+   "split": "dev"
+  },
+  {
+   "written": "2026-01-15",
+   "text": "WIBARAB FeatureDB Features until end of project",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/acdh-oeaw/vicav-vue3/issues/307",
+   "split": "dev"
+  },
+  {
+   "written": "2026-11-14",
+   "text": "Toolchain and dependency upgrades held until after the next release",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/barrels-grenada/grenmet/issues/1437",
+   "split": "dev"
+  },
+  {
+   "written": "2026-10-14",
+   "text": "Publish pre-releases under `next` until the stable release",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/IBM/carbon-components-ember/issues/1020",
+   "split": "dev"
+  },
+  {
+   "written": "2026-12-22",
+   "text": "Move as_of to ~5.1.2027 and freeze the data for launch (10.1.2027)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/alethialabs-io/koigonapisa/issues/182",
+   "split": "dev"
+  },
+  {
+   "written": "2026-10-28",
+   "text": "Granian busy metrics wait until end of long requests to be recorded",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/emmett-framework/granian/issues/959",
+   "split": "dev"
+  },
+  {
+   "written": "2022-03-09",
+   "text": "Batch of unrelated tests started flaking starting on March 7",
+   "from": "2022-03-07",
+   "until": null,
+   "url": "https://github.com/dart-lang/sdk/issues/48530",
+   "split": "test"
+  },
+  {
+   "written": "2022-07-18",
+   "text": "Deprecated methods used in home assistant (unsupported starting october 2022)",
+   "from": "2022-10-01",
+   "until": null,
+   "url": "https://github.com/ha0y/xiaomi_miot_raw/issues/430",
+   "split": "test"
+  },
+  {
+   "written": "2023-03-23",
+   "text": "Revisions starting March 2023",
+   "from": "2023-03-01",
+   "until": null,
+   "url": "https://github.com/carpentries-incubator/data-science-ai-senior-researchers/issues/33",
+   "split": "test"
+  },
+  {
+   "written": "2023-05-11",
+   "text": "Only tracks until April 2022",
+   "from": null,
+   "until": "2022-04-01",
+   "url": "https://github.com/cantryDev/CSGOCaseStatsViewer/issues/34",
+   "split": "test"
+  },
+  {
+   "written": "2023-10-30",
+   "text": "Cold Email Outreach: 700 Weekly Emails (sprint starting 17 october)",
+   "from": "2023-10-17",
+   "until": null,
+   "url": "https://github.com/Tonomy-Foundation/Tonomy-ID-BD/issues/179",
+   "split": "test"
+  },
+  {
+   "written": "2024-01-31",
+   "text": "Procure a laptop and desktop setup is available for a future hire, starting in March or April",
+   "from": "2024-03-01",
+   "until": null,
+   "url": "https://github.com/cityofaustin/atd-data-tech/issues/15516",
+   "split": "test"
+  },
+  {
+   "written": "2024-04-08",
+   "text": "First Sprint ( until 15th April )",
+   "from": null,
+   "until": "2024-04-16",
+   "url": "https://github.com/AungKhantMinnnnN/ReactRealEstateProject/issues/1",
+   "split": "test"
+  },
+  {
+   "written": "2024-07-09",
+   "text": "Tips effective July 9",
+   "from": "2024-07-09",
+   "until": null,
+   "url": "https://github.com/BasedHardware/OpenGlass/issues/46",
+   "split": "test"
+  },
+  {
+   "written": "2024-10-15",
+   "text": "Facebook will not be available on this browser starting October 28, 2024",
+   "from": "2024-10-28",
+   "until": null,
+   "url": "https://github.com/indywidualny/FaceSlim/issues/428",
+   "split": "test"
+  },
+  {
+   "written": "2024-11-01",
+   "text": "Android Magic SDK will not respond to PRC requests starting from October 29, 2024",
+   "from": "2024-10-29",
+   "until": null,
+   "url": "https://github.com/magiclabs/magic-android/issues/62",
+   "split": "test"
+  },
+  {
+   "written": "2025-02-07",
+   "text": "[Trakt API] Access Token will expire every 24h starting March 4, 2025",
+   "from": "2025-03-04",
+   "until": null,
+   "url": "https://github.com/navilg/trakt-year-in-review/issues/7",
+   "split": "test"
+  },
+  {
+   "written": "2025-03-31",
+   "text": "2025 Cloud Usage: ensure that we can run until end of year",
+   "from": null,
+   "until": "2026-01-01",
+   "url": "https://github.com/jenkins-infra/helpdesk/issues/4618",
+   "split": "test"
+  },
+  {
+   "written": "2025-04-18",
+   "text": "Until April 24",
+   "from": null,
+   "until": "2025-04-25",
+   "url": "https://github.com/oskip0906/FORG3D_Experiments/issues/1",
+   "split": "test"
+  },
+  {
+   "written": "2025-07-30",
+   "text": "CGWORLD GALLERY is looking for \"Animal\" themed artwork! Submissions are open until August 24th. / CGWORLD GALLERY、今回のテーマは「動物」！8/24まで作品募集中",
+   "from": null,
+   "until": "2025-08-25",
+   "url": "https://github.com/xhiroga/news/issues/2006",
+   "split": "test"
+  },
+  {
+   "written": "2025-07-30",
+   "text": "Vook to Host \"VIDEOGRAPHERS TOKYO ONLINE 2025\" Conference for Video Creators for Four Days Starting October 28, with a Motion Graphics Contest Held Concurrently. / Vook、映像クリエイター向けオンラインカンファレンス「VIDEOGRAPHERS TOKYO ONLINE 2025」を10月28日より4日間開催。モーショングラフィックスのコンテストも同時開催。",
+   "from": "2025-10-28",
+   "until": null,
+   "url": "https://github.com/xhiroga/news/issues/2003",
+   "split": "test"
+  },
+  {
+   "written": "2025-08-06",
+   "text": "[3328] nuven - Deductions not reflected in the payroll register, automatically closed eventhough adjusted until August 6, 2025",
+   "from": null,
+   "until": "2025-08-07",
+   "url": "https://github.com/lllacer/Ticketing/issues/138",
+   "split": "test"
+  },
+  {
+   "written": "2026-02-10",
+   "text": "Repair work is in progress on the south-bound lane of the motorway and will continue until June",
+   "from": null,
+   "until": "2026-06-01",
+   "url": "https://github.com/sreenivasnaikbukke-dot/bantu/issues/4",
+   "split": "test"
+  },
+  {
+   "written": "2026-02-24",
+   "text": "⚠️ AutoRest Deprecation – Effective July 1, 2026 | Migration to TypeSpec",
+   "from": "2026-07-01",
+   "until": null,
+   "url": "https://github.com/Azure/autorest/issues/5175",
+   "split": "test"
+  },
+  {
+   "written": "2026-02-26",
+   "text": "[info]: 🌴 OOO: Maintainer away until April 27th",
+   "from": null,
+   "until": "2026-04-28",
+   "url": "https://github.com/tprouvot/Salesforce-Inspector-reloaded/issues/1139",
+   "split": "test"
+  },
+  {
+   "written": "2026-04-13",
+   "text": "Hackers Give Rockstar Games Until April 14 To Pay For Stolen Data",
+   "from": null,
+   "until": "2026-04-15",
+   "url": "https://github.com/vz-risk/VCDB/issues/23223",
+   "split": "test"
+  },
+  {
+   "written": "2026-06-20",
+   "text": "Handle Spotify 6-month refresh token expiry (effective July 20, 2026)",
+   "from": "2026-07-20",
+   "until": null,
+   "url": "https://github.com/mister-gnommer/trust-issues/issues/5",
+   "split": "test"
+  },
+  {
+   "written": "2026-06-22",
+   "text": "On vacation until August 13th",
+   "from": null,
+   "until": "2026-08-14",
+   "url": "https://github.com/NVIDIA-RTX/NRD/issues/111",
+   "split": "test"
+  },
+  {
+   "written": "2026-06-30",
+   "text": "Smartthings API: not free anymore starting October 2026",
+   "from": "2026-10-01",
+   "until": null,
+   "url": "https://github.com/joeblack2k/ha_samsung_smartthings/issues/13",
+   "split": "test"
+  },
+  {
+   "written": "2026-07-27",
+   "text": "NOTICE: Out of Office until August 1st",
+   "from": null,
+   "until": "2026-08-02",
+   "url": "https://github.com/cmgrayb/hass-dyson/issues/429",
+   "split": "test"
+  },
+  {
+   "written": "2026-08-05",
+   "text": "Landsat ARD updated until 30th June 2026 in DEV",
+   "from": null,
+   "until": "2026-07-01",
+   "url": "https://github.com/GeoscienceAustralia/dea-conflux/issues/62",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-05",
+   "text": "Refresh and verify the first-paper literature through September 2026",
+   "from": null,
+   "until": "2026-10-01",
+   "url": "https://github.com/Sergiogd112/thermodense/issues/40",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-07",
+   "text": "Megatron-LM Monthly Activity Report — September 2026 (Final, through September 30, 2026)",
+   "from": null,
+   "until": "2026-10-01",
+   "url": "https://github.com/NVIDIA/Megatron-LM/issues/7100",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-07",
+   "text": "task: coordinate Task 2 follow-up through September 21 submission",
+   "from": null,
+   "until": "2026-09-22",
+   "url": "https://github.com/1BlauNitrox/mle-final-project/issues/106",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-09",
+   "text": "Add Palantir trend starting in March 2021",
+   "from": "2021-03-01",
+   "until": null,
+   "url": "https://github.com/miguelcorderocollar/miguelcorderocollar-website/issues/27",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-11",
+   "text": "Human gate — keep Version A through Saturday 12 September",
+   "from": null,
+   "until": "2026-09-13",
+   "url": "https://github.com/gothamgodzilla/lynxlogix-net/issues/3",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-26",
+   "text": "Every CI job rides the floating `ubuntu-latest` label, which migrates to Ubuntu 26 over a month starting 19 October — including the job that publishes",
+   "from": "2026-10-19",
+   "until": null,
+   "url": "https://github.com/poveste-dev/poveste/issues/1013",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-30",
+   "text": "[BleepingComputer] Microsoft to block Entra ID script injection attacks starting October",
+   "from": "2026-10-01",
+   "until": null,
+   "url": "https://github.com/SecOpsNews/news/issues/74566",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-11",
+   "text": "feat(club): hero lineage chip (\"District 201 (District 1 until June 2026)\")",
+   "from": null,
+   "until": "2026-06-01",
+   "url": "https://github.com/taverns-red/toast-stats/issues/1805",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-12",
+   "text": "[VA] Page changed: Civil filing instructions and fee schedule, effective July 1, 2026",
+   "from": "2026-07-01",
+   "until": null,
+   "url": "https://github.com/amaiaaguilar1-create/trans-nav/issues/294",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-15",
+   "text": "Find Commodity Data Up Until August 2026",
+   "from": null,
+   "until": "2026-08-01",
+   "url": "https://github.com/Gram9/molson-5-R2/issues/6",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-22",
+   "text": "DGX Spark readiness: D1A in production on Linux aarch64 + Blackwell from next week",
+   "from": "2026-10-26",
+   "until": null,
+   "url": "https://github.com/jonpol01/d1a/issues/317",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-24",
+   "text": "Announcement: Support break until the end of the year 2026",
+   "from": null,
+   "until": "2027-01-01",
+   "url": "https://github.com/zomtec2311/admincockpit/issues/34",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-26",
+   "text": "Session-exchange rate limit pauses Jev until next month",
+   "from": null,
+   "until": "2026-11-01",
+   "url": "https://github.com/TJ7755/Lacuna/issues/901",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-07",
+   "text": "Oregon statewide transit tax: 0.1% of wages from July 1, 2018 (PE-US #10695)",
+   "from": "2018-07-01",
+   "until": null,
+   "url": "https://github.com/TheAxiomFoundation/rulespec-us/issues/2070",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-11",
+   "text": "Battery must be user-replaceable (EU rule from February 2027)",
+   "from": "2027-02-01",
+   "until": null,
+   "url": "https://github.com/chili-chip/vgc-zero-hardware/issues/39",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-27",
+   "text": "Announce judge-free Budgets fee-free until 1 April 2027 (timing: Nissan)",
+   "from": null,
+   "until": "2027-04-02",
+   "url": "https://github.com/nissan/reddi-agent-protocol/issues/1263",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-23",
+   "text": "Etsy will reject EU and Northern Ireland sellers' listings without a manufacturer and EU responsible person from February 1, 2027",
+   "from": "2027-02-01",
+   "until": null,
+   "url": "https://github.com/btxbtwn/anteroom/issues/1899",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-29",
+   "text": "Published: New RBI KYC rules for payment banks introduce ‘Debit Hold’ from July 1 2027",
+   "from": "2027-07-01",
+   "until": null,
+   "url": "https://github.com/ClickkerNews/icc-biznews-desk/issues/117",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-14",
+   "text": "Encode South Dakota TANF parent-unit payment standards effective July 1, 2026 (PE-US #10908)",
+   "from": "2026-07-01",
+   "until": null,
+   "url": "https://github.com/TheAxiomFoundation/rulespec-us/issues/2226",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-22",
+   "text": "E4-5 Feasibility check: compare total material with capacity until June and warn early",
+   "from": null,
+   "until": "2027-06-01",
+   "url": "https://github.com/WoodenZombie/cadence/issues/42",
+   "split": "test"
+  },
+  {
+   "written": "2022-10-05",
+   "text": "continuing from Tuesday ",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/barrycumbie/probable-meme-quebec/issues/1",
+   "split": "test"
+  },
+  {
+   "written": "2023-12-06",
+   "text": "Tidy up any outstanding features from Tuesday",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/VaguelyOnline/laravel-vue-temu/issues/10",
+   "split": "test"
+  },
+  {
+   "written": "2024-03-15",
+   "text": "Many POD Updates Missed from February ",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/pulibrary/lib_jobs/issues/722",
+   "split": "test"
+  },
+  {
+   "written": "2025-09-01",
+   "text": "Can we tag the latest changes from July 28th?",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/xlang-ai/OSWorld/issues/329",
+   "split": "test"
+  },
+  {
+   "written": "2026-02-04",
+   "text": "[5085] MLI - uncapture 2 new hire from February 2026",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/lllacer/Ticketing/issues/842",
+   "split": "test"
+  },
+  {
+   "written": "2026-03-01",
+   "text": "Add Slavic Peeps from February 21, 2026",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/jamonholmgren/poikas/issues/3",
+   "split": "test"
+  },
+  {
+   "written": "2026-06-23",
+   "text": "June 14 update issue still happening from february and april",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/Waterdish/2ship2harkinian-Android/issues/42",
+   "split": "test"
+  },
+  {
+   "written": "2026-07-11",
+   "text": "Ingest Mario emailed PDFs from July 10",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/jgeiger310-code/masics-mario-cloud-viewer/issues/1",
+   "split": "test"
+  },
+  {
+   "written": "2026-07-21",
+   "text": "Analyze oyster size and counts in images from July 17 2026 Westcott outplant",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/RobertsLab/resources/issues/2473",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-28",
+   "text": "Request: new tagged release (latest is 1.1.10-5 from July 2023)",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/graphite-project/docker-graphite-statsd/issues/248",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-24",
+   "text": "Task 402.3-2 Write test: a meeting moved from Tuesday to Thursday gives each relevant resident one change alert",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/Civic-Radar/civicradar-project/issues/766",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-28",
+   "text": "Verify two Húsfreyjan chart candidates from July 1965",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/sjonabok/sjonabok-pattern-trails/issues/5",
+   "split": "test"
+  },
+  {
+   "written": "2022-07-18",
+   "text": "Issue from July 18th",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/mlovell82/Test-repository/issues/16",
+   "split": "test"
+  },
+  {
+   "written": "2024-10-23",
+   "text": "bugs to fix for next time from week 4",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/JovanniRamirez/ComplexModelBinding/issues/1",
+   "split": "test"
+  },
+  {
+   "written": "2026-01-21",
+   "text": "Cycle of fix/break/fix - works fine for a few months until the next version and then it breaks - WINE/Lutris",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/SoapboxRaceWorld/GameLauncher_NFSW/issues/293",
+   "split": "test"
+  },
+  {
+   "written": "2025-08-21",
+   "text": "Offset Marchers when adding multiple sectoins at a time when starting a project",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/OpenMarch/OpenMarch/issues/623",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-24",
+   "text": "Decouple Overview results from next lineup-week readiness",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/Lolindhir/fantasy-app/issues/1680",
+   "split": "test"
+  },
+  {
+   "written": "2026-09-22",
+   "text": "sn: the ψ½ starting-direction march hardcodes the diamond-difference closure whatever the spatial scheme",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/deOliveira-R/ORPHEUS/issues/488",
+   "split": "test"
+  },
+  {
+   "written": "2026-08-10",
+   "text": "A zone period ending mid-year keeps its offset and rules until the end of that year",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/pavkam/tzdb/issues/56",
+   "split": "test"
+  },
+  {
+   "written": "2026-10-07",
+   "text": "There's soup in the freezer from last Tuesday",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/catdance124/foundling/issues/60",
+   "split": "test"
+  },
+  {
+   "written": "2026-11-09",
+   "text": "Remove \"Free Limit: Pause until next month\" since now all",
+   "from": null,
+   "until": null,
+   "url": "https://github.com/microsoft/vscode-mssql/issues/23233",
+   "split": "test"
+  }
+ ]
+}

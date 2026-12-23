@@ -1,5 +1,6 @@
 import { stem } from "./lexical";
 import type { Entry, WorkspaceState } from "./types";
+import { apart, standing, windowOf, windowOfEntry } from "./validity";
 
 /**
  * Two decisions that can't both hold.
@@ -136,10 +137,13 @@ function sameSubject(a: Read, b: Read, shared: string[]): Omit<Clash, "entryId">
 }
 
 /** Decisions still in force that `text` can't hold together with, closest subject first. */
-export function clashesWith(state: WorkspaceState, text: string, opts: { except?: string; limit?: number } = {}): Clash[] {
+export function clashesWith(state: WorkspaceState, text: string, opts: { except?: string; limit?: number; now?: Date } = {}): Clash[] {
+  const now = opts.now ?? new Date(), mine = windowOf(text, now);
   const out: Array<Clash & { at: string }> = [];
   for (const e of state.entries.values()) {
-    if (!inForce(e) || e.id === opts.except) continue;
+    if (!inForce(e) || e.id === opts.except || standing(state, e, now).now === "ended") continue;
+    // "Redis until March" and "Postgres from April" are both true.
+    if (apart(windowOfEntry(e), mine)) continue;
     const c = clashBetween(e.text, text);
     if (c) out.push({ entryId: e.id, at: e.createdAt, ...c });
   }

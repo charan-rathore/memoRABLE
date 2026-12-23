@@ -45,7 +45,7 @@ So memoRABLE treats memory as something that **decays and must be maintained**, 
 | **Recall** | Search notes plus connected GitHub issues and PRs | BM25F over title, body, labels and error signature, plus optional on-device `bge-small` vectors ([`src/search`](src/search/)) |
 | **Next** | One suggested task, with a readable reason for every point of its score | A deterministic planner, not a model ([`planner.ts`](src/daily/planner.ts)) |
 | **Still true?** | Decisions and lessons return when predicted recall drops below 90%: *Still holds* · *Not sure* · *Changed* | FSRS-5 memory model; *Changed* reopens the decision ([`fsrs.ts`](src/daily/fsrs.ts)) |
-| **Look back** | Pick a date to see the decisions in force then and what replaced them since | Replay of the log up to that date; deletions still win ([`projection.ts`](src/daily/projection.ts)) |
+| **Look back, or ahead** | Pick a date to see the decisions in force then and what replaced them since | Replay of the log up to that date, then the dates each decision gives itself ([`validity.ts`](src/daily/validity.ts)); deletions still win |
 
 ```mermaid
 stateDiagram-v2
@@ -186,7 +186,7 @@ node scripts/codegraph.mjs . docs/codegraph   # regenerate the code graph
 - A GitHub token is held in browser storage unencrypted, so use a narrowly scoped one.
 - The clash check compares words, so a decision that comes back in completely different words is missed.
 - The planner and the re-confirmation schedule are explicit rules and a published memory model, not neural reasoning.
-- "Look back" uses the time something was *recorded*. Validity stated in the text ("from Q3 onward") isn't modelled.
+- Dates written into a decision ("until March", "from Q3") decide when it applies. Conditions without a date ("once the audit is done") don't. [How well it reads dates](bench/validity/README.md).
 - Deletion removes local text and derived state. It doesn't erase GitHub content, backups or other devices.
 
 ## More

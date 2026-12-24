@@ -48,7 +48,6 @@ export function HomeScreen({
   onImport,
   onUseExample,
   onReplayBrand,
-  onWatchDemo,
   understanding,
   fileOperations,
 }: {
@@ -64,7 +63,6 @@ export function HomeScreen({
   ) => void | Promise<void>;
   onUseExample: (id: "atlas-json" | "atlas-notes") => void;
   onReplayBrand?: () => void;
-  onWatchDemo?: () => void;
   understanding?: { stage: ImportStage; percent: number } | null;
   /** Workbench owns PDF refinement across the home-to-workbench transition. */
   fileOperations?: ReturnType<typeof createAsyncOperation>;
@@ -356,14 +354,6 @@ export function HomeScreen({
               <button type="button" className="linkish" onClick={() => { fileWork.cancel(); onUseExample("atlas-json"); }}>
                 Open a sample brief
               </button>
-              {onWatchDemo ? (
-                <>
-                  {", or "}
-                  <button type="button" className="linkish" onClick={onWatchDemo} data-testid="watch-demo">
-                    Watch the 1-minute demo
-                  </button>
-                </>
-              ) : null}
             </p>
           </div>
           <section className="home-real-sample" aria-labelledby="home-sample-title">

@@ -23,8 +23,6 @@ export interface ImportSourceInput {
   parsedByDocling?: boolean;
 }
 
-export type ImportMethod = "deterministic-json" | "local-parser";
-
 export function importSource(input: ImportSourceInput): Result<MemoryDocument> {
   const preflighted = preflightInput(input.raw);
   if (!preflighted.ok) return preflighted;
@@ -54,12 +52,6 @@ export function sanitizeLabel(label: string): string {
   const cleaned = base.replace(/[\u0000-\u001f<>:"|?*]/g, "").trim();
   if (cleaned.length === 0) return "Pasted notes";
   return cleaned.length > 120 ? cleaned.slice(0, 119) + "…" : cleaned;
-}
-
-/** Convenience wrapper that discards warnings for call sites that only need the document. */
-export function importSourceOrNull(raw: string, label: string): MemoryDocument | null {
-  const result = importSource({ raw, label });
-  return result.ok ? result.value : null;
 }
 
 export { ok, err };

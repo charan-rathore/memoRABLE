@@ -1,4 +1,4 @@
-import { contentTokens, normalizeKey, splitSentences, unpunctuated } from "./language";
+import { contentTokens, splitSentences, unpunctuated } from "./language";
 
 /**
  * Step one of understanding: what is this document *for*?
@@ -172,9 +172,4 @@ function subjectOf(title: string): string {
   if (contentTokens(stripped).length === 0) return unpunctuated(title);
   if (stripped.split(/\s+/).length < 2 && title.split(/\s+/).length > 1) return unpunctuated(title);
   return stripped;
-}
-
-/** True when two intents would produce the same opening sentence. */
-export function sameIntent(a: Intent, b: Intent): boolean {
-  return a.kind === b.kind && normalizeKey(a.subject) === normalizeKey(b.subject);
 }

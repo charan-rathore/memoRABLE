@@ -9,8 +9,6 @@ export interface PlanCandidate {
 }
 
 const DAY = 86_400_000;
-export const PLANNER_ID = "deterministic-v1";
-
 /**
  * Next task, chosen without a model. Candidates are open or accepted tasks
  * and decisions still marked proposed or unresolved. Every point of score

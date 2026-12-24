@@ -495,16 +495,6 @@ export function readRisk(text: string): InferredRisk | null {
   };
 }
 
-/** Just the reasoning halves, for enriching a risk another pass already found. */
-export function riskReasoning(text: string): { because?: string; consequence?: string } {
-  const read = readRisk(text);
-  if (!read) return {};
-  return {
-    ...(read.because ? { because: read.because } : {}),
-    ...(read.consequence ? { consequence: read.consequence } : {}),
-  };
-}
-
 export function inferRisks(statements: readonly Statement[]): Array<Inferred<InferredRisk>> {
   const out: Array<Inferred<InferredRisk>> = [];
   for (const statement of statements) {

@@ -30,16 +30,6 @@ export function inlineBold(value: string): string {
   return `<b>${escapeHtml(value)}</b>`;
 }
 
-/** App-generated italic wrapper around escaped text. */
-export function inlineItalic(value: string): string {
-  return `<i>${escapeHtml(value)}</i>`;
-}
-
-/** Join already-built inline fragments with an escaped separator. */
-export function inlineJoin(parts: readonly string[], separator = " · "): string {
-  return parts.filter((p) => p.length > 0).join(escapeHtml(separator));
-}
-
 /**
  * App-generated link around escaped text. `href` must be app-authored
  * (e.g. `#section-signals`) — never sourced from imported content.

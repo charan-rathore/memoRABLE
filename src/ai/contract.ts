@@ -18,15 +18,6 @@ export const aiExtractRequestSchema = z
   })
   .strict();
 
-export const aiExtractResponseSchema = z
-  .object({
-    improved: memorySourceSchema,
-  })
-  .strict();
-
-export type AiExtractRequest = z.infer<typeof aiExtractRequestSchema>;
-export type AiExtractResponse = z.infer<typeof aiExtractResponseSchema>;
-
 /**
  * AI failure modes (reliability layer). Each leaves the local candidate
  * unchanged. Layer 3 also records soft repair modes (timeline gating, orphan

@@ -1,5 +1,5 @@
 import { DESIRED_RETENTION, dueOf, intervalDays, review as fsrsReview, type Grade } from "./fsrs";
-import { apply, handleOf, project, projectAsOf, RECONFIRM_KINDS } from "./projection";
+import { apply, createsReplacementCycle, handleOf, project, projectAsOf, RECONFIRM_KINDS } from "./projection";
 import { rankNext, type PlanCandidate } from "./planner";
 import { Recall, type RecallHit, type RecallResult } from "./recall";
 import { review, type Review } from "./review";
@@ -127,6 +127,7 @@ export class DailyEngine {
   async supersede(entryId: string, by: string): Promise<void> {
     this.must(entryId); this.must(by);
     if (entryId === by) throw new Error("An entry cannot supersede itself.");
+    if (createsReplacementCycle(this.state, entryId, by)) throw new Error("That replacement would create a cycle.");
     const t0 = this.timer();
     const invalidated = await this.commit({ type: "entry.superseded", entryId, by });
     this.receipt({ op: "supersede", started: t0, scanned: 0, cache: "n/a", invalidated });

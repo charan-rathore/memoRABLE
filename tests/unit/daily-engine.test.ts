@@ -198,3 +198,32 @@ describe("tokenizer", () => {
     expect(tokenize("The queries were stored")).toEqual(["query", "stor"]);
   });
 });
+
+describe("decision replacement chains", () => {
+  it("rejects a loop before appending, even across several replacements", async () => {
+    const { e, store } = await engine();
+    const a = await e.record({ kind: "decided", text: "Original storage" });
+    const b = await e.record({ kind: "decided", text: "Second option", supersedes: a.id });
+    const c = await e.record({ kind: "decided", text: "Current choice", supersedes: b.id });
+    const before = store.dump("w");
+    await expect(e.supersede(c.id, a.id)).rejects.toThrow(/cycle/i);
+    expect(store.dump("w")).toBe(before);
+    expect(e.recall("original").hits[0]?.entryId).toBe(c.id);
+  });
+
+  it("ignores a historical closing edge during replay and as-of queries", async () => {
+    const { e, store, c } = await engine();
+    const first = await e.record({ kind: "decided", text: "Original storage" });
+    const last = await e.record({ kind: "decided", text: "Current choice", supersedes: first.id });
+    const events = await store.load("w");
+    const edge = events.find((event) => event.type === "entry.superseded")!;
+    await store.append({ ...edge, id: "legacy-loop", seq: edge.seq + 1, entryId: last.id, by: first.id });
+    const reopened = await DailyEngine.open({ workspaceId: "w", store });
+    for (const state of [reopened.workspace, await e.asOf(c.now())]) {
+      expect(state.entries.get(last.id)?.supersededBy).toBeUndefined();
+      expect(state.entries.get(first.id)?.supersedes).toEqual([]);
+      expect(state.lastSeq).toBe(edge.seq + 1);
+    }
+    expect(reopened.recall("original").hits[0]?.entryId).toBe(last.id);
+  });
+});

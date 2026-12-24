@@ -313,9 +313,9 @@ export function WriteChapter() {
           <Steps
             refs={steps}
             items={[
-              { h: "One line, as it happens.", p: "Type what you worked on, learned or decided. Enter saves it to this device." },
+              { h: "One line, as it happens.", p: "Choose Save or press Ctrl+Enter (⌘+Enter on Mac). Enter adds a new line." },
               { h: "The kind comes from how you write.", p: "Start with “Decided” or “Learned” and the note is filed that way. No forms." },
-              { h: "Changing your mind keeps the history.", p: "A new decision replaces the old one. The old one stays, struck through and linked, so you can see why it changed." },
+              { h: "Changing your mind keeps the history.", p: "Add “Replaces #a1b2c3” using the old note’s ID. The old decision stays linked so you can see why it changed." },
             ]}
           />
         </div>

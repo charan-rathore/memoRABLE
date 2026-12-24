@@ -242,7 +242,7 @@ export function Composer({
           </div>
           <input ref={fileRef} type="file" accept={TEXT_TYPES} multiple hidden onChange={(e) => void attach(e.target.files)} />
           <button type="button" className="td-ghost" onClick={() => fileRef.current?.click()}>Attach source</button>
-          <button type="button" className="td-save" disabled={!text.trim()} onClick={() => void save()}>
+          <button type="button" className="td-save" aria-keyshortcuts="Control+Enter Meta+Enter" title="Save with Ctrl+Enter or ⌘+Enter" disabled={!text.trim()} onClick={() => void save()}>
             Save <kbd>⌘↵</kbd>
           </button>
         </div>

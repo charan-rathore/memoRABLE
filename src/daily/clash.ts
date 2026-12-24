@@ -42,6 +42,8 @@ const RIVALS: string[][] = [
   ["debug", "info", "warn", "error", "trace"], ["hourly", "daily", "nightly", "weekly", "fortnightly", "monthly", "quarterly", "yearly"],
   ["soft", "hard"], ["sync", "async"], ["public", "private"], ["optional", "required", "mandatory"], ["light", "dark"], ["always", "never"],
 ];
+/** Longest name first, so "react native" isn't read as "react". The words are ready to compare. */
+const NAMES = RIVALS.map((family) => [...family].sort((a, b) => b.length - a.length).map((name) => ({ name, padded: ` ${name} `, words: name.split(" "), stems: name.split(" ").map(stem) })));
 const SAME: Record<string, string> = { postgresql: "postgres", golang: "go", mongo: "mongodb", anthropic: "claude", nightly: "daily", mandatory: "required" };
 const ON = new Set(["on", "enabled", "enable", "allow", "allowed"]), OFF = new Set(["off", "disabled", "disable", "forbid", "blocked", "banned"]);
 const DROP = /\b(?:drop|dropping|remove|stop(?: using)?|no more|no longer (?:use|using|allow|support)?|without|retire|ditch|get rid of|instead of|not)\s+(?:the\s+|using\s+)?([a-z][\w.#-]*(?:\s[a-z][\w.#-]*)?)/g;
@@ -72,13 +74,11 @@ function read(text: string): Read {
     return unit ? " " : ` ${u ?? ""}`;
   });
   const picks = new Map<number, string>(), taken = new Set<string>();
-  RIVALS.forEach((family, i) => {
-    // Longest name first, so "react native" isn't read as "react".
-    for (const name of [...family].sort((a, b) => b.length - a.length)) {
-      const at = t.indexOf(` ${name} `);
-      if (at < 0) continue;
-      for (const w of name.split(" ")) taken.add(w);
-      const gone = name.split(" ").every((w) => dropped.has(stem(w)));
+  NAMES.forEach((family, i) => {
+    for (const { name, padded, words, stems } of family) {
+      if (!t.includes(padded)) continue;
+      for (const w of words) taken.add(w);
+      const gone = stems.every((w) => dropped.has(w));
       if (!gone && !picks.has(i)) picks.set(i, SAME[name] ?? name);
     }
   });
@@ -98,7 +98,24 @@ const STOP = new Set("a an the and or of to in on for with by is are be was it i
 
 /** What in `b` can't hold together with `a`, or null. `b` is the later one. */
 export function clashBetween(earlier: string, later: string): Omit<Clash, "entryId"> | null {
-  const a = read(earlier), b = read(later);
+  return between(read(earlier), read(later));
+}
+
+/**
+ * What an entry says is worked out once and kept with it. The check runs on
+ * every key pressed, against every decision in force, and almost none of them
+ * changed since the last key. A revised entry has new text, so it is read again.
+ */
+const READ = new WeakMap<Entry, { text: string; read: Read }>();
+function readEntry(e: Entry): Read {
+  const kept = READ.get(e);
+  if (kept?.text === e.text) return kept.read;
+  const made = read(e.text);
+  READ.set(e, { text: e.text, read: made });
+  return made;
+}
+
+function between(a: Read, b: Read): Omit<Clash, "entryId"> | null {
   if (a.places.size && b.places.size && ![...a.places].some((p) => b.places.has(p))) return null;
   // Picking the same thing is also a shared subject: "support Node 18", "minimum Node is 22".
   const same = [...b.picks].filter(([f, x]) => a.picks.get(f) === x).map(([, x]) => x);
@@ -138,14 +155,13 @@ function sameSubject(a: Read, b: Read, shared: string[]): Omit<Clash, "entryId">
 
 /** Decisions still in force that `text` can't hold together with, closest subject first. */
 export function clashesWith(state: WorkspaceState, text: string, opts: { except?: string; limit?: number; now?: Date } = {}): Clash[] {
-  const now = opts.now ?? new Date(), mine = windowOf(text, now);
+  const now = opts.now ?? new Date(), mine = windowOf(text, now), draft = read(text);
   const out: Array<Clash & { at: string }> = [];
   for (const e of state.entries.values()) {
-    if (!inForce(e) || e.id === opts.except || standing(state, e, now).now === "ended") continue;
-    // "Redis until March" and "Postgres from April" are both true.
-    if (apart(windowOfEntry(e), mine)) continue;
-    const c = clashBetween(e.text, text);
-    if (c) out.push({ entryId: e.id, at: e.createdAt, ...c });
+    if (!inForce(e) || e.id === opts.except) continue;
+    const c = between(readEntry(e), draft);
+    // Few pairs get this far, so dates are read last. "Redis until March" and "Postgres from April" are both true.
+    if (c && standing(state, e, now).now !== "ended" && !apart(windowOfEntry(e), mine)) out.push({ entryId: e.id, at: e.createdAt, ...c });
   }
   // A contradiction before a restatement, then the closest subject, then the newest.
   const soft = (c: Clash) => Number(c.kind === "subject");

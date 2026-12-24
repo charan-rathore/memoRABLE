@@ -65,4 +65,14 @@ describe("clashesWith", () => {
     await e.record({ kind: "decided", text: "Decided: request timeout errors go to the on-call channel" });
     expect((e.clashes("Decided: request timeout is 30 seconds") as Clash[])[0]).toMatchObject({ entryId: value.id, kind: "value" });
   });
+  it("reads a revised decision again instead of answering from the old wording", async () => {
+    const e = await open();
+    const d = await e.record({ kind: "decided", text: "Decided: store sessions in Redis" });
+    const draft = "Decided: sessions move to Postgres";
+    expect(e.clashes(draft)).toHaveLength(1);
+    await e.revise(d.id, "Decided: store sessions in Postgres");
+    expect(e.clashes(draft).filter((c) => c.kind === "rival")).toEqual([]);
+    await e.revise(d.id, "Decided: store sessions in MySQL");
+    expect(e.clashes(draft)[0]).toMatchObject({ was: "mysql", now: "postgres" });
+  });
 });

@@ -31,6 +31,18 @@ export function emptyState(workspaceId: string): WorkspaceState {
   return { workspaceId, entries: new Map(), sources: new Map(), deleted: new Set(), plans: [], lastSeq: 0 };
 }
 
+/** Follow the proposed replacement before mutating either side of the link. */
+export function createsReplacementCycle(state: WorkspaceState, entryId: string, by: string): boolean {
+  const seen = new Set([entryId]);
+  let id: string | undefined = by;
+  while (id) {
+    if (seen.has(id)) return true;
+    seen.add(id);
+    id = state.entries.get(id)?.supersededBy;
+  }
+  return false;
+}
+
 /** Apply one event. Pure with respect to its inputs; mutates `s` in place for speed. */
 export function apply(s: WorkspaceState, e: DailyEvent): string[] {
   s.lastSeq = Math.max(s.lastSeq, e.seq);
@@ -71,7 +83,8 @@ export function apply(s: WorkspaceState, e: DailyEvent): string[] {
     }
     case "entry.superseded": {
       const old = s.entries.get(e.entryId), next = s.entries.get(e.by);
-      if (!old || !next || e.entryId === e.by) break;
+      // Older logs may contain cycles. Ignore only the closing edge.
+      if (!old || !next || createsReplacementCycle(s, e.entryId, e.by)) break;
       old.status = "superseded"; old.statusBasis = `superseded by #${next.handle}`; old.supersededBy = e.by; old.supersededAt = e.at; old.updatedAt = e.at;
       if (!next.supersedes.includes(e.entryId)) next.supersedes.push(e.entryId);
       touched.push(e.entryId, e.by);

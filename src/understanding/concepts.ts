@@ -96,7 +96,7 @@ export function extractConcepts(input: ConceptInput, limit = 12): Concept[] {
   }
 
   concepts.sort((a, b) => b.weight - a.weight || b.spread - a.spread || a.phrase.localeCompare(b.phrase));
-  return dropContainedPhrases(concepts).slice(0, limit);
+  return dropContainedPhrases(concepts, limit);
 }
 
 /**
@@ -202,12 +202,14 @@ function candidatePhrases(line: string): string[] {
  * different number of words. Listing both makes a summary read as though the
  * document had two subjects when it had one.
  */
-function dropContainedPhrases(concepts: readonly Concept[]): Concept[] {
-  // The comparison is quadratic in count, so each kept phrase's key and stems
-  // are computed once, not once per pair (same disease as dedupeByMeaning).
+function dropContainedPhrases(concepts: readonly Concept[], limit: number): Concept[] {
+  // Every phrase is compared with every kept one, so stop as soon as there are
+  // enough. Keeping thousands to return twelve made a document with many
+  // headings take four times as long for twice the lines.
   const kept: Concept[] = [];
   const keptForms: { key: string; stems: string[] }[] = [];
   for (const concept of concepts) {
+    if (kept.length >= limit) break;
     const key = ` ${normalizeKey(concept.phrase)} `;
     const words = new Set(stemTokens(concept.phrase));
     const swallowed = keptForms.some((k) => {

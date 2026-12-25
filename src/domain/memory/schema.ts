@@ -174,8 +174,6 @@ export const riskEntrySchema = z
  */
 export const ACTION_STATUSES = ["pending", "suggested", "ready", "done"] as const;
 export const actionStatusSchema = z.enum(ACTION_STATUSES);
-export type ActionStatus = z.infer<typeof actionStatusSchema>;
-
 /** `owner` and `due` are optional for the same reason as risk severity. */
 export const actionEntrySchema = z
   .object({

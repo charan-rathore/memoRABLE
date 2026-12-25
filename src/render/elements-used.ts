@@ -65,12 +65,4 @@ export function elementsFor(mode: OutputMode, themeId: PublishThemeId | string =
   return list;
 }
 
-/** @deprecated prefer elementsFor(mode, theme) */
-export const ELEMENTS_BY_MODE: Record<OutputMode, ElementRef[]> = {
-  email: elementsFor("email", "editorial"),
-  web: elementsFor("web", "editorial"),
-  document: elementsFor("document", "editorial"),
-  "market-research": elementsFor("web", "editorial"),
-};
-
 export const ELEMENTS_REPO = "https://github.com/unlayer/elements";

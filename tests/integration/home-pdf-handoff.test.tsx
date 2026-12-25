@@ -10,7 +10,6 @@ vi.mock("@/import/read-pdf",()=>({isPdfFile:()=>true}));
 vi.mock("@/render/render-bundle",()=>({renderMode:()=>({html:"preview",error:null})}));
 vi.mock("@/components/import/import-stages",()=>({IMPORT_STAGE_PERCENT:{},IMPORT_STAGE_LABEL:{},IMPORT_STAGE_VERB:{},yieldFrame:async()=>{}}));
 vi.mock("@/components/ui/brand-splash",()=>({BrandSplash:()=>null}));
-vi.mock("@/components/ui/demo-video",()=>({DemoVideo:()=>null}));
 vi.mock("@/components/topbar",()=>({Topbar:({documentTitle,onPublish,onModeChange}:{documentTitle:string;onPublish:()=>void;onModeChange:(mode:"email")=>void})=><><h1>{documentTitle}</h1><button onClick={onPublish}>Publish action</button><button onClick={()=>onModeChange("email")}>Email mode</button></>}));
 vi.mock("@/components/import/import-panel",()=>({ImportPanel:({onImport}:{onImport:(s:string,l:string)=>void})=><button onClick={()=>onImport(ATLAS_JSON_SOURCE,"B.json")}>Import B</button>}));
 vi.mock("@/components/preview/preview-pane",()=>({PreviewPane:()=>null}));

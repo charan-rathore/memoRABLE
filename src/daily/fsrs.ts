@@ -22,7 +22,6 @@ export const FSRS5_WEIGHTS = [
   2.2698, 0.2315, 2.9898, 0.51655, 0.6621,
 ] as const;
 
-export const FSRS_ID = "fsrs-5-default";
 /** Re-confirm when predicted recall of the rationale drops below this. */
 export const DESIRED_RETENTION = 0.9;
 

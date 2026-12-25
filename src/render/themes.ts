@@ -242,13 +242,7 @@ export const PUBLISH_THEMES: Record<PublishThemeId, PublishTheme> = {
   executive,
 };
 
-export const PUBLICATION_PRESETS = PUBLISH_THEMES;
-
 export function resolveTheme(id: PublishThemeId | string | undefined): PublishTheme {
   if (id && id in PUBLISH_THEMES) return PUBLISH_THEMES[id as PublishThemeId];
   return editorial;
-}
-
-export function isPublishThemeId(value: string): value is PublishThemeId {
-  return (PUBLISH_THEME_IDS as readonly string[]).includes(value);
 }

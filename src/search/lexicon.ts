@@ -58,5 +58,3 @@ export function expand(queryTermsInOrder: string[]): string[] {
   }
   return [...add];
 }
-
-export const LEXICON_SIZE = GROUPS.length;

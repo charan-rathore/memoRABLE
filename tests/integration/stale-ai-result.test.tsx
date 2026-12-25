@@ -9,7 +9,6 @@ vi.mock("@/render/render-bundle", () => ({ renderMode: () => ({ html: "<p>previe
 vi.mock("@/components/home/home-screen", () => ({ HomeScreen: ({ onImport }: { onImport: (text: string, label: string) => void }) => <button onClick={() => onImport(ATLAS_NOTES_SOURCE, "A.md")}>Import A</button> }));
 vi.mock("@/components/import/import-stages", () => ({ IMPORT_STAGE_PERCENT: {}, IMPORT_STAGE_LABEL: {}, IMPORT_STAGE_VERB: {}, yieldFrame: async () => {} }));
 vi.mock("@/components/ui/brand-splash", () => ({ BrandSplash: () => null }));
-vi.mock("@/components/ui/demo-video", () => ({ DemoVideo: () => null }));
 vi.mock("@/components/topbar", () => ({ Topbar: ({ documentTitle, onReplay, onRegenerate }: { documentTitle: string; onReplay: () => void; onRegenerate: () => void }) => <><h1>{documentTitle}</h1><button onClick={onReplay}>Replay</button><button onClick={onRegenerate}>Regenerate</button></> }));
 vi.mock("@/components/import/import-panel", () => ({ ImportPanel: ({ onImproveWithAi, onImport, onEditSource, aiBusy }: { onImproveWithAi: () => void; onImport: (s: string, l: string) => void; onEditSource: (s: string) => void; aiBusy: boolean }) => <><button disabled={aiBusy} onClick={onImproveWithAi}>Improve</button><button onClick={() => onImport(ATLAS_JSON_SOURCE, "B.json")}>Import B</button><button onClick={() => onEditSource("edited")}>Edit source</button></> }));
 vi.mock("@/components/preview/preview-pane", () => ({ PreviewPane: () => null }));

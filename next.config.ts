@@ -20,7 +20,7 @@ const securityHeaders = [
       "media-src 'self' blob:",
       "font-src 'self' data:",
       // Connected repos are fetched by the browser straight from GitHub's API.
-      "connect-src 'self' https://api.github.com",
+      "connect-src 'self' https://api.github.com https://gmail.googleapis.com",
       "worker-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
@@ -42,9 +42,9 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  // One front door: the daily workspace lives on the homepage, below the story.
+  // Preserve the original journal shortcut.
   async redirects() {
-    return [{ source: "/today", destination: "/#workspace", permanent: false }];
+    return [{ source: "/today", destination: "/workspace#workspace", permanent: false }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

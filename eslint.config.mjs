@@ -17,6 +17,8 @@ const config = [
       "coverage/**",
       "next-env.d.ts",
       "public/pdf.worker.min.mjs",
+      // Prebuild copies the vendor's minified WASM loaders from node_modules.
+      "public/ort/ort-wasm-*.mjs",
       // Python sidecars / local tooling — never lint vendored site-packages
       "services/**/.venv/**",
       "**/.venv/**",

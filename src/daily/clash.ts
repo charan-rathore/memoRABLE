@@ -21,6 +21,15 @@ import { apart, standing, windowOf, windowOfEntry } from "./validity";
  */
 export type Clash = { entryId: string; was: string; now: string; kind: "rival" | "value" | "side" | "subject"; about: string[] };
 
+/**
+ * Names that are also everyday words. "Logs go to S3", "the rest of the API",
+ * "render charts on the server" and "error pages" name no rival of anything.
+ */
+const NOT_THE_NAME: Record<string, RegExp> = {
+  go: / go (?:to|into|in|on|through|live|out|via|with|ahead|back|first|last|over|up|down|away|green|wrong)\b| (?:we|i|they|it|let's|should|will|can|must|may|never|always|not) go /,
+  rest: / (?:the|at) rest /, render: /^ render (?!(?:for|is|as|over|instead)\b)| (?:to|we|should|must|will|always|never|server) render /, swift: / swift(?:er)? (?:reply|response|answer|fix)/, solid: / (?:a|more|rock) solid /,
+};
+const LEVELS = new Set(["debug", "info", "warn", "error", "trace"]);
 /** Things you pick one of. A phrase may sit in more than one family. */
 const RIVALS: string[][] = [
   ["postgres", "postgresql", "mysql", "mariadb", "sqlite", "mongodb", "mongo", "dynamodb", "redis", "memcached", "cassandra", "supabase", "firestore", "neon"],
@@ -82,7 +91,9 @@ function read(text: string): Read {
   const picks = new Map<number, string>(), taken = new Set<string>();
   NAMES.forEach((family, i) => {
     for (const { name, padded, words, stems } of family) {
-      if (!t.includes(padded)) continue;
+      if (!t.includes(padded) || NOT_THE_NAME[name]?.test(t)) continue;
+      // "Error logs" and "debug logs" are two kinds of log. "Log level debug" picks one.
+      if (LEVELS.has(name) && !new RegExp(` (?:level|levels|verbosity) | (?:at|to|is) ${name} `).test(t)) continue;
       for (const w of words) taken.add(w);
       const gone = stems.every((w) => dropped.has(w));
       if (!gone && !picks.has(i)) picks.set(i, SAME[name] ?? name);

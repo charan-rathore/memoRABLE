@@ -133,4 +133,21 @@ describe("what stands, at the moment of asking", () => {
     await e.revise(d.id, "Decided: keep the beta flag until March, one more round");
     expect(local((e.standing(d.id) as { until: string }).until)).toBe("2027-03-01");
   });
+
+  it("keeps the first date when only the spelling was fixed", async () => {
+    const { e, go } = await at("2026-02-01T10:00:00");
+    const d = await e.record({ kind: "decided", text: "We will use Reddis until March" });
+    go("2026-05-01T10:00:00");
+    await e.revise(d.id, "We will use Redis until March.");
+    expect(e.standing(d.id)!.now).toBe("ended");
+    await e.revise(d.id, "We will use Postgres until March");
+    expect(e.standing(d.id)!.now).toBe("holds");
+  });
+});
+
+it("a window that starts later this year ends the year after", () => {
+  const w = windowOf("Discounts run from October until March", new Date(2027, 1, 10))!;
+  expect([local(w.from!), local(w.until!)]).toEqual(["2027-10-01", "2028-03-01"]);
+  expect(windowOf("Until March, then from April", new Date(2027, 1, 10))).toBeNull();
+  expect(windowOf("Route traffic through 2027 tickets", new Date(2027, 1, 10))).toBeNull();
 });

@@ -12,10 +12,10 @@ Write "sessions go in Redis" in October and "sessions move to Postgres" in Decem
 |---|---:|
 | Decisions that replaced an earlier one | 10 |
 | … where it asked about the right one | **6** |
-| Questions asked in total | 21 of 144 |
+| Questions asked in total | 19 of 144 |
 | "These can't both be true", when they could | **0** |
 
-The other 15 questions were all the softer kind, "You already decided something about this", about a decision that still held. One question in ten decisions is the price for now.
+The other 13 questions were all the softer kind, "You already decided something about this", about a decision that still held. One question in ten decisions is the price for now.
 
 **What it misses:** the same idea in other words. *Shared base index with per-worktree overlays* became *One content-keyed index per repository group*, and only "index" carries over. Word matching won't get there. The next step is to let the on-device embedding model suggest the earlier decision, and keep these rules as the check before anyone is asked.
 

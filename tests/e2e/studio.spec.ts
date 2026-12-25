@@ -91,3 +91,22 @@ test("old journal bookmarks still reach the same workspace", async ({page}) => {
   await expect(page.locator("#workspace")).toBeAttached();
   await expect(page).toHaveURL(/\/workspace#workspace$/);
 });
+
+test("uses the latest highlight count if the reader finishes after a template change", async ({page}) => {
+  await page.addInitScript(() => {
+    const original = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function(message) {
+      if (message?.label === "confidential-sentinel.md") {
+        window.addEventListener("release-reader", () => original.call(this, message), { once: true });
+        document.documentElement.dataset.waiting = "yes";
+      } else original.call(this, message);
+    };
+  });
+  await page.goto("/");
+  await upload(page);
+  await expect(page.locator("html")).toHaveAttribute("data-waiting", "yes");
+  await page.getByLabel("Template highlight count").selectOption("1");
+  await page.evaluate(() => window.dispatchEvent(new Event("release-reader")));
+  await expect(page.locator(".st-file")).toContainText("confidential-sentinel");
+  await expect(page.locator(".st-list input:checked")).toHaveCount(1);
+});

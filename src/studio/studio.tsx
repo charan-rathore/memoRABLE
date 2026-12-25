@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import type { Brief, Point } from "./brief";
 import { defaults, focusLabels, formats, selectPoints, themes, type Recipe } from "./design";
@@ -22,6 +22,9 @@ export function Studio({ sample }: { sample: Brief }) {
   const [points, setPoints] = useState(sample.points);
   const [title, setTitle] = useState(sample.title);
   const [recipe, setRecipe] = useState(defaults);
+  // An import can outlive several changes to the displayed template.
+  const latestRecipe = useRef(recipe);
+  useLayoutEffect(() => { latestRecipe.current = recipe; }, [recipe]);
   const [selected, setSelected] = useState(() => selectPoints(sample.points, defaults));
   const [page, setPage] = useState(0);
   const [modal, setModal] = useState<Modal>(null);
@@ -62,7 +65,7 @@ export function Studio({ sample }: { sample: Brief }) {
   function replace(next: Brief) {
     job.current?.abort();
     setBrief(next); setPoints(next.points); setTitle(next.title);
-    setSelected(selectPoints(next.points, recipe));
+    setSelected(selectPoints(next.points, latestRecipe.current));
     setPage(0); setBusy(""); setError(""); setModal(null);
   }
   async function load(source: File | string) {

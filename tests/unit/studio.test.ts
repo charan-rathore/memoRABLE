@@ -132,3 +132,13 @@ describe("Gmail opt-in flow", () => {
     expect(requests.mock.calls[1]![1].headers.Authorization).toBe("Bearer short-lived");
   });
 });
+
+it("keeps quantified accomplishments under their parent employment block", async () => {
+  const { readFileSync } = await import("node:fs");
+  const resume = parseBrief(readFileSync("tests/fixtures/archetypes/resume-subheadings.md", "utf8"), "resume.md");
+  for (const metric of ["22%", "30%", "45%"]) {
+    const point = resume.points.find((p) => p.text.includes(metric));
+    expect(point?.locator).toBeTruthy();
+    expect(point?.text).toMatch(/Acme Analytics|Teaching Assistant/);
+  }
+});

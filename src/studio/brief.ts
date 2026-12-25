@@ -67,9 +67,13 @@ export function toBrief(doc: MemoryDocument): Brief {
       } else if ("risk" in entry) {
         add(join(entry.risk, entry.because, entry.consequence, entry.mitigation), join(section, entry.severity));
       } else if ("task" in entry) {
-        add(join(entry.task, entry.owner, entry.due), join(section, entry.status));
+        const parent = join(entry.task, entry.owner, entry.due);
+        add(parent, join(section, entry.status));
+        for (const detail of entry.details ?? []) add(join(parent, detail), join(section, entry.status));
       } else if ("date" in entry) {
-        add(join(entry.date, entry.title), join(section, entry.state));
+        const parent = join(entry.date, entry.title);
+        add(parent, join(section, entry.state));
+        for (const detail of entry.details ?? []) add(join(parent, detail), join(section, entry.state));
       } else {
         add(join(entry.text, entry.because), join(section, entry.status, entry.commitment));
       }

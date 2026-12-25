@@ -61,7 +61,7 @@ New to the code? Start with the [map of the codebase](docs/codegraph/README.md) 
 - A GitHub token is held in browser storage unencrypted, so use a narrowly scoped one.
 - The clash check compares words, so a decision that comes back in completely different words is missed.
 - The planner and the re-confirmation schedule are explicit rules and a published memory model, not neural reasoning.
-- "Look back" uses the time something was *recorded*. Validity stated in the text ("from Q3 onward") isn't modelled.
+- Dates written into a decision ("until March", "from Q3") decide when it applies. Conditions without a date ("once the audit is done") don't. [How well it reads dates](bench/validity/README.md).
 - Deletion removes local text and derived state. It doesn't erase GitHub content, backups or other devices.
 
 ## More

@@ -1,3 +1,4 @@
+import type { Standing } from "@/daily/validity";
 import { stem } from "@/daily/lexical";
 import type { EntryKind } from "@/daily/types";
 
@@ -44,6 +45,32 @@ export function dayLabel(key: string, now = new Date()): string {
   if (key === dayKey(y.toISOString())) return "Yesterday";
   const [yy, mm, dd] = key.split("-").map(Number);
   return new Date(yy!, mm! - 1, dd!).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+}
+
+const shortDay = (d: Date, now: Date) =>
+  d.toLocaleDateString(undefined, { day: "numeric", month: "short", ...(d.getFullYear() !== now.getFullYear() ? { year: "numeric" } : {}) });
+
+/**
+ * When a decision applies, in a few words: "From 1 Apr", "Until 28 Feb",
+ * "Until 31 Mar, then #k2m4p1", "Ended 28 Feb". Null when it simply holds.
+ * Ends are stored as the first moment it no longer applies, so the day shown
+ * is the last one it did.
+ */
+export function whenLabel(s: { startsAt?: string; endsAt?: string; endedAt?: string; then?: string }, now = new Date()): string | null {
+  const last = (iso: string) => { const d = new Date(iso); d.setDate(d.getDate() - 1); return shortDay(d, now); };
+  if (s.startsAt) return `From ${shortDay(new Date(s.startsAt), now)}`;
+  if (s.endedAt) return `Ended ${last(s.endedAt)}`;
+  if (s.endsAt) return `Until ${last(s.endsAt)}${s.then ? `, then #${s.then}` : ""}`;
+  return null;
+}
+
+/** The same, from where a decision stands. */
+export function whenOf(s: Standing | undefined, then?: string, now = new Date()): string | null {
+  if (!s) return null;
+  if (s.now === "later") return whenLabel({ startsAt: s.from }, now);
+  if (s.now === "ended") return whenLabel({ endedAt: s.at }, now);
+  if (s.now === "holds" && s.until) return whenLabel({ endsAt: s.until, ...(then && s.by ? { then } : {}) }, now);
+  return null;
 }
 
 export const timeOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });

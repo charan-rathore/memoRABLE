@@ -33,7 +33,7 @@ So memoRABLE treats memory as something that **decays and must be maintained**, 
 | **Recall** | Search notes plus connected GitHub issues and PRs | BM25F over title, body, labels and error signature, plus optional on-device `bge-small` vectors ([`src/search`](../src/search)) |
 | **Next** | One suggested task, with a readable reason for every point of its score | A deterministic planner, not a model ([`planner.ts`](../src/daily/planner.ts)) |
 | **Still true?** | Decisions and lessons return when predicted recall drops below 90%: *Still holds* · *Not sure* · *Changed* | FSRS-5 memory model; *Changed* reopens the decision ([`fsrs.ts`](../src/daily/fsrs.ts)) |
-| **Look back** | Pick a date to see the decisions in force then and what replaced them since | Replay of the log up to that date; deletions still win ([`projection.ts`](../src/daily/projection.ts)) |
+| **Look back, or ahead** | Pick a date to see the decisions in force then and what replaced them since | Replay of the log up to that date, then the dates each decision gives itself ([`validity.ts`](../src/daily/validity.ts)); deletions still win |
 
 ```mermaid
 stateDiagram-v2

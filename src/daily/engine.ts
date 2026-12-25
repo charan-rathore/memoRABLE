@@ -5,6 +5,7 @@ import { rankNext, type PlanCandidate } from "./planner";
 import { Recall, type RecallHit, type RecallResult } from "./recall";
 import { review, type Review } from "./review";
 import type { EventStore } from "./store";
+import { standing, type Standing } from "./validity";
 import {
   DAILY_SCHEMA, type DailyEvent, type DailyEventBody, type DecisionStatus, type Entry, type EntryKind,
   type Receipt, type TaskState, type WorkspaceState,
@@ -39,6 +40,8 @@ export interface ReconfirmItem {
   dueAt: string;
   overdueDays: number;
   reviews: number;
+  /** It said when it would stop applying, and that day has passed. */
+  endedAt?: string;
   /** Days until the next check if you answer "still holds" now. Shown so the schedule can be argued with. */
   nextIfHolds: number;
 }
@@ -168,7 +171,7 @@ export class DailyEngine {
 
   recall(query: string, k = 8): RecallWithLinks {
     const t0 = this.timer();
-    const r = this.recallIndex.query(this.state, { query, k });
+    const r = this.recallIndex.query(this.state, { query, k, at: this.now() });
     const seen = new Set(r.hits.map((h) => h.entryId));
     const linked: RecallWithLinks["linked"] = [];
     for (const h of r.hits) {
@@ -187,7 +190,13 @@ export class DailyEngine {
    * superseded until they say so.
    */
   clashes(text: string, except?: string): Clash[] {
-    return clashesWith(this.state, text, except ? { except } : {});
+    return clashesWith(this.state, text, { now: this.now(), ...(except ? { except } : {}) });
+  }
+
+  /** Whether an entry is true at a moment: now by default, or any past or future date. */
+  standing(entryId: string, at: Date = this.now()): Standing | undefined {
+    const e = this.state.entries.get(entryId);
+    return e && standing(this.state, e, at);
   }
 
   next(limit = 3): PlanCandidate[] {
@@ -213,8 +222,9 @@ export class DailyEngine {
   review(lastDays = 7): Review { return review(this.state, this.receiptsLog, lastDays, this.now()); }
 
   /**
-   * Decisions and lessons whose predicted recall has fallen below the target
-   * retention, weakest first. Superseded entries never come back, and
+   * Decisions past the end date they gave, longest ago first, then decisions
+   * and lessons whose predicted recall has fallen below the target retention,
+   * weakest first. Superseded entries never come back, and
    * proposed/unresolved decisions are already in the next-action planner.
    */
   dueForReconfirm(limit = 5, retention = DESIRED_RETENTION): ReconfirmItem[] {
@@ -223,12 +233,14 @@ export class DailyEngine {
     for (const e of this.state.entries.values()) {
       if (!e.memory || !RECONFIRM_KINDS.has(e.kind) || e.supersededBy) continue;
       if (e.status === "proposed" || e.status === "unresolved") continue;
+      const s = standing(this.state, e, now), endedAt = s.now === "ended" ? s.at : undefined;
+      if (s.now === "later") continue;
       const d = dueOf(e.memory, now, retention);
-      if (d.retrievability >= retention) continue;
+      if (d.retrievability >= retention && !endedAt) continue;
       const after = fsrsReview(e.memory, 3, now.toISOString());
-      out.push({ entryId: e.id, retrievability: round3(d.retrievability), dueAt: d.dueAt, overdueDays: round3(d.overdueDays), reviews: e.memory.reviews, nextIfHolds: Math.max(1, Math.round(intervalDays(after.stability, retention))) });
+      out.push({ entryId: e.id, retrievability: round3(d.retrievability), dueAt: d.dueAt, overdueDays: round3(d.overdueDays), reviews: e.memory.reviews, nextIfHolds: Math.max(1, Math.round(intervalDays(after.stability, retention))), ...(endedAt ? { endedAt } : {}) });
     }
-    out.sort((a, b) => a.retrievability - b.retrievability || (a.entryId < b.entryId ? -1 : 1));
+    out.sort((a, b) => (ended(a) === ended(b) ? 0 : ended(a) - ended(b)) || a.retrievability - b.retrievability || (a.entryId < b.entryId ? -1 : 1));
     return out.slice(0, limit);
   }
 
@@ -237,7 +249,9 @@ export class DailyEngine {
     let best: string | null = null;
     for (const e of this.state.entries.values()) {
       if (!e.memory || !RECONFIRM_KINDS.has(e.kind) || e.supersededBy || e.status === "proposed" || e.status === "unresolved") continue;
-      const at = dueOf(e.memory, this.now(), retention).dueAt;
+      const s = standing(this.state, e, this.now());
+      if (s.now === "later") continue;
+      const due = dueOf(e.memory, this.now(), retention).dueAt, at = s.now === "holds" && s.until && s.until < due ? s.until : due;
       if (!best || at < best) best = at;
     }
     return best;
@@ -252,6 +266,7 @@ export class DailyEngine {
     const e = this.must(entryId);
     if (!e.memory) throw new Error("Only decisions and lessons are re-confirmed.");
     if (e.supersededBy) throw new Error("That entry was already replaced.");
+    if (this.standing(entryId)?.now === "later") throw new Error("That decision hasn't started yet.");
     const t0 = this.timer();
     let invalidated = await this.commit({ type: "entry.reviewed", entryId, grade: GRADE[answer] });
     if (answer === "changed" && e.kind === "decided") {
@@ -316,6 +331,7 @@ export class DailyEngine {
 export { handleOf };
 export type { RecallHit, PlanCandidate, Review };
 
+const ended = (x: ReconfirmItem) => (x.endedAt ? Date.parse(x.endedAt) : Infinity);
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 function normTags(tags?: string[]): string[] {

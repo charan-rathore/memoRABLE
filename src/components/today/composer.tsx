@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
 import { stem } from "@/daily/lexical";
-import { dayKey, dayLabel, detectKind, formatMs, highlight, KIND_LABEL, parseReplaces } from "./compose";
+import { dayKey, dayLabel, detectKind, formatMs, highlight, KIND_LABEL, parseReplaces, whenLabel } from "./compose";
+import { windowOf } from "@/daily/validity";
 import { DRAFT_KEY, draftId, readDraft, writeDraft, type Draft } from "./draft";
 import { Glyph } from "./glyph";
 
@@ -140,6 +141,11 @@ export function Composer({
   const auto = detectKind(text);
   const kind: EntryKind = picked ?? auto ?? "worked";
   const replaces = parseReplaces(text);
+  // The dates it will be held to, shown while typing so a misread is caught here.
+  const applies = useMemo(() => {
+    const now = new Date(), w = kind === "decided" ? windowOf(text, now) : null;
+    return w && ((w.from && Date.parse(w.from) > now.getTime()) || (w.until && Date.parse(w.until) > now.getTime())) ? w : null;
+  }, [text, kind]);
   // An earlier decision this one can't hold together with (daily/clash.ts).
   // It asks once per draft; the answer lives with the draft and nowhere else.
   const [answer, setAnswer] = useState<{ id: string; replaces: boolean } | null>(null);
@@ -248,7 +254,8 @@ export function Composer({
                 <button type="button" aria-label={`Remove ${s.name}`} onClick={() => setSources((x) => x.filter((y) => y.id !== s.id))}>×</button>
               </span>
             ))}
-            {replaceTarget && <span className="td-chip td-chip-replace">Replaces #{replaceTarget.handle}</span>}
+            {replaceTarget && <span className="td-chip td-chip-replace">Replaces #{replaceTarget.handle}{applies?.from ? ` ${whenLabel({ startsAt: applies.from })!.replace("From", "from")}` : ""}</span>}
+            {applies && !(replaceTarget && applies.from) && <span className="td-chip" title={`Read from “${applies.said.join("”, “")}”`}>{whenLabel({ ...(applies.from ? { startsAt: applies.from } : { endsAt: applies.until! }) })}</span>}
             {replaces && !replaceTarget && <span className="td-chip td-chip-warn">No entry #{replaces}</span>}
           </div>
           <input ref={fileRef} type="file" accept={TEXT_TYPES} multiple hidden onChange={(e) => void attach(e.target.files)} />
@@ -301,12 +308,14 @@ export function Composer({
               const e = engine.entry(h.entryId);
               if (!e) return null;
               const by = h.supersededBy ? engine.entry(h.supersededBy) : undefined;
+              const when = whenLabel({ ...h, then: by?.handle });
               return (
                 <li key={h.entryId} className={h.stale ? "is-stale" : ""}>
                   <Glyph kind={e.kind} task={e.task} />
                   <span className="td-related-text">
                     {highlight(e.text, h.matched).map((r, i) => (r.hit ? <mark key={i}>{r.t}</mark> : <span key={i}>{r.t}</span>))}
-                    {by && <em className="td-stale-note"> replaced by #{by.handle}</em>}
+                    {by && h.stale && <em className="td-stale-note"> replaced by #{by.handle}</em>}
+                    {when && <> <em className="td-stale-note">{when[0]!.toLowerCase() + when.slice(1)}</em></>}
                   </span>
                   <button type="button" className="td-link-btn" onClick={() => linkHandle(e.handle)} aria-label={`Link #${e.handle} in this entry`}>
                     #{e.handle}

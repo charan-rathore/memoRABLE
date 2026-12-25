@@ -47,6 +47,9 @@ const NAMES = RIVALS.map((family) => [...family].sort((a, b) => b.length - a.len
 const SAME: Record<string, string> = { postgresql: "postgres", golang: "go", mongo: "mongodb", anthropic: "claude", nightly: "daily", mandatory: "required" };
 const ON = new Set(["on", "enabled", "enable", "allow", "allowed"]), OFF = new Set(["off", "disabled", "disable", "forbid", "blocked", "banned"]);
 const DROP = /\b(?:drop|dropping|remove|stop(?: using)?|no more|no longer (?:use|using|allow|support)?|without|retire|ditch|get rid of|instead of|not)\s+(?:the\s+|using\s+)?([a-z][\w.#-]*(?:\s[a-z][\w.#-]*)?)/g;
+/** "Don't use Redis", "never commit to main". Weaker than dropping it: this holds for its own subject only. */
+const DENY = /\b(?:do not|don't|does not|doesn't|never|avoid|won't|will not|must not|mustn't|should not|shouldn't|cannot|can't)\s+(?:directly\s+)?([a-z][\w.#-]*(?:\s[a-z][\w.#-]*)?)/g;
+const NUMBER: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", twelve: "12" };
 const UNIT: Record<string, [string, number]> = {
   ms: ["time", 0.001], millisecond: ["time", 0.001], s: ["time", 1], sec: ["time", 1], second: ["time", 1], m: ["time", 60], min: ["time", 60], minute: ["time", 60],
   h: ["time", 3600], hour: ["time", 3600], d: ["time", 86400], day: ["time", 86400], week: ["time", 604800], month: ["time", 2592000], year: ["time", 31536000],
@@ -60,17 +63,20 @@ const FRAME = new Set(
    "start new old until from time times per every each first out back too also well legal asked later over under around only still drop dropped dropping remove stop more longer without retire ditch instead monday tuesday wednesday thursday friday saturday sunday").split(" ").map(stem),
 );
 
-type Read = { about: Set<string>; picks: Map<number, string>; values: Array<{ unit: string; n: number; text: string }>; side: 1 | -1 | 0; dropped: Set<string>; words: Set<string>; places: Set<string>; also: boolean };
+type Read = { about: Set<string>; picks: Map<number, string>; values: Array<{ unit: string; n: number; raw: string; text: string }>; side: 1 | -1 | 0; dropped: Set<string>; denied: Set<string>; /** Each stem and the word it came from, for the screen. */ words: Map<string, string>; places: Set<string>; also: boolean };
 
 function read(text: string): Read {
-  let t = ` ${text.toLowerCase().replace(/#[a-z0-9]{6}\b/g, " ").replace(/[’]/g, "'").replace(/[^a-z0-9.#%'\s-]/g, " ").replace(/\.(?=\s|$)/g, " ").replace(/\s+/g, " ")} `;
+  const plain = text.toLowerCase().replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/\bv(?=\d)/g, "").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve)\b(?! (?:of|less|more)\b)/g, (w) => NUMBER[w]!);
+  let t = ` ${plain.replace(/#[a-z0-9]{6}\b/g, " ").replace(/[’]/g, "'").replace(/[^a-z0-9.#%'\s-]/g, " ").replace(/\.(?=\s|$)/g, " ").replace(/\s+/g, " ")} `;
   const also = /\b(?:too|also|as well|alongside|in addition)\b/.test(t);
   const dropped = new Set<string>();
   for (const m of t.matchAll(DROP)) for (const w of m[1]!.split(" ")) { const s = stem(w); if (!FRAME.has(s) && !STOP.has(w) && w.length > 2) dropped.add(s); }
+  const denied = new Set<string>();
+  for (const m of t.matchAll(DENY)) for (const w of m[1]!.split(" ")) { const s = stem(w); if (!FRAME.has(s) && !STOP.has(w) && w.length > 2) denied.add(s); }
   const values: Read["values"] = [];
-  t = t.replace(/\s(\d+(?:\.\d+)?)\s?(%|[a-z]+)?/g, (whole, n: string, u?: string) => {
+  t = t.replace(/\s(\d+(?:\.\d+)*)\s?(%|[a-z]+)?/g, (whole, n: string, u?: string) => {
     const unit = u ? UNIT[u] ?? UNIT[u.replace(/s$/, "")] : undefined;
-    values.push({ unit: unit?.[0] ?? "count", n: Number(n) * (unit?.[1] ?? 1), text: whole.trim() });
+    values.push({ unit: unit?.[0] ?? "count", n: parseFloat(n) * (unit?.[1] ?? 1), raw: n, text: (u && !unit && STOP.has(u) ? n : whole).trim() });
     return unit ? " " : ` ${u ?? ""}`;
   });
   const picks = new Map<number, string>(), taken = new Set<string>();
@@ -92,7 +98,7 @@ function read(text: string): Read {
     const s = stem(w);
     if (!FRAME.has(s) && !STOP.has(w)) about.add(s);
   }
-  return { about, picks, values, side, dropped, words: new Set(words.map(stem)), places, also };
+  return { about, picks, values, side, dropped, denied, words: new Map(words.map((w) => [stem(w), w])), places, also };
 }
 const STOP = new Set("a an the and or of to in on for with by is are be was it its this that these those our your my we i them they he she you us user users as at if then than so but not no do does did will would can could may has have had into via".split(" "));
 
@@ -123,12 +129,19 @@ function between(a: Read, b: Read): Omit<Clash, "entryId"> | null {
 
   // "no more Google login", "drop Tailwind": the later one gives up what the earlier one took.
   const given = [...b.dropped].filter((w) => a.words.has(w) && !a.dropped.has(w));
-  if (given.length) return { kind: "side", was: given.join(" "), now: `no ${given.join(" ")}`, about: shared.length ? shared : given };
+  const put = (gone: string[]) => gone.map((w) => a.words.get(w) ?? b.words.get(w) ?? w).join(" ");
+  if (given.length) return { kind: "side", was: put(given), now: `no ${put(given)}`, about: shared.length ? shared : given };
 
   if (!shared.length) return null;
   // Each side names something the other doesn't: two decisions, not one that changed.
   const own = (x: Read, y: Read) => [...x.about].some((w) => !y.about.has(w));
   if (own(a, b) && own(b, a)) return sameSubject(a, b, shared);
+
+  // "Never commit to main", then "commit to main for hotfixes", and the other way round.
+  const refuses = (x: Read, y: Read) => [...x.denied].filter((w) => y.words.has(w) && !y.denied.has(w) && !y.dropped.has(w));
+  const now = refuses(b, a), was = refuses(a, b);
+  if (now.length) return { kind: "side", was: put(now), now: `no ${put(now)}`, about: shared };
+  if (was.length) return { kind: "side", was: `no ${put(was)}`, now: put(was), about: shared };
 
   if (!b.also) for (const [family, now] of b.picks) {
     const was = a.picks.get(family);
@@ -137,10 +150,13 @@ function between(a: Read, b: Read): Omit<Clash, "entryId"> | null {
   if (a.side && b.side && a.side !== b.side) return { kind: "side", was: a.side > 0 ? "on" : "off", now: b.side > 0 ? "on" : "off", about: shared };
   if (a.values.length === 1 && b.values.length === 1) {
     const [x] = a.values, [y] = b.values;
-    if (x!.unit === y!.unit && x!.n !== y!.n) return { kind: "value", was: x!.text, now: y!.text, about: shared };
+    if (x!.unit === y!.unit && differ(x!, y!)) return { kind: "value", was: x!.text, now: y!.text, about: shared };
   }
   return sameSubject(a, b, shared);
 }
+
+/** 3.1 and 3.10 are the same number but not the same version, and 18.2.0 is only a version. */
+const differ = (x: Read["values"][number], y: Read["values"][number]) => x.n !== y.n || (x.unit === "count" && x.raw.includes(".") && y.raw.includes(".") && x.raw !== y.raw);
 
 /**
  * No visible contradiction, but the same subject stated again: "Library crate

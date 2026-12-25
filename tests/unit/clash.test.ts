@@ -47,6 +47,28 @@ describe("bench/clash", () => {
   });
 });
 
+describe("clashBetween", () => {
+  it.each([
+    ["Use Redis for sessions", "Don't use Redis for sessions", "redis", "no redis"],
+    ["Don't use Redis for sessions", "Use Redis for sessions", "no redis", "redis"],
+    ["Never commit to main directly", "Commit to main directly for hotfixes", "no commit", "commit"],
+    ["We won't support IE11", "We support IE11", "no ie11", "ie11"],
+    ["Free plan has 1,000 requests", "Free plan has 5,000 requests", "1000 requests", "5000 requests"],
+    ["Uploads are limited to 10 MB", "Uploads are limited to 1,000 MB", "10 mb", "1000 mb"],
+    ["Pin React to v18", "Pin React to v19", "18", "19"],
+    ["Pin React to 18.2.0", "Pin React to 18.3.1", "18.2.0", "18.3.1"],
+    ["Python 3.1 is the minimum", "Python 3.10 is the minimum", "3.1", "3.10"],
+    ["Two reviewers per PR", "One reviewer per PR", "2 reviewers", "1 reviewer"],
+  ])("%s / %s", (earlier, later, was, now) => expect(clashBetween(earlier, later)).toMatchObject({ was, now }));
+
+  it.each([
+    ["Cache pages in Redis", "Don't use Redis for sessions"], ["Don't use Redis for sessions", "Cache pages in Redis"],
+    ["Don't deploy on Fridays", "Deploy docs on every merge"], ["Never log passwords", "Log request ids"], ["Don't retry payments", "Retry webhooks 5 times"],
+    ["Avoid class components in React", "Use React for the dashboard"], ["One database per tenant", "One repo per service"],
+    ["Uploads are limited to 1 GB", "Uploads are limited to 1,000 MB"], ["Don't use Redis for sessions", "Don't use Redis for sessions or queues"],
+  ])("both can hold: %s / %s", (earlier, later) => { const c = clashBetween(earlier, later); expect(c && c.kind !== "subject").toBeFalsy(); });
+});
+
 describe("clashesWith", () => {
   it("asks about decisions in force only, and never replaces one by itself", async () => {
     const e = await open();

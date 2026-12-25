@@ -18,10 +18,13 @@ const display = localFont({
 const geistMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-geist-mono", weight: "100 900", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "memoRABLE · Memory for engineering work",
+  metadataBase: new URL("https://memo-rable.vercel.app"),
+  title: "memoRABLE · A daily log and decision record for engineers",
   description:
     "Record what you worked on, learned and decided. Search it together with your GitHub issues, find the decision and the reason behind it, and turn documents into source-backed briefs. Runs in your browser.",
   robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: "memoRABLE" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

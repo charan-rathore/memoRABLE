@@ -51,15 +51,24 @@ const DATE = [
   `q[1-4](?:,? ${YEAR})?`, `(?:the )?(?:next|this) (?:${PERIOD}|${WEEKDAY})`, WEEKDAY, "tomorrow", "today", `${YEAR}`,
 ].join("|");
 const END = `(?:the )?end of (?:the )?(?:${DATE}|${PERIOD})`;
-/** Not half of something longer: "Q1-Q3", "March-based". And "a trip starting on 1 January is…" dates the trip, not the decision. */
-const DONE = "(?![\\w–~-])(?! (?:is|are|was|were|1[89]\\d\\d)\\b)";
+/** A word after a number that makes it a count: "up to 2048 entries", "2027 ms". */
+const UNIT = "(?:[kmgt]i?b|bytes?|bits?|chars?|characters|ms|millis\\w*|s|secs?|seconds|min(?:ute)?s|hours|px|pixels|tokens?|rows?|entries|items?|records?|messages?|events?|requests?|users?|files?|lines?|connections?|threads?|workers?|keys?|rpm|rps|qps|hz)";
+/**
+ * Not half of something longer: "Q1-Q3", "March-based", "Friday's", "may.yml". And
+ * "a trip starting on 1 January is…" dates the trip, not the decision.
+ */
+const DONE = `(?![\\w–~-]|'s|\\.\\w)(?! (?:is|are|was|were|has|have|had|will|would|can|could|may|might|must|should|1[89]\\d\\d|${UNIT})\\b)`;
 const re = (lead: string, body: string) => new RegExp(`\\b(${lead}) (${body})${DONE}`, "gi");
 const FROM = re("from|starting(?: from| in| on)?|effective(?: from)?|as of|as from|beginning(?: in| on)?", `${END}|${DATE}`);
 const UNTIL = re("until|till|up to|through|valid to|ends?(?: on)?|expires?(?: on| in)?", `${END}|${DATE}`);
 const NEXT = new RegExp(`\\bfor the next (\\d{1,3}|two|three|four|six) (day|week|month)s\\b|\\bfor the next (${PERIOD})\\b`, "i");
-const RANGE = new RegExp(`\\bfrom (${DATE}) (?:to|-|–) (${DATE})(?![\\w-])`, "i");
+const RANGE = new RegExp(`\\bfrom (${DATE}) (?:to|-|–) (${DATE})(?![\\w-]|'s|\\.\\w)(?! ${UNIT}\\b)`, "i");
 /** "January 1 to 10": the second day borrows the month. */
 const DAYSPAN = new RegExp(`\\bfrom (${MONTH}) (\\d{1,2})${ORD} (?:to|-|–) (\\d{1,2})${ORD}(?! ${MONTH})(?![\\w:-])`, "i");
+/** "Move the launch from March to May", "bump the target from 2022 to 2024": the old value and the new one, not a window. */
+const MOVED = /\b(?:mov(?:e|ed|es|ing)|chang(?:e|ed|es|ing)|bump(?:ed|s|ing)?|shift(?:ed|s|ing)?|postpon(?:e|ed|es|ing)|delay(?:ed|s|ing)?|push(?:ed|es|ing)?|reschedul(?:e|ed|es|ing)|slip(?:ped|s|ping)?|updat(?:e|ed|es|ing)|upgrad(?:e|ed|es|ing)|switch(?:ed|es|ing)?|extend(?:ed|s|ing)?|brought forward|bring forward)\b[^.;:,]*$/i;
+/** "We used Redis until March 2026": how it was, not when a decision ends. */
+const WAS = /\b(?:was|were|had|used to|(?:we|they|it|i) (?:used|ran|stayed|lived|kept|worked|supported|stored))\b(?:(?! to )[^.;:,])*$/i;
 /** "Backups run from Monday to Friday" is a weekly habit, not a window. */
 const HABIT = new RegExp(`\\bfrom ${WEEKDAY} (?:to|till|until|through|-|–) ${WEEKDAY}\\b`, "i");
 const COUNT: Record<string, number> = { two: 2, three: 3, four: 4, six: 6 };
@@ -120,6 +129,10 @@ function spanOf(phrase: string, wrote: Date, back: boolean): Span | null {
 export function windowOf(text: string, wrote: Date): Window | null {
   const t = text.replace(/[’]/g, "'").replace(/\s+/g, " ").replace(DAYSPAN, "from $1 $2 to $1 $3");
   if (HABIT.test(t)) return null;
+  /** What the match can't be a date of, from the words before it and its own. */
+  const not = (at: number, lead: string, phrase: string) =>
+    (/^up to$/i.test(lead) && /^20\d\d$/.test(phrase)) // "up to 2048" is a limit
+    || (phrase === "may" && /^ \w/.test(t.slice(at + lead.length + 1 + phrase.length))); // "requests starting may be retried"
   const said: string[] = [];
   let from: Date | undefined, until: Date | undefined;
   /** "Until Friday" keeps Friday; "until March" stops when March starts; "through March" keeps it. */
@@ -131,12 +144,16 @@ export function windowOf(text: string, wrote: Date): Window | null {
     return atEnd || oneDay || /^(?:through|ends?|expires?|valid to)/i.test(lead) ? s.end : s.start;
   };
   const range = t.match(RANGE);
+  if (range && MOVED.test(t.slice(0, range.index))) return null;
+  // Bare numbers that started years ago are a range of something else, like ports.
+  if (range && /^20\d\d$/.test(range[1]!) && /^20\d\d$/.test(range[2]!) && +range[1]! < wrote.getFullYear() - 2) return null;
   if (range) {
     const a = spanOf(range[1]!, wrote, true), b = a && spanOf(range[2]!, a.start, false);
     if (a && b && b.end > a.start) { from = a.start; until = b.end; said.push(range[0]); }
   }
   if (!range) {
     for (const m of t.matchAll(FROM)) {
+      if (not(m.index, m[1]!, m[2]!)) continue;
       const atEnd = m[2]!.match(/^(?:the )?end of (?:the )?(.+)$/i);
       const s = spanOf(atEnd ? atEnd[1]! : m[2]!, wrote, true);
       const at = s && (atEnd ? s.end : s.start);
@@ -145,6 +162,7 @@ export function windowOf(text: string, wrote: Date): Window | null {
       if (at) { from = at; said.push(m[0]); break; }
     }
     for (const m of t.matchAll(UNTIL)) {
+      if (not(m.index, m[1]!, m[2]!) || WAS.test(t.slice(0, m.index))) continue;
       const d = last(m[1]!, m[2]!);
       if (d) { until = d; said.push(m[0]); break; }
     }

@@ -25,6 +25,20 @@ describe("bench/validity", () => {
     expect(invented).toBeLessThanOrEqual(split === "dev" ? 3 : 4);
   });
 
+  it.each([
+    ["a limit", "Cache up to 2048 entries"], ["a duration", "Retries wait up to 2027 ms"], ["a batch size", "Allow batches of up to 2000 rows"],
+    ["ports", "Listen on ports from 2000 to 2050"], ["old and new versions", "Bump the TypeScript target from 2022 to 2024"],
+    ["a moved date", "Moved the launch from March to May"], ["a postponed quarter", "Postpone the migration from Q1 to Q2"],
+    ["the verb may", "Any request starting may be retried twice"], ["a file name", "Read the defaults from may.yml"], ["someone's dashboard", "Read the errors through Friday's dashboard"],
+    ["how it was", "We used Redis for sessions until March 2026, now it is Postgres"], ["what was supported", "The old API was supported until 2025, so its tests can go"],
+  ])("doesn't take %s for a date", (_, text) => expect(windowOf(text, new Date("2026-12-25T10:00:00"))).toBeNull());
+
+  it.each([
+    ["From 2027 we only support Node 24", "2027-01-01", null], ["Until 2027 we keep the v1 API", null, "2027-01-01"], ["Test on Android through 2027", null, "2028-01-01"],
+    ["Starting May we bill monthly", "2027-05-01", null], ["We move to Postgres. Redis stays from January to March", "2027-01-01", "2027-04-01"],
+    ["We decided it was simplest to stay on Redis until March", null, "2027-03-01"], ["Support Node 20 until April 2026", null, "2026-04-01"],
+  ])("still reads: %s", (text, from, until) => expect(read(text, "2026-12-25")).toEqual([from, until]));
+
   it("finds no dates in 144 real decision titles that have none", () => {
     const { logs } = JSON.parse(readFileSync("bench/clash/real-logs.json", "utf8")) as { logs: Array<{ decisions: Array<{ title: string }> }> };
     const found = logs.flatMap((l) => l.decisions).filter((d) => windowOf(d.title, new Date("2026-12-22T10:00:00"))).map((d) => d.title);

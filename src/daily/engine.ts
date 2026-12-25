@@ -1,3 +1,4 @@
+import { clashesWith, type Clash } from "./clash";
 import { DESIRED_RETENTION, dueOf, intervalDays, review as fsrsReview, type Grade } from "./fsrs";
 import { apply, createsReplacementCycle, handleOf, project, projectAsOf, RECONFIRM_KINDS } from "./projection";
 import { rankNext, type PlanCandidate } from "./planner";
@@ -178,6 +179,15 @@ export class DailyEngine {
     }
     this.receipt({ op: "recall", started: t0, scanned: r.scanned, cache: r.cache, invalidated: 0 });
     return { ...r, linked };
+  }
+
+  /**
+   * Earlier decisions still in force that this text can't hold together with
+   * (clash.ts). Only ever a question for the person writing: nothing is
+   * superseded until they say so.
+   */
+  clashes(text: string, except?: string): Clash[] {
+    return clashesWith(this.state, text, except ? { except } : {});
   }
 
   next(limit = 3): PlanCandidate[] {

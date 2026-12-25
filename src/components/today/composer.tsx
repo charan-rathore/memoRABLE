@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
-import { detectKind, formatMs, highlight, KIND_LABEL, parseReplaces } from "./compose";
+import { stem } from "@/daily/lexical";
+import { dayKey, dayLabel, detectKind, formatMs, highlight, KIND_LABEL, parseReplaces } from "./compose";
 import { DRAFT_KEY, draftId, readDraft, writeDraft, type Draft } from "./draft";
 import { Glyph } from "./glyph";
 
@@ -139,7 +140,17 @@ export function Composer({
   const auto = detectKind(text);
   const kind: EntryKind = picked ?? auto ?? "worked";
   const replaces = parseReplaces(text);
-  const replaceTarget = replaces ? engine.findByHandle(replaces) : undefined;
+  // An earlier decision this one can't hold together with (daily/clash.ts).
+  // It asks once per draft; the answer lives with the draft and nowhere else.
+  const [answer, setAnswer] = useState<{ id: string; replaces: boolean } | null>(null);
+  useEffect(() => { if (!text.trim()) setAnswer(null); }, [text]);
+  const clash = useMemo(
+    () => (kind === "decided" && !replaces && text.trim().length > 8 ? engine.clashes(text)[0] : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [text, kind, replaces, rev, engine],
+  );
+  const clashEntry = clash ? engine.entry(clash.entryId) : undefined;
+  const replaceTarget = replaces ? engine.findByHandle(replaces) : answer?.replaces && answer.id === clash?.entryId ? clashEntry : undefined;
 
   // Capture triggers recall: what you already know about this, as you type.
   const related = useMemo(() => {
@@ -260,7 +271,26 @@ export function Composer({
         <p className="td-error" role="status">This browser won&apos;t keep a draft. Save the entry before you leave.</p>
       )}
 
-      {related && related.hits.length > 0 && (
+      {clash && clashEntry && answer?.id !== clash.entryId && (
+        <div className="td-clash" role="status">
+          <p className="td-clash-ask">
+            {clash.kind === "subject" ? "You already decided something about this." : "These can't both be true."} Does this replace it?
+          </p>
+          <p className="td-clash-old">
+            <Glyph kind="decided" />
+            <span>
+              {highlight(clashEntry.text, clash.kind === "subject" ? clash.about : clash.was.toLowerCase().split(/\s+/).map(stem)).map((r, i) => (r.hit ? <mark key={i}>{r.t}</mark> : <span key={i}>{r.t}</span>))}
+              <em> {dayLabel(dayKey(clashEntry.createdAt))}</em>
+            </span>
+          </p>
+          <div className="td-clash-do">
+            <button type="button" className="td-save sm" onClick={() => { setAnswer({ id: clash.entryId, replaces: true }); inputRef.current?.focus(); }}>Yes, it replaces #{clashEntry.handle}</button>
+            <button type="button" className="td-ghost" onClick={() => { setAnswer({ id: clash.entryId, replaces: false }); inputRef.current?.focus(); }}>No, both hold</button>
+          </div>
+        </div>
+      )}
+
+      {related && related.hits.length > 0 && !(clash && answer?.id !== clash.entryId) && (
         <div className="td-related" aria-live="polite">
           <p className="td-related-head">
             You have {related.hits.length === 1 ? "one related entry" : `${related.hits.length} related entries`}

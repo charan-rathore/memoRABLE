@@ -146,6 +146,14 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
 .td-error { color: var(--danger); font-size: 13px; margin: 8px 2px 0; }
 
 /* related-as-you-type: the product's signature moment */
+/* Two decisions that can't both hold (daily/clash.ts): a question, not an alarm. */
+.td-clash { margin-top: 10px; padding: 14px 14px 12px; border: 1px solid var(--line-2); border-left: 2px solid var(--decided); border-radius: 12px; background: var(--raise-2); animation: td-swap 320ms var(--spring) both; }
+.td-clash p { margin: 0; } .td-clash-ask { font-size: 14.5px; font-weight: 550; }
+.td-clash-old { display: grid; grid-template-columns: 14px 1fr; gap: 10px; align-items: baseline; margin: 8px 0 12px !important; font-size: 14px; color: var(--muted); }
+.td-clash-old mark { background: none; color: var(--text); text-decoration: underline; text-decoration-color: var(--decided); text-underline-offset: 3px; } .td-clash-old em { font-style: normal; color: var(--faint); white-space: nowrap; }
+.td-clash-do { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .td-clash { animation: none; } }
+
 .td-related {
   margin-top: 10px; padding: 10px 6px 6px; border-radius: 12px;
   border: 1px dashed var(--line-2);

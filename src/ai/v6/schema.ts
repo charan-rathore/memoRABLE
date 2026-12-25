@@ -15,7 +15,6 @@ export const TIMELINE_MODES = [
   "none",
 ] as const;
 
-export const CONFIDENCE_LEVELS = ["high", "medium", "low", "none"] as const;
 export const DATE_ROLES = ["event_date", "deadline", "mention_date", "authored_date"] as const;
 export const SIGNAL_TYPES = [
   "pattern",
@@ -153,8 +152,6 @@ export const v6ExtractionSchema = z
 
 export type V6Extraction = z.infer<typeof v6ExtractionSchema>;
 export type V6TimelineMode = (typeof TIMELINE_MODES)[number];
-export type TimelineConfidenceLevel = (typeof CONFIDENCE_LEVELS)[number];
-
 /** Soft parse: coerce missing arrays / meta so Layer 3 can repair. */
 export function parseV6Extraction(raw: unknown): {
   ok: true;

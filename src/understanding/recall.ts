@@ -12,7 +12,6 @@ import type { Intent } from "./intent";
 import {
   clampWords,
   decapitalize,
-  overlap,
   readsAsFragment,
   sentenceCase,
   shorten,
@@ -590,15 +589,6 @@ function readingMinutes(input: RecallInput): number {
     input.actions.length * 12 +
     80;
   return Math.max(1, Math.round(words / 230));
-}
-
-/**
- * Guard against the failure the spec cares most about: a snapshot that quietly
- * became a copy of the document's first paragraph.
- */
-export function isCopyOf(summary: string, sourceParagraph: string): boolean {
-  if (sourceParagraph.trim() === "") return false;
-  return overlap(summary, sourceParagraph) >= 0.8;
 }
 
 /** Snapshot heading: the document's own title, said as a thing to recall. */

@@ -5,7 +5,7 @@ import type { SearchHit } from "@/search/engine";
 import type { useRepoSearch } from "./use-repo-search";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
-import { dayLabel, formatMs, highlight, KIND_LABEL } from "./compose";
+import { dayLabel, formatMs, highlight, KIND_LABEL, whenLabel } from "./compose";
 import { Glyph } from "./glyph";
 import { LetterExport } from "./letter-export";
 
@@ -128,6 +128,7 @@ export function RecallPanel({ engine, rev, query, setQuery, inputRef, onHandle, 
               const e = engine.entry(h.entryId);
               if (!e) return null;
               const by = h.supersededBy ? engine.entry(h.supersededBy) : undefined;
+              const when = whenLabel({ ...h, then: by?.handle });
               return (
                 <li key={h.entryId} className={`td-result${h.stale ? " is-stale" : ""}`}>
                   <Glyph kind={e.kind} task={e.task} />
@@ -137,8 +138,9 @@ export function RecallPanel({ engine, rev, query, setQuery, inputRef, onHandle, 
                       <span>{dayLabel(toKey(e.createdAt))}</span>
                       <button type="button" className="td-handle-ref" onClick={() => onHandle(e.handle)}>#{e.handle}</button>
                       {h.stale && by && <span className="td-status s-superseded">Replaced by #{by.handle}</span>}
+                      {when && <span className={`td-status ${h.endedAt ? "s-superseded" : "s-when"}`}>{when}</span>}
                       {h.promoted && <span className="td-status s-current">Current decision</span>}
-                      {e.status && !h.stale && <span className={`td-status s-${e.status}`}>{e.status[0]!.toUpperCase() + e.status.slice(1)}</span>}
+                      {e.status && e.status !== "superseded" && !h.stale && <span className={`td-status s-${e.status}`}>{e.status[0]!.toUpperCase() + e.status.slice(1)}</span>}
                     </div>
                   </div>
                 </li>

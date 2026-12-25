@@ -1,0 +1,899 @@
+{
+ "about": "Indexes of real architecture decision records, titles and statuses as published, collected 22 December 2026 with a web search. `by` is the record that replaced this one, as its authors marked it.",
+ "logs": [
+  {
+   "source": "https://github.com/goldziher/basemind/blob/f5eed3e6f6fc8a7ed5b9c534afa60b9c0b6f5f13/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 0,
+     "title": "Record architecture decisions",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 1,
+     "title": "Unified typed code-graph model",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 2,
+     "title": "Edge provenance and confidence",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 3,
+     "title": "Graph traversal capabilities",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 4,
+     "title": "Community detection and deterministic labels",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 5,
+     "title": "Rendering engine — one payload, pluggable renderers",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 6,
+     "title": "Withdrawn",
+     "status": "Interactive UI — Tauri desktop app",
+     "by": null
+    },
+    {
+     "n": 7,
+     "title": "Agent-launchable UI display tool",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 8,
+     "title": "Documents ↔ code graph",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 9,
+     "title": "Rationale / decision nodes",
+     "status": "Superseded by ADR-0017",
+     "by": 17
+    },
+    {
+     "n": 10,
+     "title": "Branch, integration & release strategy",
+     "status": "Superseded by ADR-0026",
+     "by": 26
+    },
+    {
+     "n": 11,
+     "title": "MCP tool-surface redesign — consolidation into nine domains",
+     "status": "Superseded by ADR-0018",
+     "by": 18
+    },
+    {
+     "n": 12,
+     "title": "Per-file trigram bloom prefilter for code grep",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 13,
+     "title": "Comms robustness: correlated requests, bounded waits, idempotent posts, relay replay",
+     "status": "Accepted (amended by ADR-0021, ADR-0024, ADR-0030)",
+     "by": null
+    },
+    {
+     "n": 14,
+     "title": "Executable CLI/MCP parity guard",
+     "status": "Accepted (amended by ADR-0018, ADR-0023)",
+     "by": null
+    },
+    {
+     "n": 15,
+     "title": "Bound document extraction with a thread cap, tombstones and a phase budget",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 16,
+     "title": "Shared base index with per-worktree overlays",
+     "status": "Superseded by ADR-0028",
+     "by": 28
+    },
+    {
+     "n": 17,
+     "title": "Surface reduction — remove graph, web, shell, token-saving and review queue",
+     "status": "Accepted (amended by ADR-0022)",
+     "by": null
+    },
+    {
+     "n": 18,
+     "title": "MCP surface — verb tools with exact schemas",
+     "status": "Accepted (amended by ADR-0020, ADR-0022, ADR-0030)",
+     "by": null
+    },
+    {
+     "n": 19,
+     "title": "Library crate layering",
+     "status": "Superseded by ADR-0023",
+     "by": 23
+    },
+    {
+     "n": 20,
+     "title": "Verb-tool contract — no output schemas, always-load scope, kept domain tools",
+     "status": "Accepted (amended by ADR-0021, ADR-0022, ADR-0030)",
+     "by": null
+    },
+    {
+     "n": 21,
+     "title": "Agent comms v2 — stable identity, per-actor delivery, three deferred tools",
+     "status": "Accepted (amended by ADR-0027, ADR-0030)",
+     "by": null
+    },
+    {
+     "n": 22,
+     "title": "Surface ADR amendments — as-built facts and a measurable value gate",
+     "status": "Accepted (amended by ADR-0027, ADR-0030, ADR-0031)",
+     "by": null
+    },
+    {
+     "n": 23,
+     "title": "Library crate layering, revised",
+     "status": "Accepted (amended by ADR-0027, ADR-0032, ADR-0039)",
+     "by": null
+    },
+    {
+     "n": 24,
+     "title": "Daemon and process model — rendezvous scoped by protocol generation",
+     "status": "Accepted (amended by ADR-0028, ADR-0030, ADR-0045)",
+     "by": null
+    },
+    {
+     "n": 26,
+     "title": "Release and branch policy — trunk-based, three breaking releases",
+     "status": "Superseded by ADR-0027",
+     "by": 27
+    },
+    {
+     "n": 27,
+     "title": "Release and branch policy — trunk-based, one breaking release",
+     "status": "Accepted (amended by ADR-0035, ADR-0046)",
+     "by": null
+    },
+    {
+     "n": 28,
+     "title": "One content-keyed index per repository group",
+     "status": "Accepted (amended by ADR-0036, ADR-0041, ADR-0054)",
+     "by": null
+    },
+    {
+     "n": 29,
+     "title": "Document retrieval pipeline and retrieval store",
+     "status": "Accepted (amended by ADR-0037)",
+     "by": null
+    },
+    {
+     "n": 30,
+     "title": "As-built rules — daemon generations, verb-tool wire contract, store durability",
+     "status": "Accepted (amended by ADR-0033, ADR-0038, ADR-0045)",
+     "by": null
+    },
+    {
+     "n": 31,
+     "title": "Value gate by job — locating and reducing are judged differently",
+     "status": "Accepted (amended by ADR-0051, ADR-0055)",
+     "by": null
+    },
+    {
+     "n": 32,
+     "title": "Library crate layering as built — module table, schema validation, open edges",
+     "status": "Accepted (amended by ADR-0039)",
+     "by": null
+    },
+    {
+     "n": 33,
+     "title": "Store rules after the sixth storage review — evidence, collection, recovery",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 34,
+     "title": "Lean rows for the locating tools",
+     "status": "Accepted (amended by ADR-0052, ADR-0053)",
+     "by": null
+    },
+    {
+     "n": 35,
+     "title": "A dated marker for plugin content ahead of its release",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 36,
+     "title": "Group index as built — no rollout switch, the group lock, read-only opens",
+     "status": "Accepted (amended by ADR-0041, ADR-0043)",
+     "by": null
+    },
+    {
+     "n": 37,
+     "title": "Retrieval store amendments — liveness list, store version, group location, model identity",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 38,
+     "title": "Comms v2 cutover as built — agent tool replay and the closed open items",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 40,
+     "title": "Cross-harness agent launch — basemind-agents and serve --lead",
+     "status": "Accepted (amended by ADR-0044)",
+     "by": null
+    },
+    {
+     "n": 41,
+     "title": "Group sweep, BM25 holders, packed postings and group reaping",
+     "status": "Accepted (amended by ADR-0043)",
+     "by": null
+    },
+    {
+     "n": 42,
+     "title": "Hosted workspaces share the writer's handles; no in-RAM reference fallback",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 43,
+     "title": "Packed call name rows and cheaper hit expansion",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 44,
+     "title": "Launched agents use their comms thread, and start none of the user's MCP servers",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 45,
+     "title": "Daemon stop and idle rules as built after the comms v2 cutover",
+     "status": "Accepted (amended by ADR-0066)",
+     "by": null
+    },
+    {
+     "n": 46,
+     "title": "The release commit reaches main only after its release is public",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 47,
+     "title": "Analyses ship as daemon-answered CLI commands; the file-level import graph",
+     "status": "Accepted (amended by ADR-0052, ADR-0057)",
+     "by": null
+    },
+    {
+     "n": 48,
+     "title": "HTTP routes as symbols, client calls as call rows, linked by path",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 49,
+     "title": "Reading outside the repository — session transcripts and dependency documentation",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 50,
+     "title": "One engine configuration per process, and no environment below the root layer",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 51,
+     "title": "Value gate for the analysis kinds, failed baselines and the binary's identity",
+     "status": "Accepted (amended by ADR-0055)",
+     "by": null
+    },
+    {
+     "n": 52,
+     "title": "Locating rows as the shell prints them",
+     "status": "Accepted (amended by ADR-0053)",
+     "by": null
+    },
+    {
+     "n": 53,
+     "title": "Text answers encoded per tool, by measured tokens",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 54,
+     "title": "Per-view indexes go when the group index adopts their view",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 55,
+     "title": "A 1.4x reducing floor for read_around",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 56,
+     "title": "Memory scope: a path-keyed store, notes refiled on a remote change",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 57,
+     "title": "code impact: callers graded by resolution, and downstream dependencies",
+     "status": "Accepted (amended by ADR-0058)",
+     "by": null
+    },
+    {
+     "n": 58,
+     "title": "code impact: buckets, order of work and --fail-above",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 59,
+     "title": "code impact: changed symbols' dependents come from the index of their revision",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 60,
+     "title": "git hotspots --granularity symbol: per-symbol churn, percentiles, no composite score",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 61,
+     "title": "A workspace byte cap bounds the scan, and the code map is what it cuts",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 62,
+     "title": "The hot-workspace pool core lives in the engine",
+     "status": "Accepted (amends ADR-0039)",
+     "by": null
+    },
+    {
+     "n": 63,
+     "title": "Components are alef helpers, built and verified out of process",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 64,
+     "title": "The document and semantic stacks move out of the core in slices",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 65,
+     "title": "The semantic helper owns the vector store",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 66,
+     "title": "Client-waited rescans preempt background passes, and a stop cancels them",
+     "status": "Accepted (amends ADR-0045)",
+     "by": null
+    }
+   ]
+  },
+  {
+   "source": "https://github.com/radix-ng/primitives/blob/d21ea309822e5b6cc2f91c911b62c2de00f18b17/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 1,
+     "title": "Use Angular Composite as the Shared Navigation Layer",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 2,
+     "title": "Align the Popper Arrow with Base UI (stop hiding the uncentered arrow)",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 3,
+     "title": "Prefer a Base UI-like Popover Anatomy with a Template Portal Directive",
+     "status": "Superseded by ADR-0010",
+     "by": 10
+    },
+    {
+     "n": 4,
+     "title": "Keep Field Form-Agnostic and Defer Signal Forms Adapter",
+     "status": "Superseded by ADR-0018",
+     "by": 18
+    },
+    {
+     "n": 5,
+     "title": "Prefer the Owned Floating UI Stack over Angular CDK Menu and Overlay",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 6,
+     "title": "Centralize Headless State → data-* Mapping in Core",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 7,
+     "title": "Author Documentation as Markdown in a New AnalogJS App",
+     "status": "Rejected",
+     "by": null
+    },
+    {
+     "n": 8,
+     "title": "Unify Cropper Drag on Pointer Events",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 9,
+     "title": "Performance Benchmarks via Vitest Browser Mode",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 10,
+     "title": "Structural *rdxXxxPortal (portal + presence merged) — anatomy flattening",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 11,
+     "title": "WAAPI-based exit detection for presence",
+     "status": "Superseded by ADR-0084",
+     "by": 84
+    },
+    {
+     "n": 12,
+     "title": "Thin positioners — single-source popper inputs, unified CSS variables",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 13,
+     "title": "Dev-mode diagnostics & debuggability",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 14,
+     "title": "Unify Combobox & Autocomplete on one engine",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 15,
+     "title": "Base UI-aligned dismissal engine",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 16,
+     "title": "Scroll-lock parity and activation policy",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 17,
+     "title": "Floating focus manager (RdxFloatingFocusManager)",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 18,
+     "title": "Ship the Signal Forms Adapter ([rdxSignalField] + [rdxSignalForm])",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 19,
+     "title": "Standardize on Signal Forms — Remove CVA, Reactive/Template Support, and RdxFormRoot",
+     "status": "Rejected",
+     "by": null
+    },
+    {
+     "n": 20,
+     "title": "Opt-in Angular Signal Forms Submit Delegation",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 21,
+     "title": "Bridge NgControl State into Field Explicitly",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 22,
+     "title": "Use null for Empty Signal Date and Time Fields",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 23,
+     "title": "Complete the floating focus manager rollout (remainder of ADR 0017)",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 24,
+     "title": "Share label registration and interaction",
+     "status": "Accepted",
+     "by": null
+    }
+   ]
+  },
+  {
+   "source": "https://github.com/refactoringhq/tolaria/blob/1fa320383cbafd22e3034b7c20b23934882c779c/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 1,
+     "title": "Tauri v2 + React as application stack",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 2,
+     "title": "Filesystem as the single source of truth",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 3,
+     "title": "Single note open at a time (no tabs)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 4,
+     "title": "Vault vs app settings for state storage",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 5,
+     "title": "Tauri v2 iOS for iPad support (vs SwiftUI rewrite)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 6,
+     "title": "Flat vault structure (no type-based folders)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 7,
+     "title": "Title equals filename (slug sync)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 8,
+     "title": "Underscore convention for system properties",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 9,
+     "title": "Keyword-only search (remove semantic indexing)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 10,
+     "title": "Dynamic wikilink relationship detection",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 11,
+     "title": "MCP server for AI tool integration",
+     "status": "superseded → 0074",
+     "by": 74
+    },
+    {
+     "n": 12,
+     "title": "Claude CLI subprocess for AI agent",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 13,
+     "title": "Remove vault-based theming system",
+     "status": "superseded -> 0081",
+     "by": 81
+    },
+    {
+     "n": 14,
+     "title": "Git-based incremental vault cache",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 15,
+     "title": "Auto-save with 500ms debounce",
+     "status": "superseded → 0102",
+     "by": 102
+    },
+    {
+     "n": 16,
+     "title": "Sentry + PostHog telemetry with consent",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 17,
+     "title": "Canary release channel and feature flags",
+     "status": "superseded → 0057",
+     "by": 57
+    },
+    {
+     "n": 18,
+     "title": "CodeScene code health gates in CI",
+     "status": "superseded → 0064",
+     "by": 64
+    },
+    {
+     "n": 19,
+     "title": "GitHub device flow OAuth for vault sync",
+     "status": "superseded → 0056",
+     "by": 56
+    },
+    {
+     "n": 20,
+     "title": "Keyboard-first design principle",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 21,
+     "title": "Push directly to main (no PRs)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 22,
+     "title": "BlockNote as the rich text editor",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 23,
+     "title": "Repair Vault auto-bootstrap pattern",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 24,
+     "title": "Vault cache stored outside vault directory",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 25,
+     "title": "type: as canonical field (replacing Is A:)",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 26,
+     "title": "Props-down callbacks-up (no global state)",
+     "status": "superseded → 0115",
+     "by": 115
+    },
+    {
+     "n": 27,
+     "title": "Dual AI architecture (API chat + CLI agent)",
+     "status": "superseded",
+     "by": null
+    },
+    {
+     "n": 28,
+     "title": "CLI agent only — no direct Anthropic API key",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 29,
+     "title": "Domain command builder pattern for useCommandRegistry",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 30,
+     "title": "Rust commands/ module split by domain",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 31,
+     "title": "Full App instance for secondary note windows",
+     "status": "active",
+     "by": null
+    },
+    {
+     "n": 32,
+     "title": "Git actions (Changes, Pulse, Commit) in status bar, not sidebar",
+     "status": "active",
+     "by": null
+    }
+   ]
+  },
+  {
+   "source": "https://github.com/vasihemanth/tokentelemetry/blob/097160e57f2ed49f816692e8376848d3f5662667/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 1,
+     "title": "Record architecture decisions in the repo",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 2,
+     "title": "Durable SQLite rollup for analytics history",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 3,
+     "title": "Docs + resources site with Fumadocs in the marketing app",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 5,
+     "title": "Report OMP session cost verbatim, not recomputed",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 6,
+     "title": "Answer cross-agent questions with on-demand lexical search and MCP tools",
+     "status": "Superseded by ADR-0007",
+     "by": 7
+    },
+    {
+     "n": 7,
+     "title": "Add opt-in local semantic search and an Ask agent to Recall",
+     "status": "Proposed",
+     "by": null
+    },
+    {
+     "n": 8,
+     "title": "Index each project's non-code knowledge for semantic recall, with a model lock",
+     "status": "Proposed",
+     "by": null
+    }
+   ]
+  },
+  {
+   "source": "https://github.com/supabase/cli/blob/b17d8f4549311095914777df67deb94e35030afd/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 0,
+     "title": "Use ADR to Record Decisions",
+     "status": "accepted",
+     "by": null
+    },
+    {
+     "n": 1,
+     "title": "CLI DX Architecture: The 7 Pillars",
+     "status": "accepted",
+     "by": null
+    },
+    {
+     "n": 2,
+     "title": "CLI Product Metrics",
+     "status": "accepted",
+     "by": null
+    },
+    {
+     "n": 3,
+     "title": "Self-Documenting CLI & Documentation Strategy",
+     "status": "accepted",
+     "by": null
+    },
+    {
+     "n": 4,
+     "title": "CLI Design Goals & Development Workflows",
+     "status": "accepted",
+     "by": null
+    },
+    {
+     "n": 5,
+     "title": "OpenAPI-Driven Code Generation for CRUD Commands",
+     "status": "proposed",
+     "by": null
+    },
+    {
+     "n": 6,
+     "title": "Environment Management & Variable Resolution",
+     "status": "proposed",
+     "by": null
+    },
+    {
+     "n": 7,
+     "title": "Real-time Progress in Command Handlers",
+     "status": "proposed",
+     "by": null
+    }
+   ]
+  },
+  {
+   "source": "https://github.com/randsum/randsum/blob/2ab604d691eb7736ce3e5f1516a663cc68702bc4/docs/adr/README.md",
+   "decisions": [
+    {
+     "n": 1,
+     "title": "Unified games package with subpath exports",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 2,
+     "title": "Code generation from JSON specs",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 3,
+     "title": "Notation as separate zero-dependency package",
+     "status": "Superseded by ADR-005",
+     "by": 5
+    },
+    {
+     "n": 4,
+     "title": "Literal types over branded types for public API",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 5,
+     "title": "Merge @randsum/notation back into @randsum/roller",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 6,
+     "title": "Notation scope boundary — single roll expressions only",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 9,
+     "title": "Public API surface reduction for @randsum/roller",
+     "status": "Accepted",
+     "by": null
+    },
+    {
+     "n": 19,
+     "title": "CLI shipped without Ink; dice-ui has no TUI target",
+     "status": "Superseded (CLI retired, #1249)",
+     "by": null
+    }
+   ]
+  }
+ ]
+}

@@ -8,6 +8,8 @@ import type { DailyEvent } from "./types";
 export interface EventStore {
   load(workspaceId: string): Promise<DailyEvent[]>;
   append(event: DailyEvent): Promise<void>;
+  /** How many events are stored. More than this engine knows about means another tab wrote some. */
+  count(workspaceId: string): Promise<number>;
   /**
    * Remove an entry's text from every stored event, in place. Used by explicit
    * deletion. The tombstone event remains so the deletion itself is auditable.
@@ -31,6 +33,7 @@ export class MemoryStore implements EventStore {
     log.push(structuredClone(event));
     this.logs.set(event.workspaceId, log);
   }
+  async count(workspaceId: string) { return this.logs.get(workspaceId)?.length ?? 0; }
   async redact(workspaceId: string, entryId: string) {
     const log = this.logs.get(workspaceId) ?? [];
     let n = 0;

@@ -200,7 +200,7 @@ export function useRepoSearch(engine: DailyEngine | null, rev: number) {
     const t = token?.trim() || prev?.token;
     setSyncing(repo);
     try {
-      const res = await syncRepo(prev ?? { repo }, { ...(t ? { token: t } : {}), maxRequests: t ? 120 : 24 });
+      const res = await syncRepo(prev ?? { repo }, { ...(t ? { token: t } : {}), maxRequests: t ? 120 : 24, known: (id) => index.current.docs.get(id) });
       for (const d of res.docs) index.current.upsert(d);
       await store.current?.putDocs(res.docs).catch(() => undefined);
       const items = [...index.current.docs.values()].filter((d) => d.source === repo).length;

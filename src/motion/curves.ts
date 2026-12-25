@@ -36,11 +36,6 @@ export function damp(a: number, b: number, decay: number, dt: number): number {
   return b + (a - b) * Math.exp(-decay * dt);
 }
 
-export function damp2(a: Vec2, b: Vec2, decay: number, dt: number): Vec2 {
-  const k = Math.exp(-decay * dt);
-  return { x: b.x + (a.x - b.x) * k, y: b.y + (a.y - b.y) * k };
-}
-
 /** Cubic Bézier by De Casteljau: lerps all the way down (numerically stable). */
 export function bezier(p0: Vec2, p1: Vec2, p2: Vec2, p3: Vec2, t: number): Vec2 {
   const a = { x: lerp(p0.x, p1.x, t), y: lerp(p0.y, p1.y, t) };
@@ -78,10 +73,6 @@ export function cssCubicBezier(x1: number, y1: number, x2: number, y2: number): 
     return sy(t);
   };
 }
-
-/** The site's two signature curves (also defined as CSS custom properties). */
-export const EASE_OUT_EXPO = cssCubicBezier(0.16, 1, 0.3, 1);
-export const EASE_IN_OUT = cssCubicBezier(0.65, 0, 0.35, 1);
 
 /** Uniform cubic B-spline segment from four control points, t in [0,1]. */
 export function bspline(p0: Vec2, p1: Vec2, p2: Vec2, p3: Vec2, t: number): Vec2 {

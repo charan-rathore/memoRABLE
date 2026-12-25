@@ -11,6 +11,8 @@
  * "readFileSync"). Parts are stemmed; wholes are not.
  */
 
+import { fold, termsOfRun } from "./words";
+
 const STOP = new Set(
   (
     "a about above after again all also am an and any are as at be because been before being below between both but by can " +
@@ -24,7 +26,8 @@ const STOP = new Set(
 );
 
 // Identifier-ish runs: words, dotted/slashed paths, versions, error codes.
-const TOKEN_RE = /[A-Za-z_$@][\w$@-]*(?:[./:\\][\w$@-]+)*|\d+(?:\.\d+)+[a-z0-9-]*|\d+/g;
+// Last, words in other scripts.
+const TOKEN_RE = /[A-Za-z_$@][\w$@-]*(?:[./:\\][\w$@-]+)*|\d+(?:\.\d+)+[a-z0-9-]*|\d+|\p{L}[\p{L}\p{M}]*/gu;
 
 export function stem(w: string): string {
   if (w.length <= 3 || /\d/.test(w)) return w;
@@ -56,8 +59,9 @@ export interface AnalyzeOptions {
 export function analyze(text: string, opts: AnalyzeOptions = {}): string[] {
   const wholes = opts.wholes ?? true;
   const out: string[] = [];
-  for (const m of text.normalize("NFKC").matchAll(TOKEN_RE)) {
+  for (const m of fold(text).matchAll(TOKEN_RE)) {
     const raw = m[0];
+    if (!/^[\w$@]/.test(raw)) { out.push(...termsOfRun(raw.toLowerCase())); continue; }
     if (/^\d+$/.test(raw)) {
       // Bare numbers: keep short ones (status codes, ports), drop ids/timestamps.
       if (raw.length <= 4) out.push(raw);

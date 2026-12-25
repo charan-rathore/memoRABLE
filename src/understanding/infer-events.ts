@@ -17,6 +17,7 @@ import {
 } from "@/import/text/patterns";
 import type { ActionEntry, BlockKind, TimelineEntry } from "@/domain/memory/schema";
 import type { DocumentArchetype } from "./archetype";
+import { errandOf } from "./errands";
 import { parseResumeRoleHeader } from "./role-headers";
 import { parseResumeProjectRow } from "@/import/text/entity-groups";
 import { inferReadiness, VERDICT_HEADING, type Inferred, type Statement } from "./inference";
@@ -424,6 +425,12 @@ export function inferActions(
 
     if (parsed && parsed.task.trim().length >= 3) {
       out.push({ value: parsed, evidence: statement });
+      continue;
+    }
+
+    const errand = errandOf(statement.text);
+    if (errand) {
+      out.push({ value: { ...errand, status: "pending" }, evidence: statement });
       continue;
     }
 

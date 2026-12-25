@@ -1,5 +1,4 @@
 import type { Standing } from "@/daily/validity";
-import { stem } from "@/daily/lexical";
 import { tokenize } from "@/daily/lexical";
 import type { EntryKind } from "@/daily/types";
 

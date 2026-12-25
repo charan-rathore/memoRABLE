@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/codegraph.mjs",
  "stats": {
-  "files": 393,
-  "edges": 916,
-  "tests": 191,
+  "files": 391,
+  "edges": 920,
+  "tests": 194,
   "cycles": 2
  },
  "nodes": [
@@ -55,15 +55,6 @@
    "fanOut": 0
   },
   {
-   "id": "scripts/capture-media.mjs",
-   "layer": "scripts",
-   "loc": 151,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 0
-  },
-  {
    "id": "scripts/codegraph.mjs",
    "layer": "scripts",
    "loc": 211,
@@ -93,15 +84,6 @@
    "fanOut": 0
   },
   {
-   "id": "scripts/eval-docgraph-compare.mjs",
-   "layer": "scripts",
-   "loc": 448,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 0
-  },
-  {
    "id": "scripts/eval-docgraph-gate.mjs",
    "layer": "scripts",
    "loc": 574,
@@ -114,51 +96,6 @@
    "id": "scripts/fetch-search-model.mjs",
    "layer": "scripts",
    "loc": 49,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 0
-  },
-  {
-   "id": "scripts/gauntlet-export.mts",
-   "layer": "scripts",
-   "loc": 30,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 4
-  },
-  {
-   "id": "scripts/inspect-archetypes.ts",
-   "layer": "scripts",
-   "loc": 70,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 2
-  },
-  {
-   "id": "scripts/inspect-prd.ts",
-   "layer": "scripts",
-   "loc": 60,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 2
-  },
-  {
-   "id": "scripts/make-demo-video.mjs",
-   "layer": "scripts",
-   "loc": 755,
-   "test": false,
-   "exports": [],
-   "fanIn": 0,
-   "fanOut": 0
-  },
-  {
-   "id": "scripts/perf/ocr-worker.mjs",
-   "layer": "scripts/perf",
-   "loc": 31,
    "test": false,
    "exports": [],
    "fanIn": 0,
@@ -221,13 +158,10 @@
   {
    "id": "src/ai/contract.ts",
    "layer": "src/ai",
-   "loc": 62,
+   "loc": 53,
    "test": false,
    "exports": [
     "aiExtractRequestSchema",
-    "aiExtractResponseSchema",
-    "AiExtractRequest",
-    "AiExtractResponse",
     "AiFailureReason",
     "AiFailure",
     "AiSuccess",
@@ -299,11 +233,10 @@
   {
    "id": "src/ai/v6/schema.ts",
    "layer": "src/ai/v6",
-   "loc": 204,
+   "loc": 201,
    "test": false,
    "exports": [
     "TIMELINE_MODES",
-    "CONFIDENCE_LEVELS",
     "DATE_ROLES",
     "SIGNAL_TYPES",
     "provenanceSchema",
@@ -317,7 +250,6 @@
     "v6ExtractionSchema",
     "V6Extraction",
     "V6TimelineMode",
-    "TimelineConfidenceLevel",
     "parseV6Extraction"
    ],
    "fanIn": 5,
@@ -423,7 +355,7 @@
   {
    "id": "src/app/layout.tsx",
    "layer": "src/app",
-   "loc": 41,
+   "loc": 44,
    "test": false,
    "exports": [
     "metadata",
@@ -443,6 +375,28 @@
    ],
    "fanIn": 0,
    "fanOut": 4
+  },
+  {
+   "id": "src/app/robots.ts",
+   "layer": "src/app",
+   "loc": 6,
+   "test": false,
+   "exports": [
+    "robots"
+   ],
+   "fanIn": 0,
+   "fanOut": 0
+  },
+  {
+   "id": "src/app/sitemap.ts",
+   "layer": "src/app",
+   "loc": 6,
+   "test": false,
+   "exports": [
+    "sitemap"
+   ],
+   "fanIn": 0,
+   "fanOut": 0
   },
   {
    "id": "src/app/story/page.tsx",
@@ -554,7 +508,7 @@
   {
    "id": "src/components/home/home-screen.tsx",
    "layer": "src/components/home",
-   "loc": 476,
+   "loc": 466,
    "test": false,
    "exports": [
     "HomeScreen"
@@ -722,7 +676,7 @@
   {
    "id": "src/components/today/compose.ts",
    "layer": "src/components/today",
-   "loc": 84,
+   "loc": 92,
    "test": false,
    "exports": [
     "detectKind",
@@ -736,7 +690,7 @@
     "timeOf",
     "formatMs"
    ],
-   "fanIn": 6,
+   "fanIn": 7,
    "fanOut": 3
   },
   {
@@ -849,7 +803,7 @@
   {
    "id": "src/components/today/use-daily.ts",
    "layer": "src/components/today",
-   "loc": 76,
+   "loc": 87,
    "test": false,
    "exports": [
     "StorageMode",
@@ -904,17 +858,6 @@
    "fanOut": 1
   },
   {
-   "id": "src/components/ui/demo-video.tsx",
-   "layer": "src/components/ui",
-   "loc": 93,
-   "test": false,
-   "exports": [
-    "DemoVideo"
-   ],
-   "fanIn": 1,
-   "fanOut": 0
-  },
-  {
    "id": "src/components/ui/stage-announcer.tsx",
    "layer": "src/components/ui",
    "loc": 12,
@@ -957,14 +900,14 @@
   {
    "id": "src/components/workbench.tsx",
    "layer": "src/components",
-   "loc": 702,
+   "loc": 697,
    "test": false,
    "exports": [
     "WorkbenchInitial",
     "Workbench"
    ],
    "fanIn": 4,
-   "fanOut": 29
+   "fanOut": 28
   },
   {
    "id": "src/daily/bench.ts",
@@ -982,7 +925,7 @@
   {
    "id": "src/daily/clash.ts",
    "layer": "src/daily",
-   "loc": 156,
+   "loc": 188,
    "test": false,
    "exports": [
     "Clash",
@@ -995,7 +938,7 @@
   {
    "id": "src/daily/engine.ts",
    "layer": "src/daily",
-   "loc": 346,
+   "loc": 387,
    "test": false,
    "exports": [
     "EngineOptions",
@@ -1004,17 +947,16 @@
     "ReconfirmItem",
     "DailyEngine"
    ],
-   "fanIn": 19,
+   "fanIn": 21,
    "fanOut": 9
   },
   {
    "id": "src/daily/fsrs.ts",
    "layer": "src/daily",
-   "loc": 123,
+   "loc": 122,
    "test": false,
    "exports": [
     "FSRS5_WEIGHTS",
-    "FSRS_ID",
     "DESIRED_RETENTION",
     "Grade",
     "MemoryState",
@@ -1031,7 +973,7 @@
   {
    "id": "src/daily/idb-store.ts",
    "layer": "src/daily",
-   "loc": 66,
+   "loc": 71,
    "test": false,
    "exports": [
     "IdbStore"
@@ -1042,7 +984,7 @@
   {
    "id": "src/daily/lexical.ts",
    "layer": "src/daily",
-   "loc": 141,
+   "loc": 143,
    "test": false,
    "exports": [
     "tokenize",
@@ -1053,17 +995,16 @@
     "CorpusStats",
     "LexicalIndex"
    ],
-   "fanIn": 6,
-   "fanOut": 0
+   "fanIn": 7,
+   "fanOut": 1
   },
   {
    "id": "src/daily/planner.ts",
    "layer": "src/daily",
-   "loc": 59,
+   "loc": 57,
    "test": false,
    "exports": [
     "PlanCandidate",
-    "PLANNER_ID",
     "rankNext"
    ],
    "fanIn": 1,
@@ -1072,13 +1013,14 @@
   {
    "id": "src/daily/projection.ts",
    "layer": "src/daily",
-   "loc": 139,
+   "loc": 152,
    "test": false,
    "exports": [
     "RECONFIRM_KINDS",
     "inferStatus",
     "handleOf",
     "emptyState",
+    "createsReplacementCycle",
     "apply",
     "project",
     "projectAsOf"
@@ -1105,7 +1047,7 @@
   {
    "id": "src/daily/review.ts",
    "layer": "src/daily",
-   "loc": 64,
+   "loc": 65,
    "test": false,
    "exports": [
     "OpStats",
@@ -1113,13 +1055,13 @@
     "percentile",
     "review"
    ],
-   "fanIn": 2,
+   "fanIn": 3,
    "fanOut": 1
   },
   {
    "id": "src/daily/store.ts",
    "layer": "src/daily",
-   "loc": 46,
+   "loc": 49,
    "test": false,
    "exports": [
     "EventStore",
@@ -1127,7 +1069,7 @@
     "redactEvent",
     "MemoryStore"
    ],
-   "fanIn": 14,
+   "fanIn": 16,
    "fanOut": 1
   },
   {
@@ -1153,7 +1095,7 @@
   {
    "id": "src/daily/validity.ts",
    "layer": "src/daily",
-   "loc": 201,
+   "loc": 219,
    "test": false,
    "exports": [
     "Window",
@@ -1214,7 +1156,7 @@
   {
    "id": "src/domain/memory/schema.ts",
    "layer": "src/domain/memory",
-   "loc": 621,
+   "loc": 619,
    "test": false,
    "exports": [
     "BLOCK_KINDS",
@@ -1232,7 +1174,6 @@
     "riskEntrySchema",
     "ACTION_STATUSES",
     "actionStatusSchema",
-    "ActionStatus",
     "actionEntrySchema",
     "snapshotPayloadSchema",
     "signalsPayloadSchema",
@@ -1256,7 +1197,8 @@
     "MEMORY_RELATIONS",
     "memoryRelationKindSchema",
     "MemoryRelationKind",
-    "memoryRefSchema"
+    "memoryRefSchema",
+    "memoryRelationSchema"
    ],
    "fanIn": 87,
    "fanOut": 1
@@ -1431,17 +1373,15 @@
   {
    "id": "src/import/import-source.ts",
    "layer": "src/import",
-   "loc": 66,
+   "loc": 58,
    "test": false,
    "exports": [
     "ImportSourceInput",
-    "ImportMethod",
     "importSource",
     "detectFormat",
-    "sanitizeLabel",
-    "importSourceOrNull"
+    "sanitizeLabel"
    ],
-   "fanIn": 99,
+   "fanIn": 97,
    "fanOut": 5
   },
   {
@@ -1550,7 +1490,7 @@
     "readPdfBuffer",
     "pdfTruncationNote"
    ],
-   "fanIn": 7,
+   "fanIn": 5,
    "fanOut": 1
   },
   {
@@ -1640,7 +1580,7 @@
   {
    "id": "src/import/text/sections.ts",
    "layer": "src/import/text",
-   "loc": 452,
+   "loc": 453,
    "test": false,
    "exports": [
     "HeadingMatch",
@@ -1652,7 +1592,7 @@
     "isStructuralLine",
     "resumeFacetForHeading"
    ],
-   "fanIn": 8,
+   "fanIn": 9,
    "fanOut": 2
   },
   {
@@ -1777,7 +1717,7 @@
   {
    "id": "src/motion/curves.ts",
    "layer": "src/motion",
-   "loc": 198,
+   "loc": 189,
    "test": false,
    "exports": [
     "Vec2",
@@ -1787,11 +1727,8 @@
     "remap",
     "decayFromHalfLife",
     "damp",
-    "damp2",
     "bezier",
     "cssCubicBezier",
-    "EASE_OUT_EXPO",
-    "EASE_IN_OUT",
     "bspline",
     "ClosedSpline",
     "EASE_OUT",
@@ -1847,13 +1784,12 @@
   {
    "id": "src/reliability/result.ts",
    "layer": "src/reliability",
-   "loc": 22,
+   "loc": 18,
    "test": false,
    "exports": [
     "Result",
     "ok",
-    "err",
-    "isOk"
+    "err"
    ],
    "fanIn": 6,
    "fanOut": 1
@@ -1900,11 +1836,10 @@
   {
    "id": "src/render/blocks/common.tsx",
    "layer": "src/render/blocks",
-   "loc": 297,
+   "loc": 267,
    "test": false,
    "exports": [
     "BlockRenderContext",
-    "defaultThemeContext",
     "scaledPx",
     "roman",
     "ordinal",
@@ -1914,8 +1849,7 @@
     "asideParagraph",
     "emptyBlockMessage",
     "emptyBlockRow",
-    "notesRows",
-    "blockSpacerRow"
+    "notesRows"
    ],
    "fanIn": 8,
    "fanOut": 5
@@ -2006,12 +1940,11 @@
   {
    "id": "src/render/elements-used.ts",
    "layer": "src/render",
-   "loc": 77,
+   "loc": 69,
    "test": false,
    "exports": [
     "ElementRef",
     "elementsFor",
-    "ELEMENTS_BY_MODE",
     "ELEMENTS_REPO"
    ],
    "fanIn": 1,
@@ -2074,20 +2007,18 @@
     "renderMode",
     "minimalFallbackHtml"
    ],
-   "fanIn": 27,
+   "fanIn": 26,
    "fanOut": 5
   },
   {
    "id": "src/render/safe-inline.ts",
    "layer": "src/render",
-   "loc": 51,
+   "loc": 41,
    "test": false,
    "exports": [
     "escapeHtml",
     "inlineText",
     "inlineBold",
-    "inlineItalic",
-    "inlineJoin",
     "inlineLink"
    ],
    "fanIn": 11,
@@ -2096,7 +2027,7 @@
   {
    "id": "src/render/themes.ts",
    "layer": "src/render",
-   "loc": 255,
+   "loc": 249,
    "test": false,
    "exports": [
     "PUBLISH_THEME_IDS",
@@ -2106,9 +2037,7 @@
     "ThemeChrome",
     "PublishTheme",
     "PUBLISH_THEMES",
-    "PUBLICATION_PRESETS",
-    "resolveTheme",
-    "isPublishThemeId"
+    "resolveTheme"
    ],
    "fanIn": 13,
    "fanOut": 1
@@ -2116,17 +2045,15 @@
   {
    "id": "src/render/tokens.ts",
    "layer": "src/render",
-   "loc": 124,
+   "loc": 97,
    "test": false,
    "exports": [
     "fonts",
     "colors",
-    "HAIRLINE",
     "hairline",
     "themedStatusColor",
     "trendColor",
     "severityColor",
-    "statusColor",
     "facetLabel",
     "statusLabel"
    ],
@@ -2136,7 +2063,7 @@
   {
    "id": "src/search/analyze.ts",
    "layer": "src/search",
-   "loc": 112,
+   "loc": 116,
    "test": false,
    "exports": [
     "stem",
@@ -2147,8 +2074,8 @@
     "QUERY_WEIGHTS",
     "structuredQueryTerms"
    ],
-   "fanIn": 6,
-   "fanOut": 0
+   "fanIn": 7,
+   "fanOut": 1
   },
   {
    "id": "src/search/bm25f.ts",
@@ -2193,7 +2120,7 @@
   {
    "id": "src/search/engine.ts",
    "layer": "src/search",
-   "loc": 189,
+   "loc": 192,
    "test": false,
    "exports": [
     "DocKind",
@@ -2208,7 +2135,7 @@
     "embedText",
     "SearchIndex"
    ],
-   "fanIn": 14,
+   "fanIn": 15,
    "fanOut": 6
   },
   {
@@ -2249,7 +2176,7 @@
   {
    "id": "src/search/github.ts",
    "layer": "src/search",
-   "loc": 153,
+   "loc": 177,
    "test": false,
    "exports": [
     "GithubCursor",
@@ -2265,11 +2192,10 @@
   {
    "id": "src/search/lexicon.ts",
    "layer": "src/search",
-   "loc": 63,
+   "loc": 61,
    "test": false,
    "exports": [
-    "expand",
-    "LEXICON_SIZE"
+    "expand"
    ],
    "fanIn": 2,
    "fanOut": 1
@@ -2343,6 +2269,18 @@
     "VectorIndex"
    ],
    "fanIn": 3,
+   "fanOut": 0
+  },
+  {
+   "id": "src/search/words.ts",
+   "layer": "src/search",
+   "loc": 28,
+   "test": false,
+   "exports": [
+    "fold",
+    "termsOfRun"
+   ],
+   "fanIn": 2,
    "fanOut": 0
   },
   {
@@ -2477,13 +2415,13 @@
     "ArchetypeResult",
     "classifyArchetype"
    ],
-   "fanIn": 10,
+   "fanIn": 9,
    "fanOut": 1
   },
   {
    "id": "src/understanding/concepts.ts",
    "layer": "src/understanding",
-   "loc": 247,
+   "loc": 249,
    "test": false,
    "exports": [
     "Concept",
@@ -2543,7 +2481,7 @@
   {
    "id": "src/understanding/inference.ts",
    "layer": "src/understanding",
-   "loc": 615,
+   "loc": 605,
    "test": false,
    "exports": [
     "Statement",
@@ -2559,7 +2497,6 @@
     "readCommitment",
     "inferDecisions",
     "readRisk",
-    "riskReasoning",
     "inferRisks",
     "inferArtifact",
     "inferReadiness"
@@ -2582,7 +2519,7 @@
   {
    "id": "src/understanding/intent.ts",
    "layer": "src/understanding",
-   "loc": 181,
+   "loc": 176,
    "test": false,
    "exports": [
     "DOCUMENT_INTENTS",
@@ -2590,8 +2527,7 @@
     "Intent",
     "IntentInput",
     "readIntent",
-    "understandIntent",
-    "sameIntent"
+    "understandIntent"
    ],
    "fanIn": 5,
    "fanOut": 1
@@ -2706,13 +2642,12 @@
   {
    "id": "src/understanding/recall.ts",
    "layer": "src/understanding",
-   "loc": 610,
+   "loc": 600,
    "test": false,
    "exports": [
     "RecallInput",
     "Recall",
     "composeRecall",
-    "isCopyOf",
     "recallHeading"
    ],
    "fanIn": 3,
@@ -2822,7 +2757,7 @@
     "PrintOutcome",
     "printHtmlDocument"
    ],
-   "fanIn": 5,
+   "fanIn": 4,
    "fanOut": 0
   },
   {
@@ -2898,7 +2833,7 @@
   {
    "id": "tests/e2e/today.spec.ts",
    "layer": "tests/e2e",
-   "loc": 179,
+   "loc": 196,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2916,7 +2851,7 @@
   {
    "id": "tests/e2e/workbench.spec.ts",
    "layer": "tests/e2e",
-   "loc": 423,
+   "loc": 419,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2943,7 +2878,7 @@
   {
    "id": "tests/integration/empty-import-announce.test.tsx",
    "layer": "tests/integration",
-   "loc": 62,
+   "loc": 61,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2961,7 +2896,7 @@
   {
    "id": "tests/integration/home-pdf-handoff.test.tsx",
    "layer": "tests/integration",
-   "loc": 57,
+   "loc": 56,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2988,7 +2923,7 @@
   {
    "id": "tests/integration/stale-ai-result.test.tsx",
    "layer": "tests/integration",
-   "loc": 100,
+   "loc": 99,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -3029,6 +2964,15 @@
    "exports": [],
    "fanIn": 0,
    "fanOut": 2
+  },
+  {
+   "id": "tests/unit/any-language.test.ts",
+   "layer": "tests/unit",
+   "loc": 59,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 6
   },
   {
    "id": "tests/unit/archetype-blockers.test.ts",
@@ -3141,7 +3085,7 @@
   {
    "id": "tests/unit/clash.test.ts",
    "layer": "tests/unit",
-   "loc": 69,
+   "loc": 101,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -3204,7 +3148,7 @@
   {
    "id": "tests/unit/daily-engine.test.ts",
    "layer": "tests/unit",
-   "loc": 201,
+   "loc": 230,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -3218,6 +3162,15 @@
    "exports": [],
    "fanIn": 0,
    "fanOut": 4
+  },
+  {
+   "id": "tests/unit/daily-two-tabs.test.ts",
+   "layer": "tests/unit",
+   "loc": 62,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 2
   },
   {
    "id": "tests/unit/day10-dedupe-scale.test.ts",
@@ -3466,6 +3419,15 @@
    "id": "tests/unit/grounded-claims.test.ts",
    "layer": "tests/unit",
    "loc": 322,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 2
+  },
+  {
+   "id": "tests/unit/heading-names.test.ts",
+   "layer": "tests/unit",
+   "loc": 34,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -4176,11 +4138,11 @@
   {
    "id": "tests/unit/search-github.test.ts",
    "layer": "tests/unit",
-   "loc": 66,
+   "loc": 150,
    "test": true,
    "exports": [],
    "fanIn": 0,
-   "fanOut": 2
+   "fanOut": 3
   },
   {
    "id": "tests/unit/search-index-continuation.test.ts",
@@ -4518,7 +4480,7 @@
   {
    "id": "tests/unit/validity.test.ts",
    "layer": "tests/unit",
-   "loc": 123,
+   "loc": 137,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -4601,38 +4563,6 @@
   {
    "from": "scripts/diagrams/draw_architecture.py",
    "to": "scripts/diagrams/sketch.py"
-  },
-  {
-   "from": "scripts/gauntlet-export.mts",
-   "to": "src/import/read-pdf.ts"
-  },
-  {
-   "from": "scripts/gauntlet-export.mts",
-   "to": "src/import/import-source.ts"
-  },
-  {
-   "from": "scripts/gauntlet-export.mts",
-   "to": "src/render/render-bundle.ts"
-  },
-  {
-   "from": "scripts/gauntlet-export.mts",
-   "to": "src/utils/print-export.ts"
-  },
-  {
-   "from": "scripts/inspect-archetypes.ts",
-   "to": "src/import/import-source.ts"
-  },
-  {
-   "from": "scripts/inspect-archetypes.ts",
-   "to": "src/understanding/archetype.ts"
-  },
-  {
-   "from": "scripts/inspect-prd.ts",
-   "to": "src/import/read-pdf.ts"
-  },
-  {
-   "from": "scripts/inspect-prd.ts",
-   "to": "src/import/import-source.ts"
   },
   {
    "from": "services/docgraph/server.py",
@@ -5376,10 +5306,6 @@
   },
   {
    "from": "src/components/workbench.tsx",
-   "to": "src/components/ui/demo-video.tsx"
-  },
-  {
-   "from": "src/components/workbench.tsx",
    "to": "src/stats/local-stats.ts"
   },
   {
@@ -5481,6 +5407,10 @@
   {
    "from": "src/daily/idb-store.ts",
    "to": "src/daily/types.ts"
+  },
+  {
+   "from": "src/daily/lexical.ts",
+   "to": "src/search/words.ts"
   },
   {
    "from": "src/daily/planner.ts",
@@ -6175,6 +6105,10 @@
    "to": "src/render/tokens.ts"
   },
   {
+   "from": "src/search/analyze.ts",
+   "to": "src/search/words.ts"
+  },
+  {
    "from": "src/search/bm25f.ts",
    "to": "src/search/analyze.ts"
   },
@@ -6759,6 +6693,30 @@
    "to": "src/domain/memory/schema.ts"
   },
   {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/components/today/compose.ts"
+  },
+  {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/daily/engine.ts"
+  },
+  {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/daily/lexical.ts"
+  },
+  {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/daily/review.ts"
+  },
+  {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/daily/store.ts"
+  },
+  {
+   "from": "tests/unit/any-language.test.ts",
+   "to": "src/search/analyze.ts"
+  },
+  {
    "from": "tests/unit/archetype-blockers.test.ts",
    "to": "src/import/import-source.ts"
   },
@@ -6940,6 +6898,14 @@
   },
   {
    "from": "tests/unit/daily-reconfirm.test.ts",
+   "to": "src/daily/store.ts"
+  },
+  {
+   "from": "tests/unit/daily-two-tabs.test.ts",
+   "to": "src/daily/engine.ts"
+  },
+  {
+   "from": "tests/unit/daily-two-tabs.test.ts",
    "to": "src/daily/store.ts"
   },
   {
@@ -7157,6 +7123,14 @@
   {
    "from": "tests/unit/grounded-claims.test.ts",
    "to": "src/import/import-source.ts"
+  },
+  {
+   "from": "tests/unit/heading-names.test.ts",
+   "to": "src/import/import-source.ts"
+  },
+  {
+   "from": "tests/unit/heading-names.test.ts",
+   "to": "src/import/text/sections.ts"
   },
   {
    "from": "tests/unit/import-json.test.ts",
@@ -7881,6 +7855,10 @@
   {
    "from": "tests/unit/search-github.test.ts",
    "to": "src/search/github.ts"
+  },
+  {
+   "from": "tests/unit/search-github.test.ts",
+   "to": "src/search/engine.ts"
   },
   {
    "from": "tests/unit/search-github.test.ts",

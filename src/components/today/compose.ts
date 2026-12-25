@@ -1,5 +1,6 @@
 import type { Standing } from "@/daily/validity";
 import { stem } from "@/daily/lexical";
+import { tokenize } from "@/daily/lexical";
 import type { EntryKind } from "@/daily/types";
 
 /** Kind follows how the line starts, until the person picks one. */
@@ -22,11 +23,18 @@ export function highlight(text: string, matched: string[]): Array<{ t: string; h
   if (!matched.length) return [{ t: text, hit: false }];
   const set = new Set(matched);
   const out: Array<{ t: string; hit: boolean }> = [];
-  for (const part of text.split(/([A-Za-z0-9]+)/)) {
-    if (!part) continue;
-    const hit = /^[A-Za-z0-9]+$/.test(part) && set.has(stem(part.toLowerCase()));
+  const add = (t: string, hit: boolean) => {
     const last = out.at(-1);
-    if (last && last.hit === hit) last.t += part; else out.push({ t: part, hit });
+    if (last && last.hit === hit) last.t += t; else out.push({ t, hit });
+  };
+  for (const part of text.split(/([\p{L}\p{M}\p{N}\u200c\u200d]+)/u)) {
+    if (!part) continue;
+    const terms = tokenize(part);
+    if (terms.length < 2) { add(part, !!terms[0] && set.has(terms[0])); continue; }
+    // Words without spaces are matched by pairs of characters: mark the pairs that matched.
+    const chars = [...part], on = new Set<number>();
+    chars.forEach((c, k) => { if (set.has(tokenize(c + (chars[k + 1] ?? ""))[0] ?? "")) { on.add(k); on.add(k + 1); } });
+    chars.forEach((c, k) => add(c, on.has(k)));
   }
   return out;
 }

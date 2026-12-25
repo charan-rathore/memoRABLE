@@ -78,6 +78,23 @@ test("captures, recalls, supersedes and deletes, and survives a reload", async (
   await expect(page.locator(".td-entry", { hasText: "cache keys must include" })).toHaveCount(0);
 });
 
+test("two tabs see each other's notes, and the newest one stays on top", async ({ page, context }) => {
+  await record(page, "Decided to store sessions in Redis");
+  const second = await context.newPage();
+  await second.emulateMedia({ reducedMotion: "reduce" });
+  await openWorkspace(second);
+  await record(second, "Learned that invoices are generated in Typst");
+
+  // Back in the first tab the other note is there, and a new one lands on top of it.
+  await page.bringToFront();
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(page.locator(".td-entry-text", { hasText: "invoices are generated in Typst" })).toBeVisible();
+  await record(page, "Learned that Typst builds in 40 ms");
+  await page.reload();
+  await expect(page.locator(".td-entry-text").first()).toContainText("40 ms");
+  await expect(page.locator(".td-entry-text")).toHaveCount(3);
+});
+
 test("suggests the next task with reasons and records accept and skip", async ({ page }) => {
   await record(page, "TODO write the offline sync conflict policy");
   await record(page, "Should we expose receipts to every user?");

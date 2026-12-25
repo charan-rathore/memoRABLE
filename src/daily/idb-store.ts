@@ -44,6 +44,11 @@ export class IdbStore implements EventStore {
     await done(tx);
   }
 
+  async count(workspaceId: string): Promise<number> {
+    const tx = this.db.transaction(EVENTS, "readonly");
+    return req(tx.objectStore(EVENTS).index("workspace").count(workspaceId));
+  }
+
   async redact(workspaceId: string, entryId: string): Promise<number> {
     const tx = this.db.transaction(EVENTS, "readwrite");
     const index = tx.objectStore(EVENTS).index("workspace");

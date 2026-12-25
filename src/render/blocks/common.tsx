@@ -23,17 +23,6 @@ export interface BlockRenderContext {
   theme: PublishTheme;
 }
 
-export function defaultThemeContext(
-  mode: OutputMode,
-  position: number,
-  documentTitle: string,
-  theme = resolveTheme("editorial"),
-): BlockRenderContext {
-  const surface =
-    mode !== "web" ? theme.colors.surface : position % 2 === 0 ? theme.colors.surface : theme.colors.paper;
-  return { mode, position, documentTitle, surface, theme };
-}
-
 export function scaledPx(base: number, scale: number): string {
   return `${Math.round(base * scale)}px`;
 }
@@ -274,23 +263,4 @@ export function notesRows(
       </Column>
     </Row>,
   ];
-}
-
-/** Thin rule used between blocks inside a mode root. */
-export function blockSpacerRow(key: string, backgroundColor: string, theme: PublishTheme = resolveTheme("editorial")): ReactElement {
-  const side = padFor(theme).side;
-  if (theme.calloutStyle === "plain") {
-    return (
-      <Row key={key} layout={ColumnLayouts.OneColumn} backgroundColor={backgroundColor} padding={`${Math.round(12 * (theme.spacing === "tight" ? 0.7 : 1))}px ${side}`}>
-        <Column padding="0px" />
-      </Row>
-    );
-  }
-  return (
-    <Row key={key} layout={ColumnLayouts.OneColumn} backgroundColor={backgroundColor} padding={`0px ${side}`}>
-      <Column padding="0px">
-        <Divider borderTopWidth="1px" borderTopStyle="solid" borderTopColor={theme.colors.line} />
-      </Column>
-    </Row>
-  );
 }

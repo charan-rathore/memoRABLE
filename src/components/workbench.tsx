@@ -22,7 +22,6 @@ import { SourceModal } from "./preview/source-modal";
 import { PublishPanel } from "./export/publish-panel";
 import { StageAnnouncer } from "./ui/stage-announcer";
 import { BrandSplash } from "./ui/brand-splash";
-import { DemoVideo } from "./ui/demo-video";
 import { recordDocument, recordPublished } from "@/stats/local-stats";
 import { rememberLibraryDoc } from "@/stats/doc-library";
 import type { PublishThemeId } from "@/render/themes";
@@ -69,7 +68,6 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
   const [view, setView] = useState<"home" | "workbench">("home");
   /** Splash plays on every arrival at home. reload included. */
   const [splash, setSplash] = useState(true);
-  const [demoOpen, setDemoOpen] = useState(false);
   const [importProgress, setImportProgress] = useState<{ stage: ImportStage; percent: number } | null>(null);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
   const [sourceMeta, setSourceMeta] = useState<SourceMeta | null>(null);
@@ -382,7 +380,6 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
     if (replay.active) replay.cancel();
     setPublishOpen(false);
     setSourceModal(null);
-    setDemoOpen(false);
     setSplash(true);
     setView("home");
     announce("Back to the start. Your memories are kept.");
@@ -427,11 +424,9 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
             onImport={(text, label, meta) => runImport(text, label, meta, true)}
             onUseExample={loadExample}
             onReplayBrand={() => setSplash(true)}
-            onWatchDemo={() => setDemoOpen(true)}
             understanding={importProgress}
           />
         </div>
-        {demoOpen && !splash && <DemoVideo onClose={() => setDemoOpen(false)} />}
         <StageAnnouncer message={announcement} />
       </>
     );

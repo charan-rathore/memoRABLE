@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import type { DailyEngine, ReconfirmAnswer } from "@/daily/engine";
 import type { Entry, WorkspaceState } from "@/daily/types";
 import { DESIRED_RETENTION } from "@/daily/fsrs";
-import { dayKey, dayLabel, KIND_LABEL } from "./compose";
+import { standing } from "@/daily/validity";
+import { dayKey, dayLabel, KIND_LABEL, whenLabel, whenOf } from "./compose";
 import { Glyph } from "./glyph";
 
 type Run = <T>(fn: (e: DailyEngine) => Promise<T> | T) => Promise<T | undefined>;
@@ -84,6 +85,9 @@ export function StillTruePanel({ engine, rev, run, onAnnounce, onReplace, onHand
             <Glyph kind={entry.kind} size={12} />
             <p>{entry.text}</p>
           </div>
+          {top.endedAt ? (
+            <p className="td-recheck-ended">{whenLabel({ endedAt: top.endedAt })}, by the date you gave it.</p>
+          ) : (
           <div className="td-recall-meter" title={`FSRS-5 predicted recall. Re-check is due below ${Math.round(DESIRED_RETENTION * 100)}%.`}>
             <span className="td-recall-track" aria-hidden="true">
               <span className="td-recall-fill" style={{ width: `${Math.round(top.retrievability * 100)}%` }} />
@@ -93,6 +97,7 @@ export function StillTruePanel({ engine, rev, run, onAnnounce, onReplace, onHand
               {Math.round(top.retrievability * 100)}% likely you still remember why
             </span>
           </div>
+          )}
           <ul className="td-recheck-reasons">
             <li>{KIND_LABEL[entry.kind]} {recordedWhen(entry.createdAt)}{top.reviews ? `, confirmed ${top.reviews}×` : ", never re-checked"}</li>
             <li>“Still holds” moves the next check to about {days(top.nextIfHolds)} away</li>
@@ -146,41 +151,47 @@ export function LookBackPanel({ engine, rev, onHandle }: { engine: DailyEngine; 
   const rows = useMemo(() => {
     if (!past) return [];
     return [...past.entries.values()]
-      .filter((e) => e.kind === "decided" && e.status !== "superseded")
-      .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-      .map((e) => ({ then: e, now: engine.entry(e.id) }));
-  }, [past, engine]);
+      .filter((e) => e.kind === "decided")
+      .map((e) => ({ then: e, now: engine.entry(e.id), stood: standing(past, e, new Date(`${date}T23:59:59.999`)) }))
+      // Open questions stay in the list, as before; what had ended, been replaced or not begun doesn't.
+      .filter((r) => r.stood.now === "holds" || r.stood.now === "open")
+      .sort((a, b) => (a.then.createdAt < b.then.createdAt ? 1 : -1));
+  }, [past, engine, date]);
+  const ahead = !!date && date > dayKey(new Date().toISOString());
 
   return (
     <section className="td-panel td-lookback" aria-labelledby="lookback-h">
       <h2 id="lookback-h" className="td-panel-h">Look back</h2>
       <label className="td-date-field">
-        <span>What had we decided on</span>
-        <input type="date" value={date} max={dayKey(new Date().toISOString())} onChange={(e) => setDate(e.target.value)} />
+        <span>What applies on</span>
+        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
       {!date ? (
-        <p className="td-empty-note">Pick a day to see the decisions in force then, and which ones have since been replaced.</p>
+        <p className="td-empty-note">Pick a day, past or coming, to see the decisions in force then.</p>
       ) : busy ? (
         <p className="td-empty-note">Replaying the log…</p>
       ) : rows.length === 0 ? (
-        <p className="td-empty-note">No decisions were in force on that day.</p>
+        <p className="td-empty-note">{ahead ? "Nothing you’ve decided applies on that day." : "No decisions were in force on that day."}</p>
       ) : (
         <ul className="td-asof">
-          {rows.map(({ then, now }) => {
+          {rows.map(({ then, now, stood }) => {
             const replacedBy = now?.supersededBy ? engine.entry(now.supersededBy) : undefined;
+            const when = whenOf(stood, replacedBy?.handle);
             return (
-              <li key={then.id} className={replacedBy ? "is-replaced" : ""}>
+              <li key={then.id} className={replacedBy && !when ? "is-replaced" : ""}>
                 <Glyph kind="decided" />
                 <div>
                   <p>{then.text}</p>
-                  {replacedBy ? (
+                  {when ? (
+                    <small>{when}</small>
+                  ) : replacedBy ? (
                     <small>Later replaced by <button type="button" className="td-handle-ref" onClick={() => onHandle(replacedBy.handle)}>#{replacedBy.handle}</button></small>
                   ) : !now ? (
                     <small>Deleted since</small>
                   ) : now.text !== then.text ? (
                     <small>Revised since</small>
                   ) : (
-                    <small>Still in force</small>
+                    <small>{ahead ? "In force" : "Still in force"}</small>
                   )}
                 </div>
               </li>

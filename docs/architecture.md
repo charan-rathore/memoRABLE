@@ -45,7 +45,6 @@ Evidence-Linked Memory Cards
   (+ optional knowledgeGraph)
 ```
 
-See also [semantic-fix-plan.md](./semantic-fix-plan.md) for the ordered PR sequence.
 
 **Principle: Projection is adaptive, understanding is universal.**
 

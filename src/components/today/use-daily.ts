@@ -54,6 +54,17 @@ export function useDaily(workspaceId = "personal") {
     return () => { window.removeEventListener("online", sync); window.removeEventListener("offline", sync); };
   }, []);
 
+  // Coming back to this tab: show what was written in another one.
+  useEffect(() => {
+    if (!engine) return;
+    const look = () => {
+      if (document.visibilityState === "visible") engine.catchUp().then((fresh) => { if (fresh) setRev((v) => v + 1); }).catch(() => {});
+    };
+    window.addEventListener("focus", look);
+    document.addEventListener("visibilitychange", look);
+    return () => { window.removeEventListener("focus", look); document.removeEventListener("visibilitychange", look); };
+  }, [engine]);
+
   const run = useCallback(
     async <T,>(fn: (e: DailyEngine) => Promise<T> | T): Promise<T | undefined> => {
       if (!engine) return undefined;

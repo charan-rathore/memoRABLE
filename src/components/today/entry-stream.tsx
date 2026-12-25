@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import type { DailyEngine } from "@/daily/engine";
 import type { Entry } from "@/daily/types";
-import { dayKey, dayLabel, KIND_LABEL, timeOf } from "./compose";
+import { dayKey, dayLabel, KIND_LABEL, timeOf, whenOf } from "./compose";
 import { Glyph } from "./glyph";
 
 type Run = <T>(fn: (e: DailyEngine) => Promise<T> | T) => Promise<T | undefined>;
@@ -65,6 +65,10 @@ function EntryRow({ e, engine, run, flash, onReplace, onAnnounce, onHandle }: {
   const [mode, setMode] = useState<"view" | "edit" | "delete">("view");
   const [draft, setDraft] = useState(e.text);
   const by = e.supersededBy ? engine.entry(e.supersededBy) : undefined;
+  // Replaced from a later date: it still stands, and says until when.
+  const stands = e.kind === "decided" ? engine.standing(e.id) : undefined;
+  const gone = stands ? stands.now === "replaced" || stands.now === "ended" : e.status === "superseded";
+  const when = whenOf(stands, by?.handle);
   const sources = e.sourceIds.map((id) => engine.workspace.sources.get(id)).filter(Boolean);
 
   async function saveEdit() {
@@ -74,7 +78,7 @@ function EntryRow({ e, engine, run, flash, onReplace, onAnnounce, onHandle }: {
   }
 
   return (
-    <li id={`entry-${e.id}`} className={`td-entry td-k-${e.kind}${e.status === "superseded" ? " is-stale" : ""}${e.task === "done" ? " is-done" : ""}${flash ? " is-flash" : ""}`}>
+    <li id={`entry-${e.id}`} className={`td-entry td-k-${e.kind}${gone ? " is-stale" : ""}${e.task === "done" ? " is-done" : ""}${flash ? " is-flash" : ""}`}>
       <span className="td-entry-glyph" title={KIND_LABEL[e.kind]}><Glyph kind={e.kind} task={e.task} size={11} /></span>
       <div className="td-entry-body">
         {mode === "edit" ? (
@@ -101,7 +105,8 @@ function EntryRow({ e, engine, run, flash, onReplace, onAnnounce, onHandle }: {
         <div className="td-meta">
           <time dateTime={e.createdAt}>{timeOf(e.createdAt)}</time>
           <span className="td-handle">#{e.handle}</span>
-          {e.status && (
+          {when && <span className={`td-status ${stands?.now === "ended" ? "s-superseded" : "s-when"}`}>{when}</span>}
+          {e.status && !(e.status === "superseded" && !gone) && stands?.now !== "ended" && (
             <span className={`td-status s-${e.status}`} title={e.statusBasis ? `Because ${e.statusBasis}` : undefined}>
               {STATUS_LABEL[e.status]}
               {by && <> by <button type="button" className="td-handle-ref" onClick={() => onHandle(by.handle)}>#{by.handle}</button></>}

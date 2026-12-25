@@ -31,9 +31,8 @@ function memNames(page: Page) {
  */
 async function dismissOverlays(page: Page) {
   // The brand splash covers the page while it plays; under reduced motion this
-  // is a short hold. The demo must only open by an explicit request.
+  // is a short hold.
   await page.getByTestId("brand-splash").waitFor({ state: "detached" });
-  await expect(page.getByTestId("demo-video")).toHaveCount(0);
 }
 
 async function enterWorkbench(page: Page) {
@@ -88,19 +87,16 @@ test.describe("home screen", () => {
     await expect(page.locator(".hx-result a[href^='https://github.com/vercel/next.js/']").first()).toBeVisible();
   });
 
-  test("the demo is opt-in on first visit and after reload", async ({ page }) => {
+  test("the home screen is back after a reload", async ({ page }) => {
     await page.goto("/");
     await dismissOverlays(page);
     await expect(page.getByTestId("home-screen")).toBeVisible();
-    await page.getByTestId("watch-demo").click();
-    await expect(page.getByTestId("demo-video")).toBeVisible();
-    await page.getByRole("button", { name: "Close demo" }).click();
     await page.reload();
     await dismissOverlays(page);
     await expect(page.getByTestId("home-screen")).toBeVisible();
   });
 
-  test("denied session storage does not force a demo", async ({ page }) => {
+  test("denied session storage still opens the home screen", async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(window, "sessionStorage", {
         configurable: true,

@@ -1,0 +1,293 @@
+{
+ "about": "Pairs of decisions. `replaces` is true when the later one can't hold together with the earlier one. Written on 22 December 2026 before the detector. Even rows are for development, odd rows are held out. One author wrote both the pairs and the detector.",
+ "pairs": [
+  {
+   "earlier": "Decided: store sessions in Redis",
+   "later": "Decided: sessions move to Postgres, one less service to run",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Going with JWT for auth",
+   "later": "Decided: drop JWT, use server sessions for auth",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: request timeout is 5 seconds",
+   "later": "Decided: raise the request timeout to 30s",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided to use npm for the monorepo",
+   "later": "We'll use pnpm workspaces in the monorepo from now on",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: feature flags stay on in production",
+   "later": "Decided: feature flags are off in production until the audit",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: public API is REST",
+   "later": "Decided: the public API moves to GraphQL",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Agreed: deploy the web app on Vercel",
+   "later": "Decided: host the web app on Fly.io",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: retry failed webhooks 3 times",
+   "later": "Decided: failed webhooks get 8 retries",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: write unit tests with Jest",
+   "later": "Going with Vitest for unit tests",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: cache user profiles for 1 hour",
+   "later": "Decided: cache user profiles for 5 minutes",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: support Node 18 and up",
+   "later": "Decided: minimum Node is 22 now",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "We will ship the mobile app in React Native",
+   "later": "Decided: rewrite the mobile app in Swift",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: images go to S3",
+   "later": "Decided: images live on Cloudflare R2",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: soft delete accounts",
+   "later": "Decided: hard delete accounts, legal asked",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: background jobs run on Celery",
+   "later": "Decided: background jobs move to Temporal",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Approved: weekly releases on Thursday",
+   "later": "Decided: releases go out daily",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: search uses Elasticsearch",
+   "later": "Decided: search on Postgres full text is enough",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: rate limit is 100 requests per minute",
+   "later": "Decided: rate limit goes to 600 requests per minute",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: allow Google login",
+   "later": "Decided: no more Google login, SSO only",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: style with Tailwind",
+   "later": "Decided: we drop Tailwind for CSS modules",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: log level is debug in staging",
+   "later": "Decided: log level is info in staging",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: keep the billing service in Go",
+   "later": "Decided: billing service gets rewritten in Rust",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: invoices are due after 14 days",
+   "later": "Decided: invoices are due after 30 days",
+   "replaces": true,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: use OpenAI for summaries",
+   "later": "Decided: summaries run on Claude now",
+   "replaces": true,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: store sessions in Redis",
+   "later": "Decided: store invoices in Postgres",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: request timeout is 5 seconds",
+   "later": "Decided: upload timeout is 60 seconds",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: use npm for the monorepo",
+   "later": "Decided: the monorepo keeps one lockfile",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: public API is REST",
+   "later": "Decided: internal services talk gRPC",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: deploy the web app on Vercel",
+   "later": "Decided: workers run on Fly.io",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: retry failed webhooks 3 times",
+   "later": "Decided: log every failed webhook",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: write unit tests with Jest",
+   "later": "Decided: write browser tests with Playwright",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: cache user profiles for 1 hour",
+   "later": "Decided: cache exchange rates for 5 minutes",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: soft delete accounts",
+   "later": "Decided: hard delete log files after 30 days",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: rate limit is 100 requests per minute",
+   "later": "Decided: page size is 100 rows",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: allow Google login",
+   "later": "Decided: allow GitHub login too",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: feature flags stay on in production",
+   "later": "Decided: feature flags stay on in staging too",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: images go to S3",
+   "later": "Decided: images are resized to 1200 px",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: search uses Postgres full text",
+   "later": "Decided: Postgres runs on version 17",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: background jobs run on Celery",
+   "later": "Decided: background jobs must finish in 10 minutes",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: support Node 22",
+   "later": "Decided: Python services need 3.12",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: weekly releases on Thursday",
+   "later": "Decided: weekly planning on Monday",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: use OpenAI for summaries",
+   "later": "Decided: use Claude for code review",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: use Redis for the job queue",
+   "later": "Decided: use Redis for rate limiting",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: billing service is in Go",
+   "later": "Decided: billing emails come from support@",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: store sessions in Redis",
+   "later": "Decided: sessions expire after 30 days",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: log level is info in production",
+   "later": "Decided: log level is debug in development",
+   "replaces": false,
+   "split": "holdout"
+  },
+  {
+   "earlier": "Decided: style with Tailwind",
+   "later": "Decided: dark mode follows the system setting",
+   "replaces": false,
+   "split": "dev"
+  },
+  {
+   "earlier": "Decided: invoices are due after 14 days",
+   "later": "Decided: trials end after 14 days",
+   "replaces": false,
+   "split": "holdout"
+  }
+ ]
+}

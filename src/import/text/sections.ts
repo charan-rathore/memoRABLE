@@ -14,7 +14,7 @@ import { isListLike, splitListItem } from "./patterns";
  * fabricates a field the source did not state.
  */
 
-const HEADING_KEYWORDS: Record<string, BlockKind> = {
+const HEADING_KEYWORDS = new Map<string, BlockKind>(Object.entries({
   // snapshot — what this document is
   snapshot: "snapshot",
   summary: "snapshot",
@@ -228,7 +228,10 @@ const HEADING_KEYWORDS: Record<string, BlockKind> = {
   agenda: "timeline",
   attendees: "snapshot",
   "meeting notes": "snapshot",
-};
+} satisfies Record<string, BlockKind>));
+
+/** Longest first, so "key requirements" is tried before "requirements". */
+const KEYWORDS_LONGEST_FIRST = [...HEADING_KEYWORDS].sort((a, b) => b[0].length - a[0].length);
 
 const MAX_KEYWORD_WORDS = 8;
 
@@ -254,7 +257,7 @@ export function matchHeading(line: string, nextLine?: string): HeadingMatch | nu
   const plain = line.trim().replace(/:$/, "").trim();
   if (plain.length > 0 && plain.length <= 40 && !/[.!?]$/.test(plain)) {
     const words = plain.toLowerCase().split(/\s+/);
-    if (words.length <= MAX_KEYWORD_WORDS && HEADING_KEYWORDS[words.join(" ")]) {
+    if (words.length <= MAX_KEYWORD_WORDS && HEADING_KEYWORDS.has(words.join(" "))) {
       return { text: plain, level: 2 };
     }
   }
@@ -278,11 +281,9 @@ export function classifyHeading(text: string): BlockKind | null {
   // Also try a dash-stripped key for OCR headings like "Cases Sheet".
   const compact = normalized.replace(/\s*-\s*/g, " ").replace(/\s+/g, " ").trim();
 
-  const direct = HEADING_KEYWORDS[normalized] ?? HEADING_KEYWORDS[compact];
+  const direct = HEADING_KEYWORDS.get(normalized) ?? HEADING_KEYWORDS.get(compact);
   if (direct) return direct;
-  // Prefer longer keyword phrases first ("key requirements" before "requirements").
-  const keywords = Object.entries(HEADING_KEYWORDS).sort((a, b) => b[0].length - a[0].length);
-  for (const [keyword, kind] of keywords) {
+  for (const [keyword, kind] of KEYWORDS_LONGEST_FIRST) {
     if (normalized === keyword || compact === keyword) return kind;
     if (normalized.startsWith(keyword + " ") || normalized.endsWith(" " + keyword)) return kind;
     if (normalized.includes(" " + keyword + " ")) return kind;
@@ -413,7 +414,7 @@ export function isStructuralLine(line: string): boolean {
  * slots above for layout; the facet keeps a degree from reading as a
  * proposed decision, a project as pending work, an award as a risk.
  */
-const RESUME_FACETS: Record<string, EntryFacet> = {
+const RESUME_FACETS = new Map<string, EntryFacet>(Object.entries({
   education: "education",
   "education history": "education",
   "academic background": "education",
@@ -437,7 +438,7 @@ const RESUME_FACETS: Record<string, EntryFacet> = {
   skills: "skill",
   "technical skills": "skill",
   competencies: "skill",
-};
+} satisfies Record<string, EntryFacet>));
 
 export function resumeFacetForHeading(text: string | null | undefined): EntryFacet | null {
   if (!text) return null;
@@ -447,5 +448,5 @@ export function resumeFacetForHeading(text: string | null | undefined): EntryFac
     .replace(/:$/, "")
     .replace(/\s+/g, " ")
     .trim();
-  return RESUME_FACETS[key] ?? null;
+  return RESUME_FACETS.get(key) ?? null;
 }

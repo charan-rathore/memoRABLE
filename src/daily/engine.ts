@@ -1,9 +1,11 @@
+import { clashesWith, type Clash } from "./clash";
 import { DESIRED_RETENTION, dueOf, intervalDays, review as fsrsReview, type Grade } from "./fsrs";
 import { apply, createsReplacementCycle, handleOf, project, projectAsOf, RECONFIRM_KINDS } from "./projection";
 import { rankNext, type PlanCandidate } from "./planner";
 import { Recall, type RecallHit, type RecallResult } from "./recall";
 import { review, type Review } from "./review";
 import type { EventStore } from "./store";
+import { standing, type Standing } from "./validity";
 import {
   DAILY_SCHEMA, type DailyEvent, type DailyEventBody, type DecisionStatus, type Entry, type EntryKind,
   type Receipt, type TaskState, type WorkspaceState,
@@ -38,6 +40,8 @@ export interface ReconfirmItem {
   dueAt: string;
   overdueDays: number;
   reviews: number;
+  /** It said when it would stop applying, and that day has passed. */
+  endedAt?: string;
   /** Days until the next check if you answer "still holds" now. Shown so the schedule can be argued with. */
   nextIfHolds: number;
 }
@@ -52,12 +56,13 @@ export class DailyEngine {
   readonly recallIndex = new Recall();
   private receiptsLog: Receipt[] = [];
   private counter = 0;
+  private last: Promise<unknown> = Promise.resolve();
   private readonly now: () => Date;
   private readonly timer: () => number;
   private readonly device: string;
   private readonly limit: number;
 
-  private constructor(private opts: EngineOptions, state: WorkspaceState) {
+  private constructor(private opts: EngineOptions, state: WorkspaceState, private known: number) {
     this.state = state;
     this.now = opts.now ?? (() => new Date());
     this.timer = opts.timer ?? (() => (globalThis.performance?.now?.() ?? Date.now()));
@@ -69,7 +74,7 @@ export class DailyEngine {
     const t0 = (opts.timer ?? (() => (globalThis.performance?.now?.() ?? Date.now())))();
     const events = await opts.store.load(opts.workspaceId);
     const state = project(opts.workspaceId, events);
-    const engine = new DailyEngine(opts, state);
+    const engine = new DailyEngine(opts, state, events.length);
     for (const e of state.entries.values()) engine.recallIndex.upsert(e);
     engine.receipt({ op: "load", started: t0, scanned: events.length, cache: "n/a", invalidated: 0 });
     return engine;
@@ -89,9 +94,37 @@ export class DailyEngine {
     return [...this.state.entries.values()].sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : a.id < b.id ? 1 : -1)).slice(0, limit);
   }
 
+  /**
+   * Take in what another tab wrote since. True when there was something new.
+   *
+   * Every write does this first. Without it, an older tab numbers its events
+   * from where it left off, so its newest edit sorts under an older one after
+   * a reload, and it can write to an entry the other tab deleted.
+   */
+  catchUp(): Promise<boolean> {
+    return this.alone(async () => {
+      const ws = this.state.workspaceId;
+      if ((await this.opts.store.count(ws)) === this.known) return false;
+      const events = await this.opts.store.load(ws), before = this.state.entries;
+      this.state = project(ws, events);
+      this.known = events.length;
+      for (const id of before.keys()) if (!this.state.entries.has(id)) this.recallIndex.remove(id);
+      for (const e of this.state.entries.values()) this.recallIndex.upsert(e);
+      return true;
+    });
+  }
+
+  /** One at a time: an event that is stored but not applied yet would look like another tab's. */
+  private alone<T>(job: () => Promise<T>): Promise<T> {
+    const run = this.last.then(job);
+    this.last = run.catch(() => {});
+    return run;
+  }
+
   // ── writes ────────────────────────────────────────────────────────────
 
   async record(input: { kind: EntryKind; text: string; tags?: string[]; sourceIds?: string[]; supersedes?: string }): Promise<Entry> {
+    await this.catchUp();
     const text = input.text.trim();
     if (!text) throw new Error("Nothing to record.");
     const t0 = this.timer();
@@ -107,6 +140,7 @@ export class DailyEngine {
   }
 
   async revise(entryId: string, text: string, tags?: string[]): Promise<Entry> {
+    await this.catchUp();
     const cur = this.must(entryId);
     const t0 = this.timer();
     const clean = text.trim();
@@ -117,6 +151,7 @@ export class DailyEngine {
   }
 
   async setStatus(entryId: string, status: Exclude<DecisionStatus, "superseded">): Promise<Entry> {
+    await this.catchUp();
     this.must(entryId);
     const t0 = this.timer();
     const invalidated = await this.commit({ type: "entry.status", entryId, status, basis: "set by you" });
@@ -125,6 +160,7 @@ export class DailyEngine {
   }
 
   async supersede(entryId: string, by: string): Promise<void> {
+    await this.catchUp();
     this.must(entryId); this.must(by);
     if (entryId === by) throw new Error("An entry cannot supersede itself.");
     if (createsReplacementCycle(this.state, entryId, by)) throw new Error("That replacement would create a cycle.");
@@ -140,6 +176,7 @@ export class DailyEngine {
    * not machine unlearning, and copies synced elsewhere are out of scope.
    */
   async delete(entryId: string): Promise<{ redactedEvents: number; invalidated: number }> {
+    await this.catchUp();
     this.must(entryId);
     const t0 = this.timer();
     const invalidated = await this.commit({ type: "entry.deleted", entryId });
@@ -149,6 +186,7 @@ export class DailyEngine {
   }
 
   async attachSource(input: { name: string; mime: string; text: string; bytes?: number }): Promise<string> {
+    await this.catchUp();
     const t0 = this.timer();
     const sourceId = this.newId("s");
     const contentHash = await sha256(input.text);
@@ -158,6 +196,7 @@ export class DailyEngine {
   }
 
   async setTask(entryId: string, state: TaskState): Promise<void> {
+    await this.catchUp();
     const e = this.must(entryId);
     if (e.kind !== "task") throw new Error("Only tasks have a task state.");
     await this.commit({ type: "task.state", entryId, state });
@@ -167,7 +206,7 @@ export class DailyEngine {
 
   recall(query: string, k = 8): RecallWithLinks {
     const t0 = this.timer();
-    const r = this.recallIndex.query(this.state, { query, k });
+    const r = this.recallIndex.query(this.state, { query, k, at: this.now() });
     const seen = new Set(r.hits.map((h) => h.entryId));
     const linked: RecallWithLinks["linked"] = [];
     for (const h of r.hits) {
@@ -180,6 +219,21 @@ export class DailyEngine {
     return { ...r, linked };
   }
 
+  /**
+   * Earlier decisions still in force that this text can't hold together with
+   * (clash.ts). Only ever a question for the person writing: nothing is
+   * superseded until they say so.
+   */
+  clashes(text: string, except?: string): Clash[] {
+    return clashesWith(this.state, text, { now: this.now(), ...(except ? { except } : {}) });
+  }
+
+  /** Whether an entry is true at a moment: now by default, or any past or future date. */
+  standing(entryId: string, at: Date = this.now()): Standing | undefined {
+    const e = this.state.entries.get(entryId);
+    return e && standing(this.state, e, at);
+  }
+
   next(limit = 3): PlanCandidate[] {
     const t0 = this.timer();
     const c = rankNext(this.state, this.now(), limit);
@@ -189,6 +243,7 @@ export class DailyEngine {
 
   /** Accept, revise (records a replacement task), or skip the suggestion. */
   async decide(candidateId: string | null, decision: "accepted" | "revised" | "skipped", revisedText?: string): Promise<Entry | undefined> {
+    await this.catchUp();
     let revised: Entry | undefined;
     if (decision === "revised") {
       if (!revisedText?.trim()) throw new Error("A revision needs the new task text.");
@@ -203,8 +258,9 @@ export class DailyEngine {
   review(lastDays = 7): Review { return review(this.state, this.receiptsLog, lastDays, this.now()); }
 
   /**
-   * Decisions and lessons whose predicted recall has fallen below the target
-   * retention, weakest first. Superseded entries never come back, and
+   * Decisions past the end date they gave, longest ago first, then decisions
+   * and lessons whose predicted recall has fallen below the target retention,
+   * weakest first. Superseded entries never come back, and
    * proposed/unresolved decisions are already in the next-action planner.
    */
   dueForReconfirm(limit = 5, retention = DESIRED_RETENTION): ReconfirmItem[] {
@@ -213,12 +269,14 @@ export class DailyEngine {
     for (const e of this.state.entries.values()) {
       if (!e.memory || !RECONFIRM_KINDS.has(e.kind) || e.supersededBy) continue;
       if (e.status === "proposed" || e.status === "unresolved") continue;
+      const s = standing(this.state, e, now), endedAt = s.now === "ended" ? s.at : undefined;
+      if (s.now === "later") continue;
       const d = dueOf(e.memory, now, retention);
-      if (d.retrievability >= retention) continue;
+      if (d.retrievability >= retention && !endedAt) continue;
       const after = fsrsReview(e.memory, 3, now.toISOString());
-      out.push({ entryId: e.id, retrievability: round3(d.retrievability), dueAt: d.dueAt, overdueDays: round3(d.overdueDays), reviews: e.memory.reviews, nextIfHolds: Math.max(1, Math.round(intervalDays(after.stability, retention))) });
+      out.push({ entryId: e.id, retrievability: round3(d.retrievability), dueAt: d.dueAt, overdueDays: round3(d.overdueDays), reviews: e.memory.reviews, nextIfHolds: Math.max(1, Math.round(intervalDays(after.stability, retention))), ...(endedAt ? { endedAt } : {}) });
     }
-    out.sort((a, b) => a.retrievability - b.retrievability || (a.entryId < b.entryId ? -1 : 1));
+    out.sort((a, b) => (ended(a) === ended(b) ? 0 : ended(a) - ended(b)) || a.retrievability - b.retrievability || (a.entryId < b.entryId ? -1 : 1));
     return out.slice(0, limit);
   }
 
@@ -227,7 +285,9 @@ export class DailyEngine {
     let best: string | null = null;
     for (const e of this.state.entries.values()) {
       if (!e.memory || !RECONFIRM_KINDS.has(e.kind) || e.supersededBy || e.status === "proposed" || e.status === "unresolved") continue;
-      const at = dueOf(e.memory, this.now(), retention).dueAt;
+      const s = standing(this.state, e, this.now());
+      if (s.now === "later") continue;
+      const due = dueOf(e.memory, this.now(), retention).dueAt, at = s.now === "holds" && s.until && s.until < due ? s.until : due;
       if (!best || at < best) best = at;
     }
     return best;
@@ -239,9 +299,11 @@ export class DailyEngine {
    * silently staying authoritative.
    */
   async reconfirm(entryId: string, answer: ReconfirmAnswer): Promise<Entry> {
+    await this.catchUp();
     const e = this.must(entryId);
     if (!e.memory) throw new Error("Only decisions and lessons are re-confirmed.");
     if (e.supersededBy) throw new Error("That entry was already replaced.");
+    if (this.standing(entryId)?.now === "later") throw new Error("That decision hasn't started yet.");
     const t0 = this.timer();
     let invalidated = await this.commit({ type: "entry.reviewed", entryId, grade: GRADE[answer] });
     if (answer === "changed" && e.kind === "decided") {
@@ -265,16 +327,19 @@ export class DailyEngine {
 
   // ── internals ─────────────────────────────────────────────────────────
 
-  private async commit(body: DailyEventBody): Promise<number> {
-    const event = { ...body, id: this.newId("v"), seq: this.state.lastSeq + 1, at: this.now().toISOString(), workspaceId: this.state.workspaceId, schema: DAILY_SCHEMA } as DailyEvent;
-    await this.opts.store.append(event);
-    const touched = apply(this.state, event);
-    let invalidated = 0;
-    for (const id of new Set(touched)) {
-      const e = this.state.entries.get(id);
-      invalidated += e ? this.recallIndex.upsert(e) : this.recallIndex.remove(id);
-    }
-    return invalidated;
+  private commit(body: DailyEventBody): Promise<number> {
+    return this.alone(async () => {
+      const event = { ...body, id: this.newId("v"), seq: this.state.lastSeq + 1, at: this.now().toISOString(), workspaceId: this.state.workspaceId, schema: DAILY_SCHEMA } as DailyEvent;
+      await this.opts.store.append(event);
+      this.known++;
+      const touched = apply(this.state, event);
+      let invalidated = 0;
+      for (const id of new Set(touched)) {
+        const e = this.state.entries.get(id);
+        invalidated += e ? this.recallIndex.upsert(e) : this.recallIndex.remove(id);
+      }
+      return invalidated;
+    });
   }
 
   private resolveRefs(text: string, self?: string): string[] {
@@ -306,6 +371,7 @@ export class DailyEngine {
 export { handleOf };
 export type { RecallHit, PlanCandidate, Review };
 
+const ended = (x: ReconfirmItem) => (x.endedAt ? Date.parse(x.endedAt) : Infinity);
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 function normTags(tags?: string[]): string[] {

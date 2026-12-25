@@ -15,7 +15,3 @@ export function ok<T>(value: T, warnings: readonly Diagnostic[] = []): Result<T>
 export function err<T = never>(errors: readonly Diagnostic[]): Result<T> {
   return { ok: false, errors };
 }
-
-export function isOk<T>(r: Result<T>): r is { ok: true; value: T; warnings: readonly Diagnostic[] } {
-  return r.ok;
-}

@@ -17,7 +17,6 @@ vi.mock("@/import/read-pdf", () => ({ isPdfFile: () => true }));
 vi.mock("@/render/render-bundle", () => ({ renderMode: () => ({ html: "preview", error: null }) }));
 vi.mock("@/components/import/import-stages", () => ({ IMPORT_STAGE_PERCENT: {}, IMPORT_STAGE_LABEL: {}, IMPORT_STAGE_VERB: {}, yieldFrame: async () => {} }));
 vi.mock("@/components/ui/brand-splash", () => ({ BrandSplash: () => null }));
-vi.mock("@/components/ui/demo-video", () => ({ DemoVideo: () => null }));
 vi.mock("@/components/topbar", () => ({ Topbar: ({ documentTitle }: { documentTitle: string }) => <h1>{documentTitle}</h1> }));
 vi.mock("@/components/import/import-panel", () => ({ ImportPanel: () => null }));
 vi.mock("@/components/preview/preview-pane", () => ({ PreviewPane: () => null }));

@@ -38,12 +38,6 @@ export const colors = {
   errSoft: "#FAECEC",
 } as const;
 
-export const HAIRLINE = {
-  borderBottomWidth: "1px",
-  borderBottomStyle: "solid",
-  borderBottomColor: colors.line,
-} as const;
-
 export function hairline(lineColor: string = colors.line) {
   return {
     borderBottomWidth: "1px" as const,
@@ -84,27 +78,6 @@ export function severityColor(severity: "high" | "medium" | "low"): string {
   if (severity === "high") return colors.err;
   if (severity === "medium") return colors.warn;
   return colors.ink3;
-}
-
-export function statusColor(status: string): string {
-  switch (status) {
-    case "approved":
-    case "shipped":
-    case "done":
-      return colors.ok;
-    case "requested":
-    case "on-track":
-    case "ready":
-      return colors.accent;
-    case "pending":
-      return colors.warn;
-    case "suggested":
-      return colors.ink3;
-    case "rejected":
-      return colors.err;
-    default:
-      return colors.ink3;
-  }
 }
 
 /** What a faceted record is, as a short label ("Education", "Project"). */

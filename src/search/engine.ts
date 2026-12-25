@@ -27,6 +27,9 @@ export interface SearchDoc {
   url?: string;
   createdAt: string;
   state?: string;
+  /** The issue's own text and its comments, apart: `body` is both, and a later sync brings only what changed. */
+  own?: string;
+  thread?: Array<{ id: number; text: string }>;
 }
 
 export interface Embedder {

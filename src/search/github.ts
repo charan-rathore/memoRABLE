@@ -17,6 +17,10 @@ export interface GithubCursor {
   /** ISO time of the newest `updated_at` seen. */
   since?: string;
   etag?: string;
+  /** The same for comments, which are read after the issues and may stop earlier. */
+  commentsSince?: string;
+  /** The last sync stopped before it had read every comment. */
+  commentsLeft?: boolean;
   syncedAt?: string;
 }
 
@@ -36,7 +40,7 @@ interface GhIssue {
   created_at: string; updated_at: string; labels: Array<{ name: string } | string>; pull_request?: unknown;
   comments: number;
 }
-interface GhComment { issue_url: string; body: string | null; updated_at: string; author_association: string }
+interface GhComment { id: number; issue_url: string; body: string | null; updated_at: string; author_association: string }
 
 const MAX_COMMENT_CHARS = 2400;
 const MAX_BODY_CHARS = 6000;
@@ -51,14 +55,24 @@ export function cleanMarkdown(s: string | null | undefined): string {
     .trim();
 }
 
+/** An issue's text with its comments, oldest first. Keeps the parts, so the next sync can add to them. */
+function withThread(doc: SearchDoc, own: string, thread: Array<{ id: number; text: string }>): SearchDoc {
+  let room = MAX_COMMENT_CHARS;
+  const kept = [...thread].sort((a, b) => a.id - b.id).filter((c) => c.text && room > 0 && ((room -= c.text.length + 2), true));
+  if (!kept.length) { const d = { ...doc, own, body: own }; delete d.thread; return d; }
+  return { ...doc, own, thread: kept, body: `${own}\n\n${kept.map((c) => c.text).join("\n\n").slice(0, MAX_COMMENT_CHARS)}` };
+}
+
+/** owner/repo, or any github.com link inside the repo. */
 export function validRepo(s: string): string | null {
-  const m = s.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$/, "").replace(/\/$/, "").match(/^([\w.-]+)\/([\w.-]+)$/);
+  const t = s.trim(), path = t.replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "");
+  const m = path.match(path === t ? /^([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/ : /^([\w.-]+)\/([\w.-]+?)(?:\.git)?(?:[/?#].*)?$/);
   return m ? `${m[1]}/${m[2]}` : null;
 }
 
 export async function syncRepo(
   cursor: GithubCursor,
-  opts: { token?: string; fetchImpl?: typeof fetch; maxRequests?: number; onProgress?: (p: SyncProgress) => void } = {},
+  opts: { token?: string; fetchImpl?: typeof fetch; maxRequests?: number; known?: (id: string) => SearchDoc | undefined; onProgress?: (p: SyncProgress) => void } = {},
 ): Promise<SyncResult> {
   const f = opts.fetchImpl ?? fetch;
   const maxRequests = opts.maxRequests ?? 60;
@@ -67,7 +81,7 @@ export async function syncRepo(
   let requests = 0;
   let rateRemaining: number | undefined;
   const byNumber = new Map<number, SearchDoc & { _updated: string }>();
-  const comments = new Map<number, string[]>();
+  const threads = new Map<number, Map<number, string>>();
   let newestUpdate = cursor.since;
   let etag = cursor.etag;
   let stoppedBecause: string | undefined;
@@ -92,9 +106,12 @@ export async function syncRepo(
   const since = cursor.since ? `&since=${encodeURIComponent(cursor.since)}` : "";
   let url: string | null = `https://api.github.com/repos/${cursor.repo}/issues?state=all&sort=updated&direction=asc&per_page=100${since}`;
   let first = true;
+  // Never read to the end (or synced before that was tracked): there is more to do even if no issue changed.
+  const commentsOwed = !!cursor.commentsLeft || (!!cursor.since && !cursor.commentsSince);
   while (url) {
     const r = await get(url, first ? cursor.etag : undefined);
     if (!r) break;
+    if (r.notModified && commentsOwed) break;
     if (r.notModified) return { cursor: { ...cursor, syncedAt: new Date().toISOString() }, docs: [], requests, notModified: true };
     if (first && r.etag) etag = r.etag;
     first = false;
@@ -117,33 +134,40 @@ export async function syncRepo(
     url = /<([^>]+)>;\s*rel="next"/.exec(r.link)?.[1] ?? null;
   }
 
-  // Comments carry the answers ("fixed by upgrading to 16.4.6"); fetch them repo-wide, newest-updated window only.
-  if (!stoppedBecause && byNumber.size) {
-    let curl: string | null = `https://api.github.com/repos/${cursor.repo}/issues/comments?sort=updated&direction=asc&per_page=100${since}`;
+  // Comments carry the answers ("fixed by upgrading to 16.4.6"). They are fetched repo-wide from their own
+  // cursor, page by page, so a sync that runs out of requests here picks up where it stopped.
+  const kept = (n: number) => byNumber.get(n) ?? opts.known?.(`${cursor.repo}#${n}`);
+  let commentsSince = cursor.commentsSince, commentsLeft = !!stoppedBecause;
+  if (!stoppedBecause && (byNumber.size || commentsOwed)) {
+    let curl: string | null = `https://api.github.com/repos/${cursor.repo}/issues/comments?sort=updated&direction=asc&per_page=100${commentsSince ? `&since=${encodeURIComponent(commentsSince)}` : ""}`;
     while (curl) {
       const r = await get(curl);
-      if (!r || r.notModified) break;
+      if (!r || r.notModified) { commentsLeft = true; break; }
       for (const c of r.data as GhComment[]) {
-        const n = Number(c.issue_url.split("/").pop());
-        if (!byNumber.has(n)) continue;
-        const list = comments.get(n) ?? [];
-        list.push(cleanMarkdown(c.body));
-        comments.set(n, list);
+        if (!commentsSince || c.updated_at > commentsSince) commentsSince = c.updated_at;
+        const n = Number(c.issue_url.split("/").pop()), doc = kept(n);
+        if (!doc) continue;
+        if (!threads.has(n)) threads.set(n, new Map());
+        threads.get(n)!.set(c.id, cleanMarkdown(c.body));
       }
       opts.onProgress?.({ phase: "comments", fetched: byNumber.size, requests, ...(rateRemaining !== undefined ? { rateRemaining } : {}) });
       curl = /<([^>]+)>;\s*rel="next"/.exec(r.link)?.[1] ?? null;
     }
+    // Nothing to read is also read to the end.
+    if (!commentsLeft) commentsSince ??= newestUpdate;
   }
 
-  const docs: SearchDoc[] = [...byNumber.values()].map((full) => {
-    const d: SearchDoc = { ...full };
-    delete (d as Partial<typeof full>)._updated;
-    const cs = comments.get(Number(d.id.split("#")[1]));
-    return cs?.length ? { ...d, body: `${d.body}\n\n${cs.join("\n\n").slice(0, MAX_COMMENT_CHARS)}`.slice(0, MAX_BODY_CHARS + MAX_COMMENT_CHARS) } : d;
+  const docs: SearchDoc[] = [...new Set([...byNumber.keys(), ...threads.keys()])].map((n) => {
+    const full = byNumber.get(n), before = opts.known?.(`${cursor.repo}#${n}`), d: SearchDoc = { ...(full ?? before!) };
+    delete (d as Partial<NonNullable<typeof full>>)._updated;
+    // An issue that changed arrives without the comments it already had.
+    const thread = new Map((before?.thread ?? []).map((c) => [c.id, c.text]));
+    for (const [id, text] of threads.get(n) ?? []) thread.set(id, text);
+    return withThread(d, full ? full.body : (before!.own ?? before!.body), [...thread].map(([id, text]) => ({ id, text })));
   });
   opts.onProgress?.({ phase: "done", fetched: docs.length, requests, ...(rateRemaining !== undefined ? { rateRemaining } : {}) });
   return {
-    cursor: { repo: cursor.repo, ...(newestUpdate ? { since: newestUpdate } : {}), ...(etag ? { etag } : {}), syncedAt: new Date().toISOString() },
+    cursor: { repo: cursor.repo, ...(newestUpdate ? { since: newestUpdate } : {}), ...(etag ? { etag } : {}), ...(commentsSince ? { commentsSince } : {}), ...(commentsLeft ? { commentsLeft } : {}), syncedAt: new Date().toISOString() },
     docs,
     requests,
     notModified: false,

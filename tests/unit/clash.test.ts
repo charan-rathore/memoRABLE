@@ -98,3 +98,15 @@ describe("clashesWith", () => {
     expect(e.clashes(draft)[0]).toMatchObject({ was: "mysql", now: "postgres" });
   });
 });
+
+describe("everyday words that are also product names", () => {
+  it.each([
+    ["Logs go to S3", "Logs service in Python"], ["Keep the rest of the API private", "API uses GraphQL"],
+    ["Render charts on the server", "Charts hosted on Vercel"], ["Swift reply to support emails", "Support emails app in Flutter"],
+    ["Error logs kept for 30 days", "Debug logs kept for 7 days"],
+  ])("%s / %s", (a, b) => { expect(clashBetween(a, b)).toBeNull(); });
+  it.each([
+    ["Write the worker in Go", "Write the worker in Rust"], ["Host the site on Render", "Host the site on Vercel"],
+    ["API stays REST", "API stays GraphQL"], ["Log level is info", "Log level is debug"], ["Go for the worker", "Rust for the worker"],
+  ])("%s / %s", (a, b) => { expect(clashBetween(a, b)?.kind).toBe("rival"); });
+});

@@ -56,3 +56,8 @@ it("counts an entry on the writer's day, not the UTC one", async () => {
     expect(days[0]!.day).toBe("2026-12-19");
   }
 });
+
+it("finds a one-character word between kana", () => {
+  expect(tokenize("猫が好き")).toContain("猫");
+  expect(tokenize("毎朝薬を飲む")).not.toContain("薬");
+});

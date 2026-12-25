@@ -9,6 +9,8 @@
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 const UNSPACED_RUNS = /([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}\u30fc\u3005]+)/u;
 
+const HAN = /\p{Script=Han}/u;
+
 /** One spelling per word: width and composition made equal, and Latin accents dropped, so "cafe" finds "café". Marks other scripts need stay; joiners that only change how a word is drawn go. */
 export function fold(text: string): string {
   // Nothing to do for plain English, which is most text.
@@ -22,6 +24,8 @@ export function termsOfRun(run: string): string[] {
   return run.split(UNSPACED_RUNS).filter(Boolean).flatMap((part) => {
     const chars = [...part];
     if (!UNSPACED.test(part) || chars.length < 3) return [part];
-    return chars.slice(1).map((c, i) => chars[i]! + c);
+    // A Han character on its own between kana is a word by itself: 猫 in 猫が好き.
+    const alone = chars.filter((c, i) => HAN.test(c) && !HAN.test(chars[i - 1] ?? "") && !HAN.test(chars[i + 1] ?? ""));
+    return [...chars.slice(1).map((c, i) => chars[i]! + c), ...alone];
   });
 }

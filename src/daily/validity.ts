@@ -52,7 +52,7 @@ const DATE = [
 ].join("|");
 const END = `(?:the )?end of (?:the )?(?:${DATE}|${PERIOD})`;
 /** A word after a number that makes it a count: "up to 2048 entries", "2027 ms". */
-const UNIT = "(?:[kmgt]i?b|bytes?|bits?|chars?|characters|ms|millis\\w*|s|secs?|seconds|min(?:ute)?s|hours|px|pixels|tokens?|rows?|entries|items?|records?|messages?|events?|requests?|users?|files?|lines?|connections?|threads?|workers?|keys?|rpm|rps|qps|hz)";
+const UNIT = "(?:[kmgt]i?b|bytes?|bits?|chars?|characters|ms|millis\\w*|s|secs?|seconds|min(?:ute)?s|hours|px|pixels|tickets?|issues?|jobs?|tests?|retries|emails?|pages?|tokens?|rows?|entries|items?|records?|messages?|events?|requests?|users?|files?|lines?|connections?|threads?|workers?|keys?|rpm|rps|qps|hz)";
 /**
  * Not half of something longer: "Q1-Q3", "March-based", "Friday's", "may.yml". And
  * "a trip starting on 1 January is…" dates the trip, not the decision.
@@ -136,9 +136,9 @@ export function windowOf(text: string, wrote: Date): Window | null {
   const said: string[] = [];
   let from: Date | undefined, until: Date | undefined;
   /** "Until Friday" keeps Friday; "until March" stops when March starts; "through March" keeps it. */
-  const last = (lead: string, phrase: string): Date | undefined => {
+  const last = (lead: string, phrase: string, after = wrote): Date | undefined => {
     const atEnd = phrase.match(/^(?:the )?end of (?:the )?(.+)$/i);
-    const s = spanOf(atEnd ? atEnd[1]! : phrase, wrote, false);
+    const s = spanOf(atEnd ? atEnd[1]! : phrase, after, false);
     if (!s) return undefined;
     const oneDay = s.end.getTime() - s.start.getTime() < 26 * 36e5;
     return atEnd || oneDay || /^(?:through|ends?|expires?|valid to)/i.test(lead) ? s.end : s.start;
@@ -163,7 +163,8 @@ export function windowOf(text: string, wrote: Date): Window | null {
     }
     for (const m of t.matchAll(UNTIL)) {
       if (not(m.index, m[1]!, m[2]!) || WAS.test(t.slice(0, m.index))) continue;
-      const d = last(m[1]!, m[2]!);
+      // "From October until March" ends in the March after that October.
+      const d = last(m[1]!, m[2]!, from && from > wrote && t.indexOf(said[0]!) < m.index ? from : wrote);
       if (d) { until = d; said.push(m[0]); break; }
     }
     const n = until ? null : t.match(NEXT);
@@ -179,13 +180,28 @@ export function windowOf(text: string, wrote: Date): Window | null {
   return { ...(from ? { from: from.toISOString() } : {}), ...(until ? { until: until.toISOString() } : {}), said };
 }
 
+/** Word for word the same, give or take two letters in a word: a correction, not a new decision. Numbers have to match. */
+function onlyRespelled(a: string, b: string): boolean {
+  const split = (t: string) => t.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [], x = split(a), y = split(b);
+  return x.length === y.length && x.every((w, i) => w === y[i] || (w.length > 3 && !/\d/.test(w + y[i]!) && !new RegExp(`^(?:${MONTH}|${WEEKDAY})$`).test(y[i]!) && within2(w, y[i]!)));
+}
+/** At most two letters added, dropped or changed. */
+function within2(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 2) return false;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 0; i < a.length; i++) { const next = [i + 1]; for (let j = 0; j < b.length; j++) next.push(Math.min(row[j]! + (a[i] === b[j] ? 0 : 1), next[j]! + 1, row[j + 1]! + 1)); row = next; }
+  return row[b.length]! <= 2;
+}
+
 const cache = new WeakMap<Entry, { version: number; window: Window | null }>();
 /** The window of a decision, read from its latest wording and when that was written. */
 export function windowOfEntry(e: Entry): Window | null {
   if (e.kind !== "decided") return null;
   const hit = cache.get(e);
   if (hit?.version === e.version) return hit.window;
-  const window = windowOf(e.text, new Date(e.history.at(-1)?.at ?? e.createdAt));
+  let window = windowOf(e.text, new Date(e.history.at(-1)?.at ?? e.createdAt));
+  // Fixing a typo in May doesn't move "until March" to next year. Saying it again in new words does.
+  for (let i = e.history.length - 2; window && i >= 0 && onlyRespelled(e.history[i]!.text, e.text); i--) window = windowOf(e.history[i]!.text, new Date(e.history[i]!.at));
   cache.set(e, { version: e.version, window });
   return window;
 }

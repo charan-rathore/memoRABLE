@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const ws = (page: Page) => page.locator("#workspace");
 
-async function openWorkspace(page: Page, path = "/") {
+async function openWorkspace(page: Page, path = "/workspace") {
   await page.goto(path);
   await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await ws(page).scrollIntoViewIfNeeded();

@@ -22,6 +22,8 @@ export interface ReadPdfOptions {
   onProgress?: (percent: number) => void;
   /** Skip OCR (layout only). */
   skipOcr?: boolean;
+  /** Text-only readers need no raster data. */
+  skipImages?: boolean;
   ocr?: OcrOptions;
 }
 
@@ -68,11 +70,13 @@ export async function readPdfBytes(
     }
     pageItems.push({ page: i, items });
 
-    try {
-      const pageImages = await extractPageImages(page, i, pdfjs.OPS);
-      images.push(...pageImages);
-    } catch {
-      /* image extraction is best-effort */
+    if (!options.skipImages) {
+      try {
+        const pageImages = await extractPageImages(page, i, pdfjs.OPS);
+        images.push(...pageImages);
+      } catch {
+        /* image extraction is best-effort */
+      }
     }
 
     onProgress?.(4 + Math.round((i / limit) * (options.skipOcr ? 90 : 55)));

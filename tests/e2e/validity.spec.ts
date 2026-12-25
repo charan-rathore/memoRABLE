@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 /** A decision applies when it says it does. The clock moves; nothing is written in between. */
 const ws = (page: Page) => page.locator("#workspace");
 const open = async (page: Page) => {
-  await page.goto("/");
+  await page.goto("/workspace");
   await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await ws(page).scrollIntoViewIfNeeded();
   await expect(ws(page).getByText("Saved on this device")).toBeVisible();

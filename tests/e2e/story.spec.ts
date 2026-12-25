@@ -29,7 +29,7 @@ test("tells the sample brief as seven beats, ending on the document's own number
 
 test("plays what the workbench imported, not the sample", async ({ page, isMobile }) => {
   test.skip(isMobile, "on phones the preview, and the link above it, sit behind the Publish tab");
-  await page.goto("/");
+  await page.goto("/workspace");
   await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await page.getByRole("button", { name: "Open a sample brief" }).click();
   await page.locator(".shell").waitFor();

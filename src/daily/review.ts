@@ -23,20 +23,21 @@ export function percentile(values: number[], p: number): number {
   return s[i]!;
 }
 
-const dayOf = (iso: string) => iso.slice(0, 10);
+/** The writer's own day: at 1 am in Mumbai it is already today, though UTC still says yesterday. */
+const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** Personal progress and measured system performance, both from real records. */
 export function review(state: WorkspaceState, receipts: Receipt[], lastDays = 7, now = new Date()): Review {
   const days: Review["days"] = [];
   for (let i = lastDays - 1; i >= 0; i--) {
-    const day = dayOf(new Date(now.getTime() - i * 86_400_000).toISOString());
+    const day = dayOf(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i));
     days.push({ day, counts: { worked: 0, learned: 0, decided: 0, task: 0 } });
   }
   const byDay = new Map(days.map((d) => [d.day, d]));
   const decisions: Review["decisions"] = { proposed: 0, approved: 0, unresolved: 0, superseded: 0, unstated: 0 };
   const tasks = { open: 0, accepted: 0, done: 0, dropped: 0 };
   for (const e of state.entries.values()) {
-    const d = byDay.get(dayOf(e.createdAt));
+    const d = byDay.get(dayOf(new Date(e.createdAt)));
     if (d) d.counts[e.kind]++;
     if (e.kind === "decided") decisions[e.status ?? "unstated"]++;
     if (e.kind === "task" && e.task) tasks[e.task]++;

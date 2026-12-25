@@ -1,3 +1,5 @@
+import { fold, termsOfRun } from "@/search/words";
+
 /**
  * Lexical retrieval baseline: BM25 with an incremental inverted index.
  *
@@ -13,9 +15,9 @@ const STOP = new Set(
 /** Lowercase, split on non-word, drop stopwords, light suffix stemming. */
 export function tokenize(text: string): string[] {
   const out: string[] = [];
-  for (const raw of text.toLowerCase().split(/[^a-z0-9#]+/)) {
+  for (const raw of fold(text).toLowerCase().split(/[^\p{L}\p{M}\p{N}#]+/u)) {
     if (!raw || STOP.has(raw)) continue;
-    out.push(stem(raw));
+    if (/^[a-z0-9#]+$/.test(raw)) out.push(stem(raw)); else out.push(...termsOfRun(raw));
   }
   return out;
 }

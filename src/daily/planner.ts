@@ -1,4 +1,4 @@
-import { stem, tokenize } from "./lexical";
+import { tokenize } from "./lexical";
 import type { Entry, WorkspaceState } from "./types";
 
 export interface PlanCandidate {
@@ -47,7 +47,7 @@ function score(e: Entry, nowMs: number, recent: Set<string>, skipped: boolean): 
     s += 1.5; reasons.push("a proposal waiting for a call");
   } else return null;
 
-  const words = [...new Set((e.text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 2 && tokenize(w).length && recent.has(stem(w))))];
+  const words = [...new Set((e.text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter((w) => w.length > 2 && tokenize(w).some((t) => recent.has(t))))];
   if (words.length) { s += 1; reasons.push(`connects to recent work (${words.slice(0, 3).join(", ")})`); }
 
   const ageDays = Math.min(7, Math.max(0, (nowMs - Date.parse(e.createdAt)) / DAY));

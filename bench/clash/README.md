@@ -26,3 +26,15 @@ The other 15 questions were all the softer kind, "You already decided something 
 ```sh
 VERBOSE=1 npx vitest run tests/unit/clash.test.ts   # every question, right and wrong
 ```
+
+## Speed
+
+The check runs on every key pressed. It used to read every decision in force again each time; now each one is read once and kept with its entry until its wording changes. Median of nine drafts, on generated logs mixed with real decision titles:
+
+| Entries | Before | After |
+| ---: | ---: | ---: |
+| 500 | 22.6 ms | 0.6 ms |
+| 2,000 | 110 ms | 1.8 ms |
+| 5,000 | 211 ms | 5.6 ms |
+
+A screen redraws every 16 ms, so at 2,000 entries typing dropped about six frames a key. The questions asked came out identical for all three logs.

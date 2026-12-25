@@ -216,6 +216,7 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
 .td-status.s-unresolved { color: #ff9f6b; }
 .td-status.s-superseded { color: var(--faint); }
 .td-status.s-current { color: var(--task); }
+.td-status.s-when { color: var(--decided); }
 .td-status.t-accepted { color: var(--worked); }
 .td-status.t-done { color: var(--task); }
 
@@ -270,6 +271,7 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
 .td-panel-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .td-count { font: 600 11px/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 7px; font-variant-numeric: tabular-nums; }
 .td-recall-meter { display: grid; gap: 6px; margin: 12px 0 0 24px; }
+.td-recheck-ended { margin: 10px 0 0 24px; font-size: 13px; color: #ff9f6b; }
 .td-recheck-reasons { margin-top: 10px; }
 .td-recall-track { position: relative; height: 4px; border-radius: 999px; background: var(--raise-2); overflow: visible; }
 .td-recall-fill { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: currentColor; transition: width 520ms var(--out); }
@@ -432,6 +434,9 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
   .td-kind { padding: 8px 12px; }
   .td-kind.is-on span { display: inline; }
   .td-input-bar .td-ghost { padding: 9px 8px; }
+  /* What a decision replaces, and when it applies, gets its own line instead of being cut off. */
+  .td-input-bar:has(.td-chip) { flex-wrap: wrap; justify-content: flex-end; }
+  .td-input-bar:has(.td-chip) .td-attached { flex-basis: 100%; }
   .td-stats { grid-template-columns: repeat(2, 1fr); }
 }
 

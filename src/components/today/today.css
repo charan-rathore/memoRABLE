@@ -383,9 +383,9 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
   .td-input textarea { font-size: 16px; }
 }
 @media (max-width: 420px) {
-  .td-kind span { display: none; }
-  .td-kind { padding: 8px 12px; }
-  .td-kind.is-on span { display: inline; }
+  /* All four fit one row at 360 px: a shape alone doesn't say what it means. */
+  .td-kinds { gap: 2px; }
+  .td-kind { min-height: 40px; padding: 0 clamp(5px, 1.8vw, 7px); gap: 5px; font-size: 12.5px; letter-spacing: -0.01em; }
   .td-input-bar .td-ghost { padding: 9px 8px; }
   /* What a decision replaces, and when it applies, gets its own line instead of being cut off. */
   .td-input-bar:has(.td-chip) { flex-wrap: wrap; justify-content: flex-end; }

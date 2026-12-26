@@ -184,9 +184,12 @@ a.hx-result-title:hover { text-decoration: underline; text-decoration-color: rgb
 /* the workspace, below the story */
 .lp-workspace { margin-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--line); scroll-margin-top: 60px; }
 .td-embedded { min-height: 0; display: block; background: transparent; }
-.td-embedded .td-top { position: static; background: none; backdrop-filter: none; border: 0; padding: 48px max(20px, calc((100vw - 1180px) / 2 + 32px)) 0; }
+.td-embedded .td-top { position: static; background: none; backdrop-filter: none; border: 0; width: min(1200px, 100%); margin: 0 auto; padding: 48px clamp(20px, 3vw, 32px) 0; }
 .td-section-title { font: 580 clamp(30px, 3.6vw, 46px)/1.06 var(--sans); letter-spacing: -0.038em; }
-.td-embedded .td-main { padding-top: 32px; }
+/* Same column as the sections above and below it. */
+/* Lines stop where the text does. */
+.td-embedded .td-foot { width: min(1136px, 100% - 2 * clamp(20px, 3vw, 32px)); padding-left: 0; padding-right: 0; }
+.td-embedded .td-main { max-width: 1200px; padding: 32px clamp(20px, 3vw, 32px) 24px; }
 .td-embedded .td-col-side { top: 76px; max-height: calc(100dvh - 100px); }
 .td-date { font: 560 26px/1.1 var(--sans); letter-spacing: -0.03em; margin: 0; }
 .td-embedded .td-foot { max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--line); }
@@ -194,7 +197,7 @@ a.hx-result-title:hover { text-decoration: underline; text-decoration-color: rgb
 /* footer */
 .lp-foot {
   display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 32px;
-  width: min(1200px, 100%); margin: 0 auto; padding: 56px clamp(20px, 3vw, 32px) 64px;
+  width: min(1136px, 100% - 2 * clamp(20px, 3vw, 32px)); margin: clamp(56px, 7vw, 96px) auto 0; padding: 56px 0 64px;
   border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px;
 }
 .lp-foot-brand { font: 500 18px var(--sans); letter-spacing: -0.02em; color: var(--ink); margin-bottom: 4px; }
@@ -212,7 +215,7 @@ a.hx-result-title:hover { text-decoration: underline; text-decoration-color: rgb
 @media (max-width: 960px) {
   .st-proof, .lp-briefs .home-entry-grid, .lp-foot { grid-template-columns: 1fr; }
   .td-embedded .td-tabs {
-    position: sticky; top: 60px; left: auto; right: auto; bottom: auto; margin: 16px 16px 0; z-index: 30;
+    position: sticky; top: 60px; left: auto; right: auto; bottom: auto; margin: 16px 20px 0; z-index: 30;
   }
   .td-embedded .td-top { padding-top: 40px; }
 }

@@ -113,6 +113,15 @@ function read(text: string): Read {
 }
 const STOP = new Set("a an the and or of to in on for with by is are be was it its this that these those our your my we i them they he she you us user users as at if then than so but not no do does did will would can could may has have had into via".split(" "));
 
+const VERB = "use|move|switch|raise|lower|increase|reduce|cut|set|keep|run|deploy|host|store|put|serve|write|build|drop|stop|retire|allow|disable|enable|require|support|pin";
+/** "Use pnpm", "we keep logs for 90 days", "sessions move to Postgres", "the job is now hourly". The past tense is a report. */
+const SETTLES = new RegExp(`^(?:(?:ok|okay|so|from now on|for now),? )?(?:(?:we(?:'re| are)?|let's|let us) (?:now )?(?:go(?:ing)? with|${VERB})|${VERB}|no more|no longer|go with)\\b|\\b(?:moves?|switch(?:es)?|goes?) to\\b|\\b(?:is|are) now\\b|\\b(?:lives?|runs?) (?:in|on)\\b`);
+
+/** Whether a line settles something, going by how it is put. */
+export function settles(text: string): boolean {
+  return SETTLES.test(text.trim().toLowerCase().replace(/’/g, "'"));
+}
+
 /** What in `b` can't hold together with `a`, or null. `b` is the later one. */
 export function clashBetween(earlier: string, later: string): Omit<Clash, "entryId"> | null {
   return between(read(earlier), read(later));

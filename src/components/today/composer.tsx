@@ -5,6 +5,7 @@ import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
 import { stem } from "@/daily/lexical";
 import { dayKey, dayLabel, detectKind, formatMs, highlight, KIND_LABEL, parseReplaces, whenLabel } from "./compose";
+import { settles } from "@/daily/clash";
 import { windowOf } from "@/daily/validity";
 import { DRAFT_KEY, draftId, readDraft, writeDraft, type Draft } from "./draft";
 import { Glyph } from "./glyph";
@@ -138,7 +139,14 @@ export function Composer({
     });
   }, [prefill, inputRef]);
 
-  const auto = detectKind(text);
+  // "Sessions move to Postgres" doesn't say it's a decision. It is one when it's
+  // put like one and an earlier decision can't hold beside it.
+  const found = useMemo(
+    () => (text.trim().length > 8 ? engine.clashes(text)[0] : undefined),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [text, rev, engine],
+  );
+  const auto = detectKind(text) ?? (found && found.kind !== "subject" && settles(text) ? "decided" : null);
   const kind: EntryKind = picked ?? auto ?? "worked";
   const replaces = parseReplaces(text);
   // The dates it will be held to, shown while typing so a misread is caught here.
@@ -150,11 +158,7 @@ export function Composer({
   // It asks once per draft; the answer lives with the draft and nowhere else.
   const [answer, setAnswer] = useState<{ id: string; replaces: boolean } | null>(null);
   useEffect(() => { if (!text.trim()) setAnswer(null); }, [text]);
-  const clash = useMemo(
-    () => (kind === "decided" && !replaces && text.trim().length > 8 ? engine.clashes(text)[0] : undefined),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [text, kind, replaces, rev, engine],
-  );
+  const clash = kind === "decided" && !replaces ? found : undefined;
   const clashEntry = clash ? engine.entry(clash.entryId) : undefined;
   const replaceTarget = replaces ? engine.findByHandle(replaces) : answer?.replaces && answer.id === clash?.entryId ? clashEntry : undefined;
 

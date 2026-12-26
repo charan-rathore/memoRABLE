@@ -21,7 +21,7 @@ The journal and search workbench live at `/workspace`. Write one line when you f
   <a href="#run-it">Run it</a>
 </p>
 
-![The live memoRABLE site on a desktop, "Your work, remembered.", and the Today workspace on a phone: the composer and a recall search answering in 0.04 ms.](docs/images/landing-and-today.jpg)
+![The first screen on a desktop and a phone: "Sessions move to Postgres" is being written, and the log has raised "Store sessions in Redis" from 7 November and asks whether the new line replaces it.](docs/images/landing-and-today.jpg)
 
 Teams remember what they decided and forget why. Then someone reopens it and learns the same thing the hard way. memoRABLE is a daily log for engineers that keeps the why, and tells you when it's out of date. It runs in your browser: no account, and no copy on a server.
 

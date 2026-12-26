@@ -4,7 +4,6 @@ import { expect, test, type Page } from "@playwright/test";
 const ws = (page: Page) => page.locator("#workspace");
 const open = async (page: Page) => {
   await page.goto("/workspace");
-  await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await ws(page).scrollIntoViewIfNeeded();
   await expect(ws(page).getByText("Saved on this device")).toBeVisible();
 };

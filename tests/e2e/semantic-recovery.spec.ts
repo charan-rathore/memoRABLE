@@ -12,7 +12,6 @@ const ws = (page: Page) => page.locator("#workspace");
 
 async function openWorkspace(page: Page, path = "/workspace") {
   await page.goto(path);
-  await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await ws(page).scrollIntoViewIfNeeded();
   await expect(ws(page).getByText("Saved on this device")).toBeVisible();
 }

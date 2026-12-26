@@ -1,0 +1,52 @@
+.lg { width: min(1200px, 100%); margin: 0 auto; padding: clamp(36px, 7vh, 76px) clamp(20px, 3vw, 32px) 0; }
+.lg-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 88px); align-items: end; }
+.lg h1 { font: 580 clamp(34px, 4.7vw, 62px)/1.03 var(--sans); letter-spacing: -0.042em; text-wrap: balance; color: var(--ink); }
+.lg-say p { font-size: 17px; line-height: 1.55; color: var(--ink-2); text-wrap: pretty; }
+.lg-start { margin-top: 18px; height: 44px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: var(--on-ink); font: 560 15px/1 var(--sans); letter-spacing: -0.01em; }
+.lg-start:hover { background: #dcdce1; }
+
+.lg-page { --row: 54px; margin-top: clamp(32px, 6vh, 60px); }
+.lg-new, .lg-lines li { display: grid; grid-template-columns: 64px 12px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+.lg-day { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lg-new { height: 68px; padding: 0 20px; border-radius: 14px; background: var(--surface-2); transition: background-color var(--dur-hover); }
+.lg-new:focus-within { background: var(--surface-3); }
+.lg-new .lg-day { color: var(--ink); }
+.lg-new input { min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); caret-color: var(--decided); font: 500 clamp(17px, 1.9vw, 22px)/1 var(--sans); letter-spacing: -0.02em; }
+.lg .lg-new input:focus-visible { outline: none; }
+.lg-new:focus-within { box-shadow: 0 0 0 2px var(--line-2); }
+.lg-new input::placeholder { color: var(--ink-3); }
+.lg-new button { height: 34px; padding: 0 14px; border-radius: 8px; background: var(--ink); color: var(--on-ink); font: 550 14px/1 var(--sans); }
+
+.lg-ask { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px; min-height: 64px; padding: 10px 20px 10px 124px; font-size: 15px; color: var(--ink-2); }
+.lg-ask p { margin-right: 6px; }
+.lg-ask button { min-height: 34px; padding: 0 12px; border-radius: 8px; background: var(--surface-2); color: var(--ink-2); font: 500 14px/1.2 var(--sans); }
+.lg-ask p + button:nth-last-child(2) { background: var(--ink); color: var(--on-ink); }
+.lg-ask button:hover { background: var(--surface-3); color: var(--ink); }
+
+/* Rows are placed by number, so the line in question can rise to the top without moving the page. */
+.lg-lines { list-style: none; position: relative; height: calc(var(--rows) * var(--row)); }
+.lg-lines li { position: absolute; inset: 0 0 auto; height: var(--row); padding: 0 20px; border-radius: 12px; transform: translateY(calc(var(--at) * var(--row))); transition: transform 520ms var(--ease-enter), background-color 260ms; }
+.lg-lines li::after { content: ""; position: absolute; inset: auto 20px 0; height: 1px; background: var(--line); }
+.lg-lines li[data-found] { background: color-mix(in srgb, var(--decided) 13%, var(--paper)); z-index: 1; }
+.lg-lines li[data-found]::after { opacity: 0; }
+.lg-text { position: relative; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16.5px; letter-spacing: -0.012em; color: var(--ink); }
+.lg-text mark { background: none; color: inherit; box-shadow: inset 0 -2px 0 var(--decided); }
+.lg-why { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+.lg-lines .is-old .lg-text { color: var(--ink-3); }
+.lg-lines .is-old .lg-text::after { content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 1.5px; background: var(--decided); transform-origin: left; animation: lg-strike 420ms var(--ease-enter) both; }
+@keyframes lg-strike { from { transform: scaleX(0); } }
+.lg-foot { padding: 18px 20px 0; font-size: 13.5px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .lg-top { grid-template-columns: 1fr; gap: 16px; }
+  .lg-say p { font-size: 16px; }
+  .lg-page { --row: 66px; margin-top: 28px; }
+  .lg-new, .lg-lines li { padding: 0 14px; column-gap: 10px; }
+  .lg-new { grid-template-columns: 12px minmax(0, 1fr) auto; height: 60px; }
+  .lg-new .lg-day { display: none; }
+  .lg-lines li { grid-template-columns: 12px minmax(0, 1fr) auto; grid-template-areas: "g t t" ". w d"; align-content: center; row-gap: 3px; }
+  .lg-lines .td-glyph { grid-area: g; } .lg-text { grid-area: t; font-size: 16px; } .lg-lines .lg-day { grid-area: d; font-size: 13px; }
+  .lg-why { grid-area: w; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+  .lg-ask { min-height: 108px; padding: 10px 14px; }
+  .lg-ask button { min-height: 40px; }
+}

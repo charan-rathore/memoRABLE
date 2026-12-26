@@ -2,7 +2,7 @@
  * The memoRABLE mark — seven stacked blocks forming an "M" with a cobalt
  * center block. Pure SVG, no imagery.
  */
-export function BrandMark({ size = 22, animate = false }: { size?: number; animate?: boolean }) {
+export function BrandMark({ size = 22 }: { size?: number }) {
   const b = 6; // block size
   const gap = 2;
   const step = b + gap;
@@ -36,8 +36,7 @@ export function BrandMark({ size = 22, animate = false }: { size?: number; anima
           width={b}
           height={b}
           rx={1.5}
-          className={animate ? "bm-block" : undefined}
-          style={{ fill: blk.center ? cobalt : ink, ...(animate ? { animationDelay: `${i * 28}ms`, transformOrigin: `${blk.x + b / 2}px ${blk.y + b / 2}px` } : {}) }}
+          style={{ fill: blk.center ? cobalt : ink }}
         />
       ))}
     </svg>

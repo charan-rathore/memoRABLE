@@ -76,7 +76,7 @@
 .st-table table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 540px; }
 .st-table :is(td,th,caption) { text-align: left; padding: 15px; overflow-wrap: anywhere; }
 .st-table :is(th,caption) { color: white; }
-.st-table caption { font: 32px/1.2 Georgia; }
+.st-table caption { font: 32px/1.2 var(--sans); }
 .st-table td { border-bottom: 1px solid #8885; white-space: pre-line; }
 .st-table td:nth-child(3) { width: 48%; }
 .st-table tbody tr:nth-child(even) { background: #9991; }
@@ -91,7 +91,7 @@
 .studio dialog h2 { font-size: 23px; }
 .studio dialog h3 { font-size: 15px; margin-top: 20px; }
 .studio dialog p, .studio dialog blockquote { color: var(--muted); margin: 12px 0; }
-.studio dialog blockquote { background: #f3f6f2; padding: 15px; border-left: 3px solid var(--accent); }
+.studio dialog blockquote { background: #f3f6f2; padding: 15px; border-radius: 8px; }
 .studio textarea { display: block; width: 100%; resize: vertical; margin: 8px 0 16px; }
 .studio dialog .st-row { flex-wrap: wrap; margin-top: 14px; }
 .st-library { padding: 12px 0; border-bottom: 1px solid var(--edge); }

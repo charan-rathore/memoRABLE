@@ -604,7 +604,6 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
   display: flex; align-items: center; gap: 8px; padding: 8px 12px;
   border-bottom: 1px solid var(--line); background: var(--surface);
 }
-.preview-frame .bar .dots { display: flex; gap: 5px; }
 .preview-frame .bar .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
 .preview-frame iframe {
   display: block; width: 100%; height: 640px; border: 0; background: var(--paper);
@@ -848,49 +847,9 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
   .pmeta { display: none; }
 }
 
-/* ---------------- brand splash ---------------- */
 /* Apple-ish deceleration: fast departure, long settle. */
-:root { --ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1); }
-
-/* The blur radius is set on the first frame and never animated: a full-viewport
-   backdrop-filter costs roughly the square of its radius per frame, so
-   interpolating it is the single reliable way to make an opening moment stutter.
-   Only opacity and transform move here, and both are compositor-only. */
-.splash {
-  position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center;
-  background: color-mix(in srgb, var(--paper) 62%, transparent);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  contain: layout style paint;
-  animation: splash-in 200ms var(--ease-enter) both;
-}
-.splash.leaving { animation: splash-out 300ms var(--ease-exit) both; }
-.splash-inner { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.splash-word {
-  font-size: 27px; letter-spacing: -0.015em; color: var(--ink-2);
-  animation: rise 420ms var(--ease-out-soft) 240ms both;
-}
-.splash-word b { color: var(--ink); font-weight: 700; }
-.splash-line {
-  font: 13px var(--mono); color: var(--ink-3); letter-spacing: 0.02em;
-  animation: rise 420ms var(--ease-out-soft) 330ms both;
-}
-/* The mark assembles block by block, then the whole thing settles. */
-.bm-block { animation: block-set 360ms var(--ease-out-soft) both; }
-
-@keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes splash-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
-@keyframes block-set {
-  from { opacity: 0; transform: scale(0.35); }
-  60% { opacity: 1; }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* The app sits blurred behind the splash and resolves as it leaves. Dimming is
-   left entirely to the overlay so the two blurs do not compound into fog. */
-.app-behind { filter: blur(3px); transform: scale(0.994); }
+:root { --ease-out-soft: cubic-bezier(0.32, 0.72, 0, 1); }
 
 /* ---------------- home ---------------- */
 .home { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 24px 64px; }
@@ -990,7 +949,7 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
     transition-duration: var(--dur-fade) !important;
   }
   @keyframes rm-fade { from { opacity: 0; } to { opacity: 1; } }
-  .splash-word, .splash-line, .bm-block, .mem.entering, .modal, .ai-pop, .disclosed {
+  .mem.entering, .modal, .ai-pop, .disclosed {
     animation-name: rm-fade !important;
     transform: none !important;
   }
@@ -1000,8 +959,6 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
   }
   .home-choices .home-card:hover, .home-card.drop.over { transform: none; }
   .btn.magnetic { background: var(--accent); background-size: auto; }
-  .app-behind { filter: none; opacity: 1; transform: none; }
-  .splash { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
   .pipe-track {
     animation: none !important;
     transform: none !important;
@@ -1013,9 +970,9 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
 
 .composition-about{margin:24px 0;color:var(--ink-2);font-size:12px}.composition-about>summary{cursor:pointer;padding:12px 0}.preview-frame{border-radius:6px}.visual-reading{font-family:var(--sans)}@media(max-width:760px){.shell{padding-bottom:96px}.visual-reading aside{scroll-margin-bottom:96px}}
 
-.home-real-sample{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left;margin:34px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);padding:24px}.home-real-sample small{font:9px var(--mono);color:var(--ink-3)}.home-real-sample h2{font:30px/1.2 Georgia,serif;margin:14px 0}.home-real-sample p{font-size:13px;line-height:1.7;color:var(--ink-2)}.home-real-sample a{display:block;font-size:11px;margin-top:12px;color:var(--accent)}.home-real-sample img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid var(--line)}@media(max-width:600px){.home-real-sample{grid-template-columns:1fr;padding:18px}.home-real-sample img{max-height:330px;object-fit:cover;object-position:top}}
+.home-real-sample{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left;margin:34px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);padding:24px}.home-real-sample small{font:9px var(--mono);color:var(--ink-3)}.home-real-sample p{font-size:13px;line-height:1.7;color:var(--ink-2)}.home-real-sample a{display:block;font-size:11px;margin-top:12px;color:var(--accent)}.home-real-sample img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid var(--line)}@media(max-width:600px){.home-real-sample{grid-template-columns:1fr;padding:18px}.home-real-sample img{max-height:330px;object-fit:cover;object-position:top}}
 
-/* Product proof is adjacent to the entry, not buried beneath feature copy. */.home-brand{align-self:flex-start;margin-bottom:34px}.home-entry-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;width:100%;align-items:center;margin-bottom:30px}.home-entry{text-align:left;min-width:0}.home-entry .home-sub{margin-bottom:26px}.home-entry .home-limits{text-align:left}.home-entry .home-choices{gap:10px}.home-entry .home-card{padding:22px 14px}.home-entry-grid .home-real-sample{margin:0;grid-template-columns:1fr;padding:20px;gap:18px;background:#fff}.home-entry-grid .home-real-sample h2{font-size:25px;margin:10px 0}.home-entry-grid .home-real-sample p{margin:8px 0 14px}.home-entry-grid .home-real-sample img{max-height:230px;object-fit:cover;object-position:top}.home-footnote{margin-top:14px}@media(max-width:760px){.home{padding-top:26px}.home-brand{margin-bottom:28px}.home-entry-grid{grid-template-columns:1fr;gap:26px}.home-entry .home-sub{margin-bottom:20px}.home-entry .home-choices{grid-template-columns:1fr 1fr}.home-entry .home-card{padding:18px 10px}.home-entry-grid .home-real-sample img{max-height:240px}.home-entry-grid .home-real-sample{padding:18px}.home-entry .hc-sub{font-size:10px}}
+/* Product proof is adjacent to the entry, not buried beneath feature copy. */.home-brand{align-self:flex-start;margin-bottom:34px}.home-entry-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;width:100%;align-items:center;margin-bottom:30px}.home-entry{text-align:left;min-width:0}.home-entry .home-sub{margin-bottom:26px}.home-entry .home-limits{text-align:left}.home-entry .home-choices{gap:10px}.home-entry .home-card{padding:22px 14px}.home-entry-grid .home-real-sample{margin:0;grid-template-columns:1fr;padding:20px;gap:18px;background:#fff}.home-entry-grid .home-entry-grid .home-real-sample p{margin:8px 0 14px}.home-entry-grid .home-real-sample img{max-height:230px;object-fit:cover;object-position:top}.home-footnote{margin-top:14px}@media(max-width:760px){.home{padding-top:26px}.home-brand{margin-bottom:28px}.home-entry-grid{grid-template-columns:1fr;gap:26px}.home-entry .home-sub{margin-bottom:20px}.home-entry .home-choices{grid-template-columns:1fr 1fr}.home-entry .home-card{padding:18px 10px}.home-entry-grid .home-real-sample img{max-height:240px}.home-entry-grid .home-real-sample{padding:18px}.home-entry .hc-sub{font-size:10px}}
 
 .home-entry-grid .home-real-sample img{max-height:none;object-fit:contain;height:auto}
 

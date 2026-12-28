@@ -18,7 +18,7 @@
   --ink-3: #8e8e96;   /* 6.4:1 on black, 5.9:1 on surface */
   --line: #1e1e22;
   --line-2: #2e2e34;
-  --accent: #93a9ff;  /* cobalt, lifted for black: 8.9:1 */
+  --accent: #84b9ff;  /* a clear blue: 10:1 on black */
   --accent-hover: #b6c5ff;
   --accent-soft: rgba(147, 169, 255, 0.12);
   --accent-line: rgba(147, 169, 255, 0.34);
@@ -32,7 +32,7 @@
   --err-soft: rgba(255, 122, 122, 0.12);
   --worked: #8ab4ff;
   --learned: #f5c451;
-  --decided: #c9a2ff;
+  --decided: #ff8f6b;
   --task: #5ee0b5;
   --shadow-color: 0, 0, 0;
   --r-s: 6px;

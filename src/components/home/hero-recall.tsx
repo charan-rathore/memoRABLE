@@ -1,5 +1,6 @@
 "use client";
 
+import { GitHubMark } from "../ui/github-mark";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SearchIndex, type SearchDoc } from "@/search/engine";
 import { analyze } from "@/search/analyze";
@@ -59,9 +60,12 @@ export function KindGlyph({ kind, size = 10 }: { kind: NoteKind | "issue" | "pr"
   }
 }
 
+/** The box opens on a question that is already answered. Click into it and typing replaces it. */
+const FIRST = "why did we stop using Redis?";
+
 export function HeroRecall({ onOpenWorkspace }: { onOpenWorkspace: () => void }) {
   const [memory, setMemory] = useState<DemoMemory | null>(null);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(FIRST);
   const [results, setResults] = useState<Result[] | null>(null);
   const [receipt, setReceipt] = useState<string>("");
   const [placeholder, setPlaceholder] = useState(EXAMPLES[0]!);
@@ -149,8 +153,8 @@ export function HeroRecall({ onOpenWorkspace }: { onOpenWorkspace: () => void })
       <div className="hx-copy">
         <h2 id="hx-title" className="hx-title">Ask it like you’d ask a teammate.</h2>
         <p className="hx-sub">
-          Two weeks of one engineer’s notes and 320 real Next.js issues and pull requests, searched in your browser.
-          Ask about the Redis decision, an error message, or a flaky test.
+          Search two weeks of one engineer’s notes and 320 real issues and pull requests from Next.js.
+          Ask about a decision, an error, or a test that keeps failing. It all runs in your browser.
         </p>
 
         <form className={`hx-search${results ? " has-results" : ""}`} role="search" onSubmit={(e) => e.preventDefault()}>
@@ -160,7 +164,7 @@ export function HeroRecall({ onOpenWorkspace }: { onOpenWorkspace: () => void })
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => setFocused(true)}
+            onFocus={(e) => { setFocused(true); if (query === FIRST) e.currentTarget.select(); }}
             onBlur={() => setFocused(false)}
             placeholder={focused ? "Search notes and GitHub issues" : placeholder}
             aria-label="Search the demo memory: sample notes and real vercel/next.js issues"
@@ -188,7 +192,7 @@ export function HeroRecall({ onOpenWorkspace }: { onOpenWorkspace: () => void })
                         <p className="hx-result-title"><Mark text={r.title} terms={r.matched} /></p>
                       )}
                       <p className="hx-result-meta">
-                        <span>{r.meta}</span>
+                        <span className={r.url ? "hx-from-gh" : undefined}>{r.url && <GitHubMark size={14} />}{r.meta}</span>
                         {"kind" in r && r.kind !== "issue" && r.kind !== "pr" && <span>{KIND_LABEL[r.kind as NoteKind]}</span>}
                         {r.promoted && <span className="hx-flag st-current">Current decision</span>}
                         {r.replacedBy && <span className="hx-flag">Replaced by a newer decision</span>}

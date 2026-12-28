@@ -20,4 +20,15 @@ describe("design rules", () => {
     const found = styles.filter(({ file }) => !file.startsWith("story")).flatMap(({ file, css }) => offenders(css, /Instrument Serif|--font-display|Georgia/).map((s) => `${file}: ${s}`));
     expect(found).toEqual([]);
   });
+
+  it("uses no purple", () => {
+    const purple = (hex: string) => {
+      const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number], hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+      if ((hi - lo) / 255 < 0.18) return false;
+      const hue = (60 * (hi === r ? ((g - b) / (hi - lo)) % 6 : hi === g ? (b - r) / (hi - lo) + 2 : (r - g) / (hi - lo) + 4) + 360) % 360;
+      return hue > 248 && hue < 325;
+    };
+    const found = styles.flatMap(({ file, css }) => [...css.matchAll(/#([0-9a-f]{6})\b/gi)].filter(([, hex]) => purple(hex!)).map(([hex]) => `${file}: ${hex}`));
+    expect(found).toEqual([]);
+  });
 });

@@ -4,7 +4,7 @@ from sketch import Sketch, ICONS
 
 s = Sketch(2420, 1430, seed=23)
 s.box(40, 36, 120, 120, "#111", rad=26)
-s.parts.append('<g transform="translate(100,96)" fill="none" stroke="#c9a2ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -28 H22 V30 L0 14 L-22 30Z"/></g>')
+s.parts.append('<g transform="translate(100,96)" fill="none" stroke="#ff8f6b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-22 -28 H22 V30 L0 14 L-22 30Z"/></g>')
 s.text(190, 104, "memoRABLE", "title")
 s.text(192, 146, "How a note becomes memory you can still trust months later", "sub")
 

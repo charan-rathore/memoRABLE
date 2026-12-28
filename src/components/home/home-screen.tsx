@@ -8,6 +8,7 @@ import type { Diagnostic } from "@/reliability/diagnostics";
 import { formatDiagnostic } from "@/reliability/diagnostics";
 import { detectFormat } from "@/import/import-source";
 import { BrandMark } from "../ui/brand-mark";
+import { GitHubMark } from "../ui/github-mark";
 import { TodayApp } from "../today/today-app";
 import { HeroRecall } from "./hero-recall";
 import { SearchProof } from "./story";
@@ -217,11 +218,19 @@ export function HomeScreen({
     window.setTimeout(() => (el?.querySelector("textarea[aria-label='Entry text']") as HTMLTextAreaElement | null)?.focus({ preventScroll: true }), 450);
   };
 
+  const openConnect = () => {
+    const box = document.querySelector<HTMLDetailsElement>("#workspace .td-connect");
+    if (!box) { openWorkspace(); return; }
+    box.open = true;
+    box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    window.setTimeout(() => box.querySelector("input")?.focus({ preventScroll: true }), 450);
+  };
+
   return (
     <main className="home lp" id="top" data-testid="home-screen">
       <nav className="lp-nav" aria-label="Site">
         <a className="home-brand lp-brand" href="#top" aria-label="memoRABLE, back to top">
-          <BrandMark size={26} />
+          <BrandMark size={30} />
           <span className="home-word">memo<b>RABLE</b></span>
         </a>
         <div className="lp-links">
@@ -229,10 +238,10 @@ export function HomeScreen({
           <a href="#find">Search</a>
           <a href="#briefs">Documents</a>
         </div>
-        <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE">GitHub</a>
+        <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE"><GitHubMark size={22} />GitHub</a>
       </nav>
 
-      <LogHero onStart={openWorkspace} />
+      <LogHero onStart={openWorkspace} onConnect={openConnect} />
 
       <section id="workspace" className="lp-workspace" aria-label="Your workspace">
         <TodayApp embedded />
@@ -394,10 +403,12 @@ export function HomeScreen({
       </section>
 
       <footer className="lp-foot">
+        <button type="button" className="lp-foot-mark" aria-label="Play with the memoRABLE mark"><BrandMark size="100%" title="" /></button>
         <div>
           <p className="lp-foot-brand">memo<b>RABLE</b></p>
           <p>Memory for engineering work.</p>
           <nav className="lp-engineering-links" aria-label="Engineering documentation">
+            <a href="https://github.com/charan-rathore/memoRABLE" target="_blank" rel="noopener noreferrer"><GitHubMark size={18} />See the code</a>
             <a href="https://github.com/charan-rathore/memoRABLE/blob/main/docs/architecture/DAILY_SYSTEM.md" target="_blank" rel="noopener noreferrer">How the system works</a>
             <a href="https://github.com/charan-rathore/memoRABLE/blob/main/docs/search/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Benchmark &amp; experiments</a>
           </nav>

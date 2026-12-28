@@ -18,7 +18,7 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
   --faint: #84848c;       /* 5.6:1 on black, 4.7:1 on the raised panels: AA for small meta */
   --worked: #8ab4ff;
   --learned: #f5c451;
-  --decided: #c9a2ff;
+  --decided: #ff8f6b;
   --task: #5ee0b5;
   --danger: #ff7a7a;
   --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
@@ -34,7 +34,7 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
   grid-template-rows: auto 1fr auto;
 }
 .td :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
-.td ::selection { background: rgba(201, 162, 255, 0.35); }
+.td ::selection { background: rgba(255, 143, 107, 0.35); }
 .td button { color: inherit; }
 .td kbd {
   font: 500 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
@@ -433,3 +433,5 @@ html:has(.td), html:has(.td) body { background: #000; color-scheme: dark; }
 .td-letter-prompt q { font-style: italic; }
 .td-letter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .td-letter-export { display: grid; gap: 6px; justify-items: start; margin: 4px 0 8px; }
+
+.td-connect > summary svg, .td-from-gh svg { display: inline-block !important; vertical-align: -3px; margin-right: 8px; color: var(--ink); }

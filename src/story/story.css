@@ -150,7 +150,7 @@
   .sd-others .sd-note { grid-column: 2; }
   .sd-bar-top { top: auto; bottom: 14px; padding: 6px; gap: 2px; font-size: 12px; white-space: nowrap; }
   .sd-bar-top b { display: none; }
-  .sd-bar-top a, .sd-bar-top button { padding: 8px 10px; }
+  .sd-bar-top a, .sd-bar-top button { padding: 8px; }
   .sd-bar-top .sd-wide { display: none; }
   .sd-eyebrow { top: 28px; }
   .sd-stage { padding-top: 72px; }

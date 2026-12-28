@@ -19,9 +19,9 @@
   --line: #1e1e22;
   --line-2: #2e2e34;
   --accent: #84b9ff;  /* a clear blue: 10:1 on black */
-  --accent-hover: #b6c5ff;
-  --accent-soft: rgba(147, 169, 255, 0.12);
-  --accent-line: rgba(147, 169, 255, 0.34);
+  --accent-hover: #b3d2ff;
+  --accent-soft: rgba(132, 185, 255, 0.12);
+  --accent-line: rgba(132, 185, 255, 0.34);
   --on-accent: #050714;
   --on-ink: #050505;
   --ok: #5ee0b5;
@@ -61,6 +61,41 @@
   --dur-enter: 350ms;
   --dur-hero: 500ms;
 }
+
+
+/* The same roles in daylight. Every small-text tone still passes AA on its surface. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --surface: #f7f7f8;
+  --surface-2: #f0f0f2;
+  --surface-3: #e6e6ea;
+  --ink: #0b0b0d;
+  --ink-2: #45454d;
+  --ink-3: #62626b;
+  --line: #e6e6ea;
+  --line-2: #cdcdd5;
+  --accent: #0a58c9;
+  --accent-hover: #08479f;
+  --accent-soft: rgba(10, 88, 201, 0.09);
+  --accent-line: rgba(10, 88, 201, 0.32);
+  --on-accent: #ffffff;
+  --on-ink: #ffffff;
+  --ok: #0a7450;
+  --ok-soft: rgba(10, 116, 80, 0.1);
+  --warn: #845500;
+  --warn-soft: rgba(132, 85, 0, 0.1);
+  --err: #bd2c2c;
+  --err-soft: rgba(189, 44, 44, 0.09);
+  --worked: #1c5cc9;
+  --learned: #8a5a00;
+  --decided: #bd3d17;
+  --task: #0a7450;
+}
+
+/* Changing the light opens it from where you clicked. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; }
 
 html, body { height: 100%; }
 
@@ -816,7 +851,7 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
   .shell { grid-template-columns: 260px minmax(0, 1fr) 280px; }
 }
 @media (min-width: 961px) {
-  .mobile-hide { display: contents; }
+  .mobile-hide:not(.canvas) { display: contents; }
 }
 @media (max-width: 960px) {
   .mobile-hide { display: none !important; }
@@ -972,7 +1007,7 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
 
 .home-real-sample{display:grid;grid-template-columns:1fr 1fr;gap:28px;text-align:left;margin:34px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);padding:24px}.home-real-sample small{font:9px var(--mono);color:var(--ink-3)}.home-real-sample p{font-size:13px;line-height:1.7;color:var(--ink-2)}.home-real-sample a{display:block;font-size:11px;margin-top:12px;color:var(--accent)}.home-real-sample img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top;border:1px solid var(--line)}@media(max-width:600px){.home-real-sample{grid-template-columns:1fr;padding:18px}.home-real-sample img{max-height:330px;object-fit:cover;object-position:top}}
 
-/* Product proof is adjacent to the entry, not buried beneath feature copy. */.home-brand{align-self:flex-start;margin-bottom:34px}.home-entry-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;width:100%;align-items:center;margin-bottom:30px}.home-entry{text-align:left;min-width:0}.home-entry .home-sub{margin-bottom:26px}.home-entry .home-limits{text-align:left}.home-entry .home-choices{gap:10px}.home-entry .home-card{padding:22px 14px}.home-entry-grid .home-real-sample{margin:0;grid-template-columns:1fr;padding:20px;gap:18px;background:#fff}.home-entry-grid .home-entry-grid .home-real-sample p{margin:8px 0 14px}.home-entry-grid .home-real-sample img{max-height:230px;object-fit:cover;object-position:top}.home-footnote{margin-top:14px}@media(max-width:760px){.home{padding-top:26px}.home-brand{margin-bottom:28px}.home-entry-grid{grid-template-columns:1fr;gap:26px}.home-entry .home-sub{margin-bottom:20px}.home-entry .home-choices{grid-template-columns:1fr 1fr}.home-entry .home-card{padding:18px 10px}.home-entry-grid .home-real-sample img{max-height:240px}.home-entry-grid .home-real-sample{padding:18px}.home-entry .hc-sub{font-size:10px}}
+/* Product proof is adjacent to the entry, not buried beneath feature copy. */.home-brand{align-self:flex-start;margin-bottom:34px}.home-entry-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;width:100%;align-items:center;margin-bottom:30px}.home-entry{text-align:left;min-width:0}.home-entry .home-sub{margin-bottom:26px}.home-entry .home-limits{text-align:left}.home-entry .home-choices{gap:10px}.home-entry .home-card{padding:22px 14px}.home-entry-grid .home-real-sample{margin:0;grid-template-columns:1fr;padding:20px;gap:18px;background:var(--surface)}.home-entry-grid .home-entry-grid .home-real-sample p{margin:8px 0 14px}.home-entry-grid .home-real-sample img{max-height:230px;object-fit:cover;object-position:top}.home-footnote{margin-top:14px}@media(max-width:760px){.home{padding-top:26px}.home-brand{margin-bottom:28px}.home-entry-grid{grid-template-columns:1fr;gap:26px}.home-entry .home-sub{margin-bottom:20px}.home-entry .home-choices{grid-template-columns:1fr 1fr}.home-entry .home-card{padding:18px 10px}.home-entry-grid .home-real-sample img{max-height:240px}.home-entry-grid .home-real-sample{padding:18px}.home-entry .hc-sub{font-size:10px}}
 
 .home-entry-grid .home-real-sample img{max-height:none;object-fit:contain;height:auto}
 

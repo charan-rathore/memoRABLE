@@ -38,7 +38,7 @@ export function Templates({ recipe, apply, close }: { recipe: Recipe; apply: (ne
     <h3>Saved in this browser</h3>
     {!saved ? <p>Local templates unavailable.</p> : saved.length === 0 ? <p>No saved templates yet.</p> :
       saved.map((v, i) => <div className="st-library" key={i}>
-        <button onClick={() => apply(v)}>{themes[v.theme].name} · {v.format} · {focusLabels[v.focus]} ({v.count})</button>
+        <button onClick={() => apply(v)}>{themes[v.theme].name}{v.paper ? ` ${v.paper}` : ""} · {v.format} · {focusLabels[v.focus]} ({v.count})</button>
         <button onClick={() => store(saved.filter((_, n) => n !== i))}>Remove</button>
       </div>)}
     <h3>Import an agent’s design</h3>

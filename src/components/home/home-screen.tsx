@@ -1,18 +1,18 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createAsyncOperation } from "../async-operation";
 import type { Diagnostic } from "@/reliability/diagnostics";
 import { formatDiagnostic } from "@/reliability/diagnostics";
 import { detectFormat } from "@/import/import-source";
 import { BrandMark } from "../ui/brand-mark";
+import { ThemeToggle } from "../ui/theme-toggle";
 import { GitHubMark } from "../ui/github-mark";
 import { TodayApp } from "../today/today-app";
 import { HeroRecall } from "./hero-recall";
 import { SearchProof } from "./story";
 import { LogHero } from "./log-hero";
+import { ReadDemo } from "./read-demo";
 import "./log-hero.css";
 import "../today/today.css";
 import "./landing.css";
@@ -239,6 +239,7 @@ export function HomeScreen({
           <a href="#briefs">Documents</a>
         </div>
         <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE"><GitHubMark size={22} />GitHub</a>
+        <ThemeToggle />
       </nav>
 
       <LogHero onStart={openWorkspace} onConnect={openConnect} />
@@ -253,11 +254,13 @@ export function HomeScreen({
       <section id="briefs" className="lp-section lp-briefs" aria-labelledby="briefs-h">
         <div className="home-entry-grid">
           <div className="home-entry">
-            <h2 id="briefs-h" className="st-h">Turn a document into a brief you can forward.</h2>
+            <div className="lp-doc-say">
+            <h2 id="briefs-h" className="st-h">Give it a document. It shows you what matters.</h2>
             <p className="st-lede home-sub">
-              Bring a report, RFC, research paper or meeting notes. memoRABLE reads it on this device and lays out the claims, numbers and risks, each linked to the passage it came from.
-              Export it as an email, a web page or a document. You can also <Link href="/story">scroll through it as a story</Link> or <Link href="/studio">make postcards and a spreadsheet from it</Link>.
+              It picks out the numbers, decisions, tasks, dates and risks in a report, an email or your meeting notes, in the author’s own words. It runs in your browser, so nothing is uploaded.
             </p>
+            </div>
+            <div className="lp-doc-in">
 
             {understanding ? (
               <ReadingCard
@@ -360,20 +363,11 @@ export function HomeScreen({
                 Open a sample brief
               </button>
             </p>
-          </div>
-          <section className="home-real-sample" aria-labelledby="home-sample-title">
-            <div>
-              <small>A sample from a fictional invoice</small>
-              <h3 id="home-sample-title">See what comes out.</h3>
-              <p>Two line items reconcile to the stated total, and every amount links to its source passage.</p>
-              <div className="home-sample-actions">
-                <button type="button" className="btn pri" onClick={async()=>{const operation=fileWork.begin();setReadError(null);try{const response=await fetch("/examples/sample-invoice.md",{signal:operation.signal});if(!response.ok)throw Error();const text=await response.text();if(!operation.isCurrent())return;void onImport(text,"sample-invoice.md");}catch{if(operation.isCurrent())setReadError("The sample could not load. Bring a file or try again.");}}}>Open this sample</button>
-                <a href="/examples/sample-invoice.md" download>Read the synthetic source</a>
-              </div>
             </div>
-            <Image unoptimized src="/examples/sample-invoice-preview.png" width={872} height={605} alt="Sample rendered invoice: $12,000 and $3,500 line items, a proportional bar and evidence links reconcile to $15,500. Fictional source." />
-          </section>
+          </div>
         </div>
+
+        <ReadDemo onOpen={(text, label) => { fileWork.cancel(); void onImport(text, label); }} />
 
         <input
           ref={fileInput}

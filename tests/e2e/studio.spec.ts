@@ -99,7 +99,7 @@ test("every address the journal has had still opens it", async ({page}) => {
 
 test("the studio and the journal link to each other", async ({page}) => {
   await page.goto("/");
-  await page.getByRole("link", {name: /make postcards/}).click();
+  await page.getByRole("link", {name: /make postcards/i}).click();
   await expect(page.getByRole("heading", {name: "Document studio"})).toBeVisible();
   await page.getByRole("link", {name: "memoRABLE home"}).click();
   await expect(page.locator("#workspace")).toBeAttached();

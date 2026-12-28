@@ -13,4 +13,4 @@ Bill to: Lark & Finch Ltd
 
 Subtotal: £1,826.50
 VAT (20%): £365.30
-Total: £2,291.80
+Total: £2,191.80

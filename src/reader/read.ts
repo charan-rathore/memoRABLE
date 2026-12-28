@@ -145,7 +145,7 @@ export function read(source: string): Reading {
   for (const it of items) if (it.kind === "number" && !it.label) { const m = /^(.+?)\s*(?:[:=–—-]|·)\s*([^\p{L}]*[\d][^–—]*)$/u.exec(it.text); if (m && amounts(m[2]!).length && !/[.!?]\s/.test(m[1]!)) { it.label = m[1]!; it.value = change(m[2]!)?.value ?? it.value!; } }
 
   // The summary is the document's own opening, not something we wrote.
-  const opening = units.filter((u) => u.kind === "sentence" && !NOISE.test(u.text) && u.text.split(/\s+/).length > 5).slice(0, 2);
+  const opening = units.filter((u) => u.kind === "sentence" && u !== first && !CLOCK.test(u.text) && !NOISE.test(u.text) && u.text.split(/\s+/).length > 5).slice(0, 2);
   if (!summary && opening[0]) { const two = opening[1] && opening[1].from - opening[0].to <= 1 && opening[0].text.length + opening[1].text.length < 240; summary = { text: opening.slice(0, two ? 2 : 1).map((u) => u.text).join(" "), from: opening[0].from, to: opening[two ? 1 : 0]!.to }; }
   return { title, kind: kindOf(source, units, items), summary, items: dedupe(items), checks: addUp(items) };
 }
@@ -158,7 +158,7 @@ function addUp(items: Item[]): Check[] {
   const sub = money.find((i) => SUBTOTAL.test(i.label!)), total = money.find((i) => TOTAL.test(i.label!)), target = sub ?? total;
   if (!target) return out;
   const extra = /\b(?:tax|vat|gst|discount|shipping|fee|credit|paid)\b/i, before = money.slice(0, money.indexOf(target)), lines = before.filter((i) => !SUBTOTAL.test(i.label!) && !TOTAL.test(i.label!) && (!sub || !extra.test(i.label!)));
-  const say = (n: number) => `${/[$€£₹¥]/.exec(target.value!)?.[0] ?? ""}${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+  const say = (n: number) => `${/[$€£₹¥]/.exec(target.value!)?.[0] ?? ""}${n.toLocaleString("en-US", { minimumFractionDigits: /\.\d\d/.test(target.value!) ? 2 : 0, maximumFractionDigits: 2 })}`;
   if (lines.length > 1) { const sum = lines.reduce((n, i) => n + number(i.value!), 0), want = number(target.value!), ok = Math.abs(sum - want) < 0.005 * Math.max(1, Math.abs(want) / 100) + 0.01; out.push({ ok, text: ok ? `The ${lines.length} lines add up to ${target.value}.` : `The ${lines.length} lines add up to ${say(sum)}, but it says ${target.value}.`, lines: [...lines, target].map((i) => i.from) }); }
   if (sub && total) {
     const plus = money.filter((i) => extra.test(i.label!)), sum = number(sub.value!) + plus.reduce((n, i) => n + number(i.value!) * (/discount|credit|paid/i.test(i.label!) ? -1 : 1), 0), want = number(total.value!), ok = Math.abs(sum - want) < 0.02;

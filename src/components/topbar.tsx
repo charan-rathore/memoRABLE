@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { OUTPUT_MODES, OUTPUT_MODE_LABELS, type OutputMode } from "@/domain/memory/types";
+import { ThemeToggle } from "./ui/theme-toggle";
 import { BrandMark } from "./ui/brand-mark";
 import { PUBLISH_THEMES, PUBLISH_THEME_IDS, type PublishThemeId } from "@/render/themes";
 import { searchLibraryDocs, type LibraryDoc } from "@/stats/doc-library";
@@ -219,6 +220,7 @@ export function Topbar({
       </div>
 
       <div className="topbar-right">
+        <ThemeToggle />
         <span className="ai-wrap">
           <button
             type="button"

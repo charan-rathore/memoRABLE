@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import type { Brief, Point } from "./brief";
-import { defaults, focusLabels, formats, selectPoints, themes, type Recipe } from "./design";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { defaults, focusLabels, formats, selectPoints, themeOf, themes, type Look, type Recipe, type Shade } from "./design";
+import { takeForStudio } from "./handoff";
 import { readLocal } from "./import";
 import { MailPanel } from "./mail-panel";
 import { drawPostcard } from "./postcard";
@@ -37,7 +39,7 @@ export function Studio({ sample }: { sample: Brief }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const job = useRef<AbortController | null>(null);
   const { theme, format, focus } = recipe;
-  const style = themes[theme];
+  const style = themeOf(theme, recipe.paper), shade = style.shade;
   const picked = selected.map((id) => points[id]!);
   const current = picked[page];
   const heading = title.trim();
@@ -47,11 +49,30 @@ export function Studio({ sample }: { sample: Brief }) {
   useEffect(() => {
     return () => job.current?.abort();
   }, []);
+  // A document sent over from the home page. It was only ever in memory.
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    const sent = takeForStudio();
+    if (sent) void load(new File([sent.text], sent.label, { type: "text/markdown" }));
+  });
   useEffect(() => {
     if (format === "postcard" && current && canvas.current) {
-      setFits(drawPostcard(canvas.current, theme, heading, current, page, selected.length));
+      setFits(drawPostcard(canvas.current, theme, style, heading, current, page, selected.length));
     }
-  }, [theme, heading, current, page, selected.length, format]);
+    // `style` is made from theme and paper.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [theme, recipe.paper, heading, current, page, selected.length, format]);
+
+  // The card you turn to slides in from its side; a new look settles in place.
+  const shown = useRef({ page, look: theme + shade });
+  useEffect(() => {
+    const was = shown.current, el = canvas.current; shown.current = { page, look: theme + shade };
+    if (!el?.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (was.page !== page) el.animate([{ transform: `translateX(${page > was.page ? 46 : -46}px) rotate(${page > was.page ? 1.2 : -1.2}deg)`, opacity: 0.2 }, { transform: "none", opacity: 1 }], { duration: 460, easing: "cubic-bezier(0.2, 1, 0.3, 1)" });
+    else if (was.look !== theme + shade) el.animate([{ transform: "scale(0.975)", opacity: 0.35 }, { transform: "none", opacity: 1 }], { duration: 360, easing: "cubic-bezier(0.2, 1, 0.3, 1)" });
+  }, [page, theme, shade]);
 
   function apply(next: Recipe) {
     setRecipe(next);
@@ -101,17 +122,18 @@ export function Studio({ sample }: { sample: Brief }) {
   }
   const close = () => setModal(null);
   return <main className="studio" spellCheck={false}>
-    <header className="st-bar">
+    <header className="st-bar lp-nav">
       <Link className="st-logo" href="/" aria-label="memoRABLE home"><BrandMark size={29} /><span>memo<b>RABLE</b></span></Link>
       <div className="st-private"><Icon name="lock" /> Files stay on this device</div>
       <nav aria-label="Studio">
         <Link href="/#workspace">Your log</Link>
         <button className="st-btn" onClick={() => setModal("templates")}><Icon name="templates" />Templates</button>
+        <ThemeToggle />
       </nav>
     </header>
     <div className="st-body">
       <div className="st-intro">
-        <div><h1>Document studio</h1><p>Turn a document into postcards, an email or a spreadsheet.</p></div>
+        <div><h1>Document studio</h1><p>Turn a document into postcards, an email or a spreadsheet. Nothing leaves this device.</p></div>
         <div className="st-row">
           <input ref={input} hidden aria-label="Choose document" type="file" accept=".txt,.md,.markdown,.pdf,.json" onChange={(e) => {
             const file = e.target.files?.[0];
@@ -190,12 +212,11 @@ export function Studio({ sample }: { sample: Brief }) {
           </div>
           <div className="st-bottom">
             <label>Title<input autoComplete="off" maxLength={200} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-            <div><span>Theme</span><div className="st-themes">
-              {Object.entries(themes).map(([id, t]) => <button key={id} aria-pressed={theme === id}
-                onClick={() => setRecipe({ ...recipe, theme:id as Recipe["theme"] })}>
-                <i style={{background:`linear-gradient(115deg,${t.ink} 36%,${t.paper} 36% 66%,${t.accent} 66%)`}} />{t.name}
-              </button>)}
-            </div></div>
+            <div className="st-looks" role="group" aria-label="Template">
+              {(Object.keys(themes) as Look[]).map((id) => <Thumb key={id} look={id} paper={recipe.paper} on={theme === id} title={heading} point={current ?? points[0]!} pick={() => setRecipe({ ...recipe, theme: id })} />)}
+            </div>
+            <div className="st-switch st-paper" role="group" aria-label="Paper">{(["light", "dark"] as Shade[]).map((p) =>
+              <button key={p} aria-pressed={shade === p} onClick={() => setRecipe({ ...recipe, paper: p })}>{p === "light" ? "Light" : "Dark"}</button>)}</div>
           </div>
         </section>
       </div>
@@ -220,6 +241,19 @@ export function Studio({ sample }: { sample: Brief }) {
         close();
       }} />}
   </main>;
+}
+
+/** A template shown as itself: your title and your words, at a small size. */
+function Thumb({ look, paper, on, title, point, pick }: { look: Look; paper?: Shade; on: boolean; title: string; point: Point; pick: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const small = ref.current?.getContext("2d"); if (!small) return;
+    const full = document.createElement("canvas"); full.width = 2400; full.height = 1520;
+    if (!full.getContext("2d")) return;
+    drawPostcard(full, look, themeOf(look, paper), title || "Title", point, 0, 1);
+    small.imageSmoothingQuality = "high"; small.drawImage(full, 0, 0, 360, 228);
+  }, [look, paper, title, point]);
+  return <button aria-label={themes[look].name} aria-pressed={on} onClick={pick}><canvas ref={ref} width="360" height="228" aria-hidden="true" /><span>{themes[look].name}</span></button>;
 }
 
 function Editor({ original, point, close, save }: { original: Point; point: Point; close: () => void; save: (text:string) => void }) {

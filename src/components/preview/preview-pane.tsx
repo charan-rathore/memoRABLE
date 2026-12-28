@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { OUTPUT_MODE_LABELS, type OutputMode } from "@/domain/memory/types";
 import { ElementsStory } from "./elements-story";
 import { LiveGuidancePanel } from "./live-guidance-panel";
 import type { PublishThemeId } from "@/render/themes";
+import { onDarkPaper } from "@/render/night";
+import { useTheme } from "../ui/theme-toggle";
 
 /**
  * Sandboxed iframe of Elements HTML.
@@ -13,7 +15,7 @@ import type { PublishThemeId } from "@/render/themes";
  */
 export function PreviewPane({
   mode,
-  html,
+  html: made,
   stale,
   error,
   documentTitle: _documentTitle,
@@ -28,6 +30,9 @@ export function PreviewPane({
   blockCount: number;
   theme?: PublishThemeId;
 }) {
+  // The paper follows the site until you choose. What you publish is always on white.
+  const site = useTheme(), [choice, setChoice] = useState<"light" | "dark" | null>(null), paper = choice ?? site;
+  const html = useMemo(() => (made && paper === "dark" ? onDarkPaper(made, theme) : made), [made, paper, theme]);
   const [displayed, setDisplayed] = useState(html);
   const [fading, setFading] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -100,6 +105,7 @@ export function PreviewPane({
           Composed using Elements
         </span>
         <span className="spacer" />
+        <span className="paper-pick" role="group" aria-label="Paper">{(["light", "dark"] as const).map((p) => <button key={p} type="button" aria-pressed={paper === p} onClick={() => setChoice(p)}>{p === "light" ? "Light" : "Dark"}</button>)}</span>
         {stale && <span className="crumb">showing last good output</span>}
       </div>
       {error && !displayed && (

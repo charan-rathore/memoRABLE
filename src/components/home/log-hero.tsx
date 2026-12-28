@@ -6,7 +6,7 @@ import { stem } from "@/daily/lexical";
 import { highlight } from "../today/compose";
 import { Glyph } from "../today/glyph";
 import type { EntryKind } from "@/daily/types";
-import { LogDepth } from "./log-depth";
+import { LogDepth, type Added } from "./log-depth";
 import { RepoCard } from "./repo-card";
 
 type Line = { id: number; ago: number; day: string; kind: EntryKind; text: string; why: string; replacedBy?: string };
@@ -39,6 +39,7 @@ export function LogHero({ onStart, onConnect }: { onStart: () => void; onConnect
   const [text, setText] = useState("");
   const [bothHold, setBothHold] = useState<string | null>(null);
   const [said, setSaid] = useState<string | null>(null);
+  const [added, setAdded] = useState<Added | null>(null);
   const touched = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const own = useRef(false);
@@ -74,11 +75,12 @@ export function LogHero({ onStart, onConnect }: { onStart: () => void; onConnect
     if (!typed) return;
     touched.current = true;
     const id = Math.max(...lines.map((l) => l.id)) + 1;
-    const added: Line = { id, ago: 0, day: "Today", kind: replaces || settles(typed) ? "decided" : "worked", text: typed, why: replaces ? `replaces “${replaces.text}”` : "" };
+    const line: Line = { id, ago: 0, day: "Today", kind: replaces || settles(typed) ? "decided" : "worked", text: typed, why: replaces ? `replaces “${replaces.text}”` : "" };
     setLines([
-      added,
+      line,
       ...lines.map((l) => (l === replaces ? { ...l, replacedBy: typed } : l)),
     ].slice(0, 6));
+    setAdded({ n: id, text: typed, kind: line.kind });
     setSaid(replaces?.day ?? null);
     setText("");
     setBothHold(null);
@@ -94,7 +96,7 @@ export function LogHero({ onStart, onConnect }: { onStart: () => void; onConnect
         </div>
       </div>
 
-      <LogDepth text={typed} found={found && found.line.ago ? found.line.ago : null} gone={gone} />
+      <LogDepth text={typed} found={found && found.line.ago ? found.line.ago : null} gone={gone} added={added} />
 
       <div className="lg-page">
         <div className="lg-log">

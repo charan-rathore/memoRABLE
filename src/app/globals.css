@@ -1077,3 +1077,9 @@ button.field-row.talk:disabled { cursor: default; opacity: 0.7; }
 /* The way into the story view, above the output preview. */
 .story-entry { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0 0 14px; font-size: 13px; color: var(--ink-3); }
 .story-entry a { font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------- light or dark paper, in the preview ---------------- */
+.paper-pick { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-2); }
+.paper-pick button { height: 28px; padding: 0 11px; border-radius: 7px; font: 520 13px/1 var(--sans); color: var(--ink-2); }
+.paper-pick button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.preview-frame, .preview-frame iframe { background: transparent; color-scheme: normal; }

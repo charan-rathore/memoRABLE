@@ -37,7 +37,7 @@ export function workbook(title: string, points: Point[], theme: Theme): Blob {
     <font><b/><sz val="20"/><color rgb="FFFFFFFF"/><name val="Georgia"/></font>
     <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>
     <fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
-    ${[theme.dark,theme.paper,theme.name === "Orbit" ? "#222144" : "#ffffff"].map((v) => `<fill><patternFill patternType="solid"><fgColor rgb="${color(v)}"/><bgColor indexed="64"/></patternFill></fill>`).join("")}</fills>
+    ${[theme.dark,theme.paper,theme.shade === "dark" ? theme.dark : "#ffffff"].map((v) => `<fill><patternFill patternType="solid"><fgColor rgb="${color(v)}"/><bgColor indexed="64"/></patternFill></fill>`).join("")}</fills>
     <borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>
     <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
     <cellXfs count="5">${[[0,0],[1,2],[2,2],[0,3],[0,4]].map(([font,fill]) =>

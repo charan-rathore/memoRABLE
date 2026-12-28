@@ -1,9 +1,9 @@
 import type { Point } from "./brief";
-import { themes, type Recipe } from "./design";
+import type { Look, Theme } from "./design";
 
 type Pen = CanvasRenderingContext2D;
 const tau = 2 * Math.PI;
-const mono = "monospace";
+const mono = "ui-monospace, Menlo, Consolas, monospace";
 
 function disc(c: Pen, x: number, y: number, r: number, color: string) {
   c.fillStyle = color;
@@ -83,24 +83,24 @@ function alpine(c: Pen) {
 }
 
 function graphic(c: Pen, orbit: boolean) {
-  c.fillStyle = orbit ? "#272264" : "#ff593e";
+  c.fillStyle = orbit ? "#0b1a33" : "#ff593e";
   c.fillRect(0, 0, 600, 760);
   if (orbit) {
     const rand = generator();
-    for (let i = 0; i < 520; i++) disc(c, rand() * 600, rand() * 760, rand() * 1.65, "#e2dcff");
+    for (let i = 0; i < 520; i++) disc(c, rand() * 600, rand() * 760, rand() * 1.65, "#dfe9f7");
     const light = c.createRadialGradient(210, 255, 10, 312, 385, 220);
-    light.addColorStop(0, "#ffecdc");
-    light.addColorStop(0.55, "#c29fff");
-    light.addColorStop(1, "#4436d3");
+    light.addColorStop(0, "#fff1d6");
+    light.addColorStop(0.55, "#ff9f5a");
+    light.addColorStop(1, "#a8401a");
     c.fillStyle = light;
     c.beginPath(); c.arc(300, 380, 220, 0, tau); c.fill();
-    c.strokeStyle = "#faf5fb";
+    c.strokeStyle = "#fdf3e4";
     for (let i = 0; i < 9; i++) {
       c.beginPath();
       c.ellipse(300, 380, 388, 62 + i * 13, -0.63, 0, Math.PI);
       c.stroke();
     }
-    disc(c, 105, 134, 33, "#ffd6b3");
+    disc(c, 105, 134, 33, "#ffd9a0");
   } else {
     disc(c, 330, 290, 230, "#ffdfae");
     c.lineWidth = 16;
@@ -131,17 +131,29 @@ export function wrap(c: Pick<Pen, "measureText">, text: string, width: number): 
   return lines;
 }
 
+/** The picture is the same on every card, so it is painted once and kept. */
+const painted = new Map<Look, HTMLCanvasElement>();
+function art(id: Look) {
+  let sheet = painted.get(id);
+  if (!sheet) {
+    sheet = document.createElement("canvas"); sheet.width = 1200; sheet.height = 1520;
+    const c = sheet.getContext("2d")!; c.scale(2, 2);
+    if (id === "alpine") alpine(c); else graphic(c, id === "orbit");
+    painted.set(id, sheet);
+  }
+  return sheet;
+}
+
 /** 2400 × 1520. Return false rather than silently cutting off a qualifier. */
-export function drawPostcard(canvas: HTMLCanvasElement, id: Recipe["theme"], title: string, point: Point, index: number, count: number) {
+export function drawPostcard(canvas: HTMLCanvasElement, id: Look, theme: Theme, title: string, point: Point, index: number, count: number) {
   const c = canvas.getContext("2d")!;
-  const theme = themes[id];
   c.setTransform(2, 0, 0, 2, 0, 0);
   c.fillStyle = theme.paper;
   c.fillRect(0, 0, 1200, 760);
   c.save();
   c.beginPath(); c.rect(0, 0, 600, 760); c.clip();
-  if (id === "alpine") alpine(c);
-  else graphic(c, id === "orbit");
+  c.drawImage(art(id), 0, 0, 600, 760);
+  if (theme.shade === "dark" && id !== "orbit") { c.fillStyle = theme.paper + "66"; c.fillRect(0, 0, 600, 760); }
   c.restore();
   c.fillStyle = theme.ink;
   c.font = "bold 20px " + mono;

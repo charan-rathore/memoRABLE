@@ -54,7 +54,9 @@
   .lg-top { grid-template-columns: 1fr; gap: 16px; }
   .lg-say p { font-size: 16px; }
   .lg-page { --row: 66px; grid-template-columns: minmax(0, 1fr); }
-  .lg-repo { margin-top: 18px; }
+  /* On a phone the workspace comes first, so the card keeps its promise and its button. */
+  .lg-repo { margin-top: 14px; gap: 14px; padding: 16px; }
+  .lg-repo ul, .lg-foot { display: none; }
   .lg-depth { height: 220px; }
   .lg-new, .lg-lines li { padding: 0 14px; column-gap: 10px; }
   .lg-new { grid-template-columns: 12px minmax(0, 1fr) auto; height: 60px; }

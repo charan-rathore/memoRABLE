@@ -52,7 +52,7 @@ It follows Freya Holmér's *The Beauty of Bézier Curves*, *The Continuity of Sp
 
 ## The page, in order (`/`)
 
-1. **A page of someone's log**, with an empty line at the top. It writes "Sessions move to Postgres" and the old Redis line rises to meet it. Anything you type runs through the same check the real log uses (`src/daily/clash.ts`).
+1. **A page of someone's log**, with an empty line at the top. It writes "Sessions move to Postgres" and the old Redis line rises to meet it. Anything you type runs through the same check the real log uses (`src/daily/clash.ts`). Above it, a strip of the last three months (`log-tape.tsx`): every mark is one line of the sample log. When a new line contradicts an old one, light walks back through the strip, wakes the decisions on its way and stops at the old one, and a thread is drawn from it to today. After a replacement the old mark is hollow and the thread stays, faint.
 2. **Your own log.** It comes second because it is the product. An empty log shows the composer and search; Next and Review appear with the first entry.
 3. **Search**, on a sample memory, then how it reads engineering text and what that scores.
 4. **Documents.**

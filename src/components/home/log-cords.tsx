@@ -138,7 +138,11 @@ export function LogCords({ known, found, gone, typed }: { known: Array<[number, 
         for (let i = 1; i <= SEG; i++) {
           const p = c.pts[i]!; fall(p, dt, gravity, keep);
           // A hand moving through them drags them along.
-          if (hand.x >= 0 && !hand.held) { const d2 = (p.x - hand.x) ** 2 + (p.y - hand.y) ** 2, near = Math.exp(-d2 / 900); p.x += hand.vx * near * dt * 0.17; p.y += hand.vy * near * dt * 0.05; }
+          if (hand.x >= 0 && !hand.held) {
+            const near = Math.exp(-((p.x - hand.x) ** 2 + (p.y - hand.y) ** 2) / 900), out = (p.x - root.x) / (i * c.seg);
+            // The further it already leans that way, the less a brush can do, so it never goes over the top.
+            p.x += hand.vx * near * dt * 0.22 * Math.max(0, 1 - Math.max(0, out * Math.sign(hand.vx)) / 0.6);
+          }
         }
         for (let pass = 0; pass < 7; pass++) {
           if (hand.held?.c === c) { const p = c.pts[hand.held.i]!; p.x += (hand.x - p.x) * 0.6; p.y += (hand.y - p.y) * 0.6; }

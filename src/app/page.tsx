@@ -1,11 +1,32 @@
-import { example, parseBrief } from "@/studio/brief";
-import { Studio } from "@/studio/studio";
+import { importSource } from "@/import/import-source";
+import { renderBundle } from "@/render/render-bundle";
+import { ATLAS_JSON_SOURCE } from "@/import/examples/catalog";
+import { Workbench } from "@/components/workbench";
 
-export const metadata = {
-  title: "memoRABLE · Private document studio",
-  description: "Turn PDFs and notes into illustrated postcards, formatted email drafts and Excel sheets. Review the source and design in your browser.",
-};
-
+/**
+ * The original journal and Atlas workbench. The complete Document
+ * output is rendered on the server and visible on first settled paint — no
+ * upload, network request, AI key, onboarding or narration required.
+ */
 export default function Page() {
-  return <Studio sample={parseBrief(example, "Alpine restoration.md")} />;
+  const result = importSource({ raw: ATLAS_JSON_SOURCE, label: "atlas-q3-brief.json" });
+  if (!result.ok) {
+    // The checked-in Atlas fixture is covered by tests; this can only fail if
+    // the fixture and schema drifted apart, which must be loud, not silent.
+    throw new Error(`Atlas fixture failed to import: ${result.errors.map((e) => e.message).join("; ")}`);
+  }
+  const document = result.value;
+  const bundle = renderBundle(document);
+
+  return (
+    <Workbench
+      initial={{
+        sourceText: ATLAS_JSON_SOURCE,
+        sourceLabel: "atlas-q3-brief.json",
+        document,
+        outputs: bundle.outputs,
+        at: "preloaded",
+      }}
+    />
+  );
 }

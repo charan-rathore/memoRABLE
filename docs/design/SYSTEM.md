@@ -50,7 +50,7 @@ It follows Freya Holmér's *The Beauty of Bézier Curves*, *The Continuity of Sp
 | A splash screen | Nothing before the first screen |
 | Cards with identical radius and shadow | Radius follows hierarchy (18–20 for panels, 12–14 for inputs, 8–10 for chips); no drop shadows on black |
 
-## The page, in order (`/workspace`)
+## The page, in order (`/`)
 
 1. **A page of someone's log**, with an empty line at the top. It writes "Sessions move to Postgres" and the old Redis line rises to meet it. Anything you type runs through the same check the real log uses (`src/daily/clash.ts`).
 2. **Your own log.** It comes second because it is the product. An empty log shows the composer and search; Next and Review appear with the first entry.

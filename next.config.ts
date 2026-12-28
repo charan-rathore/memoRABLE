@@ -42,9 +42,12 @@ const nextConfig: NextConfig = {
     }
     return config;
   },
-  // Preserve the original journal shortcut.
+  // Addresses the journal has had before. Browsers carry the query and #section across.
   async redirects() {
-    return [{ source: "/today", destination: "/workspace#workspace", permanent: false }];
+    return [
+      { source: "/today", destination: "/#workspace", permanent: false },
+      { source: "/workspace", destination: "/", permanent: false },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

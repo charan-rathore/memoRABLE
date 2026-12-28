@@ -30,7 +30,7 @@ function memNames(page: Page) {
  * the board brief in, which is also the journey a first-time visitor takes.
  */
 async function enterWorkbench(page: Page) {
-  await page.goto("/workspace");
+  await page.goto("/");
   await page.getByRole("button", { name: "Open a sample brief" }).click();
   await page.locator(".shell").waitFor();
 }
@@ -46,7 +46,7 @@ async function openMobileTab(page: Page, tab: "Bring" | "Memories" | "Publish", 
 
 test.describe("home screen", () => {
   test("offers file and paste entry with a real sample and clear purpose", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
 
     const home = page.getByTestId("home-screen");
     await expect(home.getByRole("heading", { level: 1, name: "Your log knows when you change your mind" })).toBeVisible();
@@ -65,7 +65,7 @@ test.describe("home screen", () => {
   });
 
   test("the hero searches a demo memory live, with the current decision first", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
     const hero = page.getByRole("search");
     await hero.getByRole("searchbox").fill("why did we stop using Redis?");
     const results = page.locator(".hx-result");
@@ -79,7 +79,7 @@ test.describe("home screen", () => {
   });
 
   test("the home screen is back after a reload", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
     await expect(page.getByTestId("home-screen")).toBeVisible();
     await page.reload();
     await expect(page.getByTestId("home-screen")).toBeVisible();
@@ -92,12 +92,12 @@ test.describe("home screen", () => {
         get() { throw new DOMException("Storage denied", "SecurityError"); },
       });
     });
-    await page.goto("/workspace");
+    await page.goto("/");
     await expect(page.getByTestId("home-screen")).toBeVisible();
   });
 
   test("the first screen catches a changed decision, and what you type wins over the example", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
     const line = page.getByLabel("Write a line in the sample log");
     await line.fill("Raise the request timeout to 30 seconds");
     await page.getByRole("button", { name: "Yes, replace it" }).click();
@@ -110,14 +110,14 @@ test.describe("home screen", () => {
   });
 
   test("your own log is within reach: right after the first screen, not at the end of a tour", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
     await expect(page.getByLabel("Entry text")).toBeVisible();
     const top = await page.getByLabel("Entry text").evaluate((el) => el.getBoundingClientRect().top + scrollY);
     expect(top).toBeLessThan(page.viewportSize()!.height * 2);
   });
 
   test("pasting text moves the visitor into the workbench", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
 
     await page.getByRole("button", { name: /Paste text/ }).click();
     await page
@@ -138,7 +138,7 @@ test.describe("home screen", () => {
   });
 
   test("counts what this browser has done, and says where the count lives", async ({ page }) => {
-    await page.goto("/workspace");
+    await page.goto("/");
 
     // A first visit has nothing to report, and three zeros are worse than silence.
     await expect(page.getByTestId("local-tally")).toHaveCount(0);
@@ -154,7 +154,7 @@ test.describe("home screen", () => {
 
   test("has no critical or serious accessibility violations", async ({ page }) => {
     const { AxeBuilder } = await import("@axe-core/playwright");
-    await page.goto("/workspace");
+    await page.goto("/");
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(serious, JSON.stringify(serious, null, 2)).toEqual([]);
@@ -381,7 +381,7 @@ test.describe("source-backed entry and AI request contract", () => {
       outgoing = route.request().postDataJSON();
       await route.fulfill({status:503,json:{ok:false,message:"Test provider unavailable; local result unchanged."}});
     });
-    await page.goto("/workspace");
+    await page.goto("/");
     await page.getByLabel("Choose a PDF, JSON, Markdown or text file").setInputFiles(`tests/fixtures/archetypes/${id}.md`);
     await expect(page.locator(".shell")).toBeVisible();
     await openMobileTab(page,"Bring",isMobile);
@@ -398,7 +398,7 @@ test.describe("source-backed entry and AI request contract", () => {
   test("a slow sample cannot replace a later pasted document",async({page})=>{
     let release!:()=>void; const delayed=new Promise<void>(r=>{release=r});
     await page.route("**/examples/sample-invoice.md",async route=>{await delayed;try{await route.fulfill({body:"# Old sample invoice"})}catch{}});
-    await page.goto("/workspace");
+    await page.goto("/");
     await page.getByRole("button",{name:"Open this sample",exact:true}).click();
     await page.getByText("Paste text",{exact:true}).click();
     await page.getByRole("textbox",{name:"Paste JSON, Markdown or plain text"}).fill("# Newer user source\n\n## Signals\n- Revenue: $42");

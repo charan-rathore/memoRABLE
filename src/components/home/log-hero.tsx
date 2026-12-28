@@ -6,7 +6,7 @@ import { stem } from "@/daily/lexical";
 import { highlight } from "../today/compose";
 import { Glyph } from "../today/glyph";
 import type { EntryKind } from "@/daily/types";
-import { LogTape } from "./log-tape";
+import { LogCords } from "./log-cords";
 
 type Line = { id: number; ago: number; day: string; kind: EntryKind; text: string; why: string; replacedBy?: string };
 
@@ -94,7 +94,7 @@ export function LogHero({ onStart }: { onStart: () => void }) {
         </div>
       </div>
 
-      <LogTape known={KNOWN} found={found && found.line.ago ? found.line.ago : null} gone={gone} />
+      <LogCords known={KNOWN} found={found && found.line.ago ? found.line.ago : null} gone={gone} typed={typed.length} />
 
       <div className="lg-page">
         <form className="lg-new" onSubmit={(e) => { e.preventDefault(); if (!found) save(); }}>
@@ -150,7 +150,7 @@ export function LogHero({ onStart }: { onStart: () => void }) {
             </li>
           ))}
         </ol>
-        <p className="lg-foot">A sample log. Each mark on the strip is one line in it. Yours starts empty and stays in this browser.</p>
+        <p className="lg-foot">A sample log. Each cord is a day and each knot is a line, the way the Inca kept records on khipu. Pull one. Yours starts empty and stays in this browser.</p>
       </div>
     </section>
   );

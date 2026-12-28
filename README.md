@@ -19,6 +19,10 @@ Teams remember what they decided and forget why. Then someone reopens it and lea
 
 ## It notices when you change your mind
 
+![A document on the left and what matters in it on the right: numbers, decisions, tasks with their owners, risks and open questions, each linked to its line](docs/images/reader.jpg)
+
+Give it a document and it shows you what matters, with the line each thing came from. [How it reads, and how often it is right](docs/reader.md).
+
 ![Typing a decision that contradicts an earlier one: the composer shows the old decision and asks whether this replaces it](docs/images/clash.png)
 
 Type "sessions move to Postgres" and it finds "store sessions in Redis", then asks if this replaces it. On [144 decisions from public decision logs](bench/clash/README.md) it asked about the right earlier one 6 times out of 10, and never wrongly said two decisions can't both be true.

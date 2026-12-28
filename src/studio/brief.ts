@@ -1,5 +1,6 @@
 import type { BlockKind, MemoryDocument } from "@/domain/memory/schema";
 import { importSource } from "@/import/import-source";
+import { read, topicOf, type Item } from "@/reader/read";
 import { isNotApplicableBlock } from "@/understanding/projection-profiles";
 
 export const example = `# Alpine restoration
@@ -86,8 +87,37 @@ export function toBrief(doc: MemoryDocument): Brief {
   };
 }
 
+const SECTION: Record<Item["kind"], { kind: BlockKind; label: string }> = {
+  number: { kind: "signals", label: "Numbers" }, decision: { kind: "decisions", label: "Decisions" }, task: { kind: "actions", label: "To do" }, risk: { kind: "risks", label: "Risks" },
+  date: { kind: "timeline", label: "Dates" }, question: { kind: "decisions", label: "Open questions" }, reason: { kind: "snapshot", label: "Why" }, detail: { kind: "snapshot", label: "Details" },
+};
+const KIND: Record<string, string> = { invoice: "Invoice", "meeting notes": "Meeting notes", "incident report": "Incident report", email: "Email", proposal: "Proposal", report: "Report", notes: "Notes" };
+
+/** What one item says on a card: its own words, with the name, date or reason that goes with it. */
+export function wording(i: Item): string {
+  if (i.kind === "number" && i.label) return i.label + " · " + i.text.slice(i.text.indexOf(i.label) + i.label.length).replace(/^\s*[:=·–—-]?\s*/, "");
+  if (i.kind === "date" && i.when && !i.text.includes(i.when)) return join(i.when, i.text);
+  if (i.kind === "task" && i.owner && !new RegExp("^" + i.owner.split(" ")[0], "i").test(i.text)) return i.owner + ": " + i.text;
+  if (i.status === "rejected") return join(i.text, i.why);
+  return i.text;
+}
+
+/** Plain text and Markdown go through the reader (src/reader), which keeps the author's words and knows every line. */
 export function parseBrief(raw: string, label: string): Brief {
   const result = importSource({ raw, label });
   if (!result.ok) throw new Error(result.errors[0]?.message ?? "Could not read this document.");
-  return toBrief(result.value);
+  if (raw.trimStart().startsWith("{")) return toBrief(result.value);
+  const reading = read(raw), lines = raw.replace(/\r\n?/g, "\n").split("\n");
+  const quote = (from: number, to: number) => lines.slice(from - 1, to).join("\n").trim(), at = (from: number, to: number) => (from === to ? `line ${from}` : `lines ${from}–${to}`);
+  const useful = reading.items.filter((i) => i.kind !== "detail"), points: Point[] = [];
+  if (reading.summary) points.push({ kind: "snapshot", label: "Overview", text: reading.summary.text, locator: at(reading.summary.from, reading.summary.to), excerpt: quote(reading.summary.from, reading.summary.to) });
+  for (const i of useful.length ? useful : reading.items) {
+    if (reading.summary && i.kind === "reason" && reading.summary.text.includes(i.text)) continue;
+    const { kind, label: name } = SECTION[i.kind], state = i.status === "rejected" ? "turned down" : i.status === "proposed" ? "proposed" : i.done ? "done" : "";
+    // A heading of the document's own (an employer, a product) says more than the name of the kind.
+    const own = i.section && i.section !== reading.title && !topicOf(i.section) && i.kind !== "question" ? i.section : name;
+    points.push({ kind, label: join(own, state), text: wording(i), locator: join(i.section, at(i.from, i.to)), excerpt: quote(i.from, i.to) });
+  }
+  if (!points.length) return toBrief(result.value);
+  return { title: reading.title === "Untitled" ? result.value.title : reading.title, label, type: KIND[reading.kind]!, warnings: result.value.warnings.map((w) => w.message), points };
 }

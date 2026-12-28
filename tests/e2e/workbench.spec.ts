@@ -50,13 +50,12 @@ test.describe("home screen", () => {
 
     const home = page.getByTestId("home-screen");
     await expect(home.getByRole("heading", { level: 1, name: "Your log knows when you change your mind" })).toBeVisible();
-    await expect(home.getByRole("heading", { name: "Turn a document into a brief you can forward." })).toBeVisible();
+    await expect(home.getByRole("heading", { name: "Give it a document. It shows you what matters." })).toBeVisible();
     await expect(home.locator(".home-card")).toHaveCount(2);
     await expect(home.getByText("Drop a file")).toBeVisible();
     await expect(home.getByText("Paste text")).toBeVisible();
     await expect(home.getByRole("button", {name: "Open this sample"})).toBeVisible();
-    await expect(home.getByText("A sample from a fictional invoice", {exact:true})).toBeVisible();
-    await expect(home.getByRole("img", {name: /Sample rendered invoice/})).toBeVisible();
+    await expect(home.locator(".rd-out")).toContainText("To do");
 
     // None of the workbench is on show before there is anything to work on.
     await expect(page.locator(".shell")).toHaveCount(0);
@@ -395,15 +394,43 @@ test.describe("source-backed entry and AI request contract", () => {
     expect((outgoing as {candidate:{version:number}}).candidate.version).toBe(2);
     await expect(page.locator(".shell")).toBeVisible();
   });
-  test("a slow sample cannot replace a later pasted document",async({page})=>{
-    let release!:()=>void; const delayed=new Promise<void>(r=>{release=r});
-    await page.route("**/examples/sample-invoice.md",async route=>{await delayed;try{await route.fulfill({body:"# Old sample invoice"})}catch{}});
+  test("the live reader checks the sum as you type, and opens what you typed", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button",{name:"Open this sample",exact:true}).click();
-    await page.getByText("Paste text",{exact:true}).click();
-    await page.getByRole("textbox",{name:"Paste JSON, Markdown or plain text"}).fill("# Newer user source\n\n## Signals\n- Revenue: $42");
-    await page.getByRole("button",{name:"Remember this",exact:true}).click();
-    await expect(page.locator(".shell")).toBeVisible(); release();
-    await expect(page.locator(".doc-title .t")).toContainText("Newer user source");
+    await page.locator(".rd").scrollIntoViewIfNeeded();
+    await page.getByRole("button", { name: "Invoice", exact: true }).click();
+    await expect(page.locator(".rd-check").first()).toHaveAttribute("data-ok", "true");
+    const box = page.getByRole("textbox", { name: /Sample document/ });
+    await box.fill((await box.inputValue()).replace("$3,500", "$4,500"));
+    await expect(page.locator(".rd-check").first()).toContainText("add up to $16,500, but it says $15,500");
+    await page.getByRole("button", { name: "Open this sample", exact: true }).click();
+    await expect(page.locator(".doc-title .t")).toContainText("INV-2044");
+    const preview = await page.locator(".preview-frame").boundingBox();
+    if (page.viewportSize()!.width > 960) expect(preview!.width).toBeGreaterThan(500);
+  });
+  test("light mode has no serious accessibility problem either", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("memorable.theme.v1", "light"));
+    for (const path of ["/", "/studio"]) {
+      await page.goto(path); await page.waitForTimeout(1500);
+      const { AxeBuilder } = await import("@axe-core/playwright");
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.filter((v) => v.impact === "critical" || v.impact === "serious").map((v) => `${path} ${v.id}: ${v.nodes.slice(0, 5).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+    }
+  });
+  test("light and dark hold across pages and a reload", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Switch to light mode" }).first().click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.goto("/studio");
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".studio")!).backgroundColor)).toBe("rgb(255, 255, 255)");
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+  test("the reader hands a document to the studio without storing it", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".rd").scrollIntoViewIfNeeded();
+    await page.getByRole("textbox", { name: /Sample document/ }).fill("# Kite review\n\nWe agreed to ship on Monday.\n1,204 kites sold.");
+    await page.getByRole("link", { name: /Make postcards/ }).click();
+    await expect(page.getByLabel("Title", { exact: true })).toHaveValue("Kite review");
+    expect(await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]))).not.toContain("kites");
   });
 });

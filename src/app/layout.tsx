@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
+import { THEME_BEFORE_PAINT } from "@/components/ui/theme";
 import "./globals.css";
 
 // Geist and Geist Mono (SIL OFL 1.1, see ./fonts/OFL-Geist.txt), self-hosted:
@@ -29,14 +30,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} ${display.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${display.variable}`}>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_BEFORE_PAINT }} /></head>
       <body>{children}</body>
     </html>
   );

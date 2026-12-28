@@ -1,0 +1,578 @@
+{
+ "seen": [
+  "invoice",
+  "meeting",
+  "incident",
+  "email",
+  "rfc"
+ ],
+ "unseen": [
+  "standup",
+  "quarter",
+  "client",
+  "outage",
+  "bill",
+  "chatlog",
+  "policy",
+  "choice"
+ ],
+ "expected": {
+  "invoice": [
+   [
+    "number",
+    "Fleet analytics"
+   ],
+   [
+    "number",
+    "Onboarding workshop"
+   ],
+   [
+    "number",
+    "Subtotal"
+   ],
+   [
+    "number",
+    "Amount due"
+   ],
+   [
+    "date",
+    "Dated"
+   ],
+   [
+    "date",
+    "Due date"
+   ]
+  ],
+  "meeting": [
+   [
+    "number",
+    "31%"
+   ],
+   [
+    "decision",
+    "move the wallet button"
+   ],
+   [
+    "decision",
+    "not going to redesign"
+   ],
+   [
+    "decision",
+    "keep Stripe"
+   ],
+   [
+    "task",
+    "ship the new order",
+    "Priya"
+   ],
+   [
+    "task",
+    "ask support",
+    "Leo"
+   ],
+   [
+    "task",
+    "tax line",
+    "Ana"
+   ],
+   [
+    "risk",
+    "lose the busiest week"
+   ],
+   [
+    "question",
+    "Apple Pay"
+   ]
+  ],
+  "incident": [
+   [
+    "date",
+    "3 December 2026"
+   ],
+   [
+    "number",
+    "1,280 uploads"
+   ],
+   [
+    "date",
+    "size limit to 0"
+   ],
+   [
+    "date",
+    "first customer wrote"
+   ],
+   [
+    "date",
+    "Alerts fired"
+   ],
+   [
+    "date",
+    "rolled back and uploads"
+   ],
+   [
+    "reason",
+    "set in two places"
+   ],
+   [
+    "task",
+    "Roll back the change"
+   ],
+   [
+    "task",
+    "read the limit",
+    "Sam"
+   ],
+   [
+    "task",
+    "alert when uploads",
+    "Priya"
+   ],
+   [
+    "decision",
+    "manual approval step"
+   ]
+  ],
+  "email": [
+   [
+    "number",
+    "$84,000"
+   ],
+   [
+    "date",
+    "28 February 2027"
+   ],
+   [
+    "number",
+    "$90,000"
+   ],
+   [
+    "task",
+    "check with finance",
+    "Dana"
+   ],
+   [
+    "risk",
+    "may still leave"
+   ],
+   [
+    "question",
+    "export fix"
+   ]
+  ],
+  "rfc": [
+   [
+    "number",
+    "$310"
+   ],
+   [
+    "decision",
+    "Store sessions in Postgres"
+   ],
+   [
+    "decision",
+    "Keep Redis"
+   ],
+   [
+    "decision",
+    "Signed cookies"
+   ],
+   [
+    "risk",
+    "Login gets slower"
+   ],
+   [
+    "risk",
+    "cleanup job"
+   ],
+   [
+    "question",
+    "signed in during"
+   ],
+   [
+    "task",
+    "Write to both"
+   ],
+   [
+    "task",
+    "Read from Postgres"
+   ],
+   [
+    "task",
+    "Turn Redis off"
+   ]
+  ],
+  "standup": [
+   [
+    "decision",
+    "freeze schema changes"
+   ],
+   [
+    "task",
+    "write to the auditors",
+    "Bea"
+   ],
+   [
+    "task",
+    "rotate the old keys",
+    "Hannah"
+   ],
+   [
+    "risk",
+    "blocked on access"
+   ],
+   [
+    "question",
+    "who owns the billing cron"
+   ],
+   [
+    "number",
+    "0.4%"
+   ],
+   [
+    "number",
+    "22 minutes"
+   ]
+  ],
+  "quarter": [
+   [
+    "number",
+    "$4.2M"
+   ],
+   [
+    "number",
+    "312"
+   ],
+   [
+    "number",
+    "Churn"
+   ],
+   [
+    "number",
+    "Support tickets"
+   ],
+   [
+    "risk",
+    "Two customers"
+   ],
+   [
+    "risk",
+    "Berlin lease"
+   ],
+   [
+    "decision",
+    "Raise prices"
+   ],
+   [
+    "decision",
+    "Hold off"
+   ],
+   [
+    "task",
+    "price page",
+    "Omar"
+   ],
+   [
+    "task",
+    "office search"
+   ]
+  ],
+  "client": [
+   [
+    "decision",
+    "approved the second design"
+   ],
+   [
+    "decision",
+    "drop the animated logo"
+   ],
+   [
+    "task",
+    "send the final files",
+    "Me"
+   ],
+   [
+    "task",
+    "share the new product photos"
+   ],
+   [
+    "date",
+    "14 May 2027"
+   ],
+   [
+    "risk",
+    "arrive late"
+   ],
+   [
+    "number",
+    "£6,400"
+   ]
+  ],
+  "outage": [
+   [
+    "date",
+    "Deploy finished"
+   ],
+   [
+    "date",
+    "turns off the new flag"
+   ],
+   [
+    "date",
+    "back to normal"
+   ],
+   [
+    "reason",
+    "did not exist in production"
+   ],
+   [
+    "task",
+    "check for missing settings",
+    "Mei"
+   ],
+   [
+    "task",
+    "Write a test"
+   ],
+   [
+    "task",
+    "main dashboard",
+    "Raj"
+   ]
+  ],
+  "bill": [
+   [
+    "number",
+    "Photo shoot"
+   ],
+   [
+    "number",
+    "Retouching"
+   ],
+   [
+    "number",
+    "Travel"
+   ],
+   [
+    "number",
+    "Subtotal"
+   ],
+   [
+    "number",
+    "Total: £2,191.80"
+   ],
+   [
+    "date",
+    "4 March 2027"
+   ],
+   [
+    "date",
+    "2 February 2027"
+   ]
+  ],
+  "chatlog": [
+   [
+    "number",
+    "2.3 words"
+   ],
+   [
+    "number",
+    "66%"
+   ],
+   [
+    "decision",
+    "keep the old ranking"
+   ],
+   [
+    "number",
+    "480 ms"
+   ],
+   [
+    "task",
+    "ask legal",
+    "Jo"
+   ],
+   [
+    "question",
+    "index is empty"
+   ],
+   [
+    "risk",
+    "not fit in memory"
+   ]
+  ],
+  "policy": [
+   [
+    "number",
+    "30 days"
+   ],
+   [
+    "number",
+    "$500"
+   ],
+   [
+    "date",
+    "3 June 2026"
+   ]
+  ],
+  "choice": [
+   [
+    "number",
+    "40 jobs"
+   ],
+   [
+    "decision",
+    "RabbitMQ"
+   ],
+   [
+    "decision",
+    "going with the Postgres table"
+   ],
+   [
+    "number",
+    "900 jobs"
+   ],
+   [
+    "task",
+    "move the email jobs",
+    "Lena"
+   ],
+   [
+    "risk",
+    "get slow"
+   ]
+  ],
+  "handover": [
+   [
+    "number",
+    "3,200 cards"
+   ],
+   [
+    "risk",
+    "charged double"
+   ],
+   [
+    "number",
+    "81%"
+   ],
+   [
+    "task",
+    "Renew the certificate"
+   ],
+   [
+    "task",
+    "reply to the auditors",
+    "Farah"
+   ],
+   [
+    "task",
+    "Do not restart"
+   ],
+   [
+    "decision",
+    "skip retries"
+   ],
+   [
+    "question",
+    "old receipts"
+   ],
+   [
+    "date",
+    "11 January"
+   ]
+  ],
+  "interview": [
+   [
+    "number",
+    "60 patients"
+   ],
+   [
+    "risk",
+    "internet goes down"
+   ],
+   [
+    "number",
+    "€45"
+   ],
+   [
+    "question",
+    "public holidays"
+   ],
+   [
+    "decision",
+    "first version"
+   ],
+   [
+    "task",
+    "offline list",
+    "Kofi"
+   ]
+  ],
+  "budget": [
+   [
+    "number",
+    "Movers"
+   ],
+   [
+    "number",
+    "Desks"
+   ],
+   [
+    "number",
+    "Network"
+   ],
+   [
+    "number",
+    "Total"
+   ],
+   [
+    "date",
+    "31 May 2027"
+   ],
+   [
+    "number",
+    "$15,000"
+   ],
+   [
+    "decision",
+    "approved the desks"
+   ],
+   [
+    "task",
+    "book the movers",
+    "Ivan"
+   ],
+   [
+    "risk",
+    "network is late"
+   ]
+  ],
+  "release": [
+   [
+    "date",
+    "9 February 2027"
+   ],
+   [
+    "number",
+    "3x faster"
+   ],
+   [
+    "risk",
+    "may fail to upload"
+   ],
+   [
+    "risk",
+    "flickers"
+   ],
+   [
+    "task",
+    "Offline mode"
+   ]
+  ]
+ },
+ "fresh": [
+  "handover",
+  "interview",
+  "budget",
+  "release"
+ ]
+}

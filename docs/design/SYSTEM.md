@@ -7,9 +7,15 @@ This is the handoff for the look and feel of the live site (`/`: the story on to
 - **Surfaces.** `--paper` is `#000`. On top of it sit `--surface` (`#0c0c0e`), `--surface-2` and `--surface-3`. Hierarchy comes from these layers, not from shadows.
 - **Text.** `--ink` is `#f4f4f5`. `--ink-2` (10.6:1) and `--ink-3` (6.4:1) are the secondary tones. In the workspace, `--faint` is `#84848c` (4.7:1 on the raised panels).
   - Every small-text tone passes WCAG AA, and the homepage axe audit enforces it.
-- **Hue carries information, never decoration.** Each kind of memory has one hue: worked `#8ab4ff`, learned `#f5c451`, decided `#c9a2ff`, task `#5ee0b5`.
+- **Hue carries information, never decoration.** Each kind of memory has one hue: worked `#8ab4ff`, learned `#f5c451`, decided `#ff8f6b`, task `#5ee0b5`.
   - A shape always repeats the hue, so colour is never the only signal: a dot for worked, a diamond for learned, a square for decided, a ring for a task.
-- **Links and focus.** Lifted cobalt `--accent` is `#93a9ff` (8.9:1).
+- **Light and dark.** Every page uses the same roles, turned over in `:root[data-theme="light"]`. Dark is the default. The choice is applied before the first paint and opens from the button you pressed. Never write a colour into a component; use a role.
+- **No purple.** It is the first thing people read as machine-made. A test checks every stylesheet.
+- **The mark** (`ui/brand-mark.tsx`) is an m whose three legs are today, a while ago and long ago, each fainter than the last. Touch a leg and it stands up, takes the colour of a kind of memory, and settles on a spring. The large one lives in the footer. The tab icon is the same drawing.
+- **GitHub's mark** (`ui/github-mark.tsx`) comes from GitHub's icon set, unchanged and in the text colour. It stands wherever something goes to or comes from GitHub.
+- **Use the screen.** Content runs to 1,760 px and the background to both edges.
+- **Plain words.** If someone outside the team would have to look a word up, use another one.
+- **Links and focus.** Lifted cobalt `--accent` is `#84b9ff` (10:1).
 - **Primary actions.** White fill with black text (`--on-ink`).
 - **Type.** Geist and Geist Mono are self-hosted (`src/app/fonts`, SIL OFL), so the site makes no third-party font requests.
   - Display: 560 weight, −0.042 to −0.048em tracking.
@@ -52,10 +58,10 @@ It follows Freya Holmér's *The Beauty of Bézier Curves*, *The Continuity of Sp
 
 ## The page, in order (`/`)
 
-1. **A page of someone's log**, with an empty line at the top. It writes "Sessions move to Postgres" and the old Redis line rises to meet it. Anything you type runs through the same check the real log uses (`src/daily/clash.ts`).
+1. **A page of someone's log**, with an empty line at the top. It writes "Sessions move to Postgres" and the old Redis line rises to meet it. Anything you type runs through the same check the real log uses (`src/daily/clash.ts`). Behind the box is everything written before it (`log-depth.tsx`): newest nearest, each row filled from edge to edge and moving slowly away from today, because days pass. It stands still while you read a line. A line you add drops into the front row and pushes the others back. Touching a line does what a review does: it is fresh again, then fades. Nothing in it is decoration. How bright a line is comes from the forgetting curve in `src/daily/fsrs.ts`, so a line confirmed since is brighter than one nobody came back to; now and then a faded one is checked again, comes back in its colour, and starts to fade. The words that light up while you type are hits from the app's own search (`src/daily/lexical.ts`). A line that contradicts yours leaves its place in the past and comes up to the box. Each row back is smaller by the same factor, and so is the gap behind it, so rows never collide. With reduced motion it is one still frame.
 2. **Your own log.** It comes second because it is the product. An empty log shows the composer and search; Next and Review appear with the first entry.
 3. **Search**, on a sample memory, then how it reads engineering text and what that scores.
-4. **Documents.**
+4. **Documents.** A real document on the left and what matters in it on the right (`read-demo.tsx`). Each piece flies out of the line it came from, pointing at one lights the other, and editing the text changes the reading as you type. How it reads is in [reader.md](../reader.md).
 
 The two rules marked "tested" live in `tests/unit/design-rules.test.ts`.
 

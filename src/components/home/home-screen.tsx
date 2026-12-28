@@ -1,17 +1,18 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createAsyncOperation } from "../async-operation";
 import type { Diagnostic } from "@/reliability/diagnostics";
 import { formatDiagnostic } from "@/reliability/diagnostics";
 import { detectFormat } from "@/import/import-source";
 import { BrandMark } from "../ui/brand-mark";
+import { ThemeToggle } from "../ui/theme-toggle";
+import { GitHubMark } from "../ui/github-mark";
 import { TodayApp } from "../today/today-app";
 import { HeroRecall } from "./hero-recall";
 import { SearchProof } from "./story";
 import { LogHero } from "./log-hero";
+import { ReadDemo } from "./read-demo";
 import "./log-hero.css";
 import "../today/today.css";
 import "./landing.css";
@@ -217,11 +218,19 @@ export function HomeScreen({
     window.setTimeout(() => (el?.querySelector("textarea[aria-label='Entry text']") as HTMLTextAreaElement | null)?.focus({ preventScroll: true }), 450);
   };
 
+  const openConnect = () => {
+    const box = document.querySelector<HTMLDetailsElement>("#workspace .td-connect");
+    if (!box) { openWorkspace(); return; }
+    box.open = true;
+    box.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    window.setTimeout(() => box.querySelector("input")?.focus({ preventScroll: true }), 450);
+  };
+
   return (
     <main className="home lp" id="top" data-testid="home-screen">
       <nav className="lp-nav" aria-label="Site">
         <a className="home-brand lp-brand" href="#top" aria-label="memoRABLE, back to top">
-          <BrandMark size={26} />
+          <BrandMark size={30} />
           <span className="home-word">memo<b>RABLE</b></span>
         </a>
         <div className="lp-links">
@@ -229,10 +238,11 @@ export function HomeScreen({
           <a href="#find">Search</a>
           <a href="#briefs">Documents</a>
         </div>
-        <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE">GitHub</a>
+        <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE"><GitHubMark size={22} />GitHub</a>
+        <ThemeToggle />
       </nav>
 
-      <LogHero onStart={openWorkspace} />
+      <LogHero onStart={openWorkspace} onConnect={openConnect} />
 
       <section id="workspace" className="lp-workspace" aria-label="Your workspace">
         <TodayApp embedded />
@@ -244,11 +254,13 @@ export function HomeScreen({
       <section id="briefs" className="lp-section lp-briefs" aria-labelledby="briefs-h">
         <div className="home-entry-grid">
           <div className="home-entry">
-            <h2 id="briefs-h" className="st-h">Turn a document into a brief you can forward.</h2>
+            <div className="lp-doc-say">
+            <h2 id="briefs-h" className="st-h">Give it a document. It shows you what matters.</h2>
             <p className="st-lede home-sub">
-              Bring a report, RFC, research paper or meeting notes. memoRABLE reads it on this device and lays out the claims, numbers and risks, each linked to the passage it came from.
-              Export it as an email, a web page or a document. You can also <Link href="/story">scroll through it as a story</Link> or <Link href="/studio">make postcards and a spreadsheet from it</Link>.
+              It picks out the numbers, decisions, tasks, dates and risks in a report, an email or your meeting notes, in the author’s own words. It runs in your browser, so nothing is uploaded.
             </p>
+            </div>
+            <div className="lp-doc-in">
 
             {understanding ? (
               <ReadingCard
@@ -351,20 +363,11 @@ export function HomeScreen({
                 Open a sample brief
               </button>
             </p>
-          </div>
-          <section className="home-real-sample" aria-labelledby="home-sample-title">
-            <div>
-              <small>A sample from a fictional invoice</small>
-              <h3 id="home-sample-title">See what comes out.</h3>
-              <p>Two line items reconcile to the stated total, and every amount links to its source passage.</p>
-              <div className="home-sample-actions">
-                <button type="button" className="btn pri" onClick={async()=>{const operation=fileWork.begin();setReadError(null);try{const response=await fetch("/examples/sample-invoice.md",{signal:operation.signal});if(!response.ok)throw Error();const text=await response.text();if(!operation.isCurrent())return;void onImport(text,"sample-invoice.md");}catch{if(operation.isCurrent())setReadError("The sample could not load. Bring a file or try again.");}}}>Open this sample</button>
-                <a href="/examples/sample-invoice.md" download>Read the synthetic source</a>
-              </div>
             </div>
-            <Image unoptimized src="/examples/sample-invoice-preview.png" width={872} height={605} alt="Sample rendered invoice: $12,000 and $3,500 line items, a proportional bar and evidence links reconcile to $15,500. Fictional source." />
-          </section>
+          </div>
         </div>
+
+        <ReadDemo onOpen={(text, label) => { fileWork.cancel(); void onImport(text, label); }} />
 
         <input
           ref={fileInput}
@@ -394,10 +397,12 @@ export function HomeScreen({
       </section>
 
       <footer className="lp-foot">
+        <button type="button" className="lp-foot-mark" aria-label="Play with the memoRABLE mark"><BrandMark size="100%" title="" /></button>
         <div>
           <p className="lp-foot-brand">memo<b>RABLE</b></p>
           <p>Memory for engineering work.</p>
           <nav className="lp-engineering-links" aria-label="Engineering documentation">
+            <a href="https://github.com/charan-rathore/memoRABLE" target="_blank" rel="noopener noreferrer"><GitHubMark size={18} />See the code</a>
             <a href="https://github.com/charan-rathore/memoRABLE/blob/main/docs/architecture/DAILY_SYSTEM.md" target="_blank" rel="noopener noreferrer">How the system works</a>
             <a href="https://github.com/charan-rathore/memoRABLE/blob/main/docs/search/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Benchmark &amp; experiments</a>
           </nav>

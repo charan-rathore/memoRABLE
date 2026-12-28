@@ -2,11 +2,19 @@ import { z } from "zod";
 import type { BlockKind } from "@/domain/memory/schema";
 import type { Point } from "./brief";
 
-export const themes = {
-  alpine: { name: "Alpine", paper: "#fcf4df", ink: "#123e39", accent: "#df5326", dark: "#103530", font: "Georgia,serif" },
-  orbit: { name: "Orbit", paper: "#161537", ink: "#f3efff", accent: "#b7a8ff", dark: "#322880", font: "Arial,sans-serif" },
-  press: { name: "Press", paper: "#ffe9dc", ink: "#281c21", accent: "#cc3024", dark: "#962419", font: "Arial,sans-serif" },
-} as const;
+type Paper = { paper: string; ink: string; accent: string; dark: string };
+const looks = {
+  alpine: { name: "Alpine", font: "Georgia,serif", light: { paper: "#fcf4df", ink: "#123e39", accent: "#c8461c", dark: "#103530" }, night: { paper: "#0f2a27", ink: "#f7eeda", accent: "#ff8a5c", dark: "#091c1a" } },
+  orbit: { name: "Orbit", font: "Arial,sans-serif", light: { paper: "#eef4fb", ink: "#0b1a33", accent: "#b4500f", dark: "#123a63" }, night: { paper: "#0b1a33", ink: "#eef4fb", accent: "#ffb454", dark: "#123a63" } },
+  press: { name: "Press", font: "Arial,sans-serif", light: { paper: "#ffe9dc", ink: "#281c21", accent: "#cc3024", dark: "#962419" }, night: { paper: "#24161a", ink: "#ffe9dc", accent: "#ff7a66", dark: "#7c1d14" } },
+} satisfies Record<string, { name: string; font: string; light: Paper; night: Paper }>;
+export type Look = keyof typeof looks;
+export type Shade = "light" | "dark";
+/** What each template looks like if nobody asks for the other version. */
+const natural: Record<Look, Shade> = { alpine: "light", orbit: "dark", press: "light" };
+export type Theme = Paper & { name: string; font: string; shade: Shade };
+export function themeOf(look: Look, shade: Shade = natural[look]): Theme { const { name, font, light, night } = looks[look]; return { name, font, shade, ...(shade === "dark" ? night : light) }; }
+export const themes: Record<Look, Theme> = { alpine: themeOf("alpine"), orbit: themeOf("orbit"), press: themeOf("press") };
 export const priorities: Record<string, BlockKind[]> = {
   digest: ["snapshot", "signals", "decisions", "actions", "risks", "timeline"],
   delivery: ["actions", "decisions", "risks", "timeline", "signals", "snapshot"],
@@ -19,9 +27,10 @@ export const recipeSchema = z.object({
   focus: z.enum(["digest", "delivery", "numbers"]),
   format: z.enum(formats),
   count: z.number().int().min(1).max(12),
+  /** Left out, the template keeps its natural paper. */
+  paper: z.enum(["light", "dark"]).optional(),
 }).strict();
 export type Recipe = z.infer<typeof recipeSchema>;
-export type Theme = (typeof themes)[Recipe["theme"]];
 export const defaults: Recipe = { version: 1, theme: "alpine", focus: "digest", format: "postcard", count: 5 };
 export const focusLabels = { digest: "Balanced brief", delivery: "Decisions & tasks", numbers: "Numbers first" };
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { SearchHit } from "@/search/engine";
+import { GitHubMark } from "../ui/github-mark";
 import type { useRepoSearch } from "./use-repo-search";
 import type { DailyEngine } from "@/daily/engine";
 import type { EntryKind } from "@/daily/types";
@@ -192,7 +193,7 @@ export function RecallPanel({ engine, rev, query, setQuery, inputRef, onHandle, 
             )}
             {wide.repos.length > 0 && (
               <>
-                <h3 className="td-sub-h">From your repos</h3>
+                <h3 className="td-sub-h td-from-gh"><GitHubMark size={15} />From your repos</h3>
                 <ul className="td-results td-repo-results">
                   {wide.repos.map((h) => {
                     const d = repo?.doc(h.id);
@@ -344,7 +345,7 @@ function SearchSettings({ repo }: { repo: RepoSearch }) {
       </div>
 
       <details className="td-connect" open={repo.repos.length === 0 ? undefined : true}>
-        <summary>Connect a GitHub repo</summary>
+        <summary><GitHubMark size={16} />Connect a GitHub repo</summary>
         <form onSubmit={async (e) => {
           e.preventDefault();
           setNote(null);

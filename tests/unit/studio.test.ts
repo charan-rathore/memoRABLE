@@ -139,6 +139,6 @@ it("keeps quantified accomplishments under their parent employment block", async
   for (const metric of ["22%", "30%", "45%"]) {
     const point = resume.points.find((p) => p.text.includes(metric));
     expect(point?.locator).toBeTruthy();
-    expect(point?.text).toMatch(/Acme Analytics|Teaching Assistant/);
+    expect(`${point?.label} ${point?.text}`).toMatch(/Acme Analytics|Teaching Assistant/);
   }
 });

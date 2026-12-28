@@ -1,9 +1,9 @@
 {
  "generatedBy": "scripts/codegraph.mjs",
  "stats": {
-  "files": 391,
-  "edges": 920,
-  "tests": 194,
+  "files": 409,
+  "edges": 963,
+  "tests": 199,
   "cycles": 2
  },
  "nodes": [
@@ -21,7 +21,7 @@
   {
    "id": "eslint.config.mjs",
    "layer": "(root)",
-   "loc": 46,
+   "loc": 48,
    "test": false,
    "exports": [],
    "fanIn": 0,
@@ -30,7 +30,7 @@
   {
    "id": "next.config.ts",
    "layer": "(root)",
-   "loc": 55,
+   "loc": 58,
    "test": false,
    "exports": [],
    "fanIn": 0,
@@ -311,6 +311,17 @@
    "fanOut": 2
   },
   {
+   "id": "src/app/api/gmail/token/route.ts",
+   "layer": "src/app/api",
+   "loc": 34,
+   "test": false,
+   "exports": [
+    "POST"
+   ],
+   "fanIn": 1,
+   "fanOut": 0
+  },
+  {
    "id": "src/app/api/umbrex-guidance/core.ts",
    "layer": "src/app/api",
    "loc": 479,
@@ -348,6 +359,17 @@
    "test": false,
    "exports": [
     "GlobalError"
+   ],
+   "fanIn": 0,
+   "fanOut": 0
+  },
+  {
+   "id": "src/app/gmail/callback/page.tsx",
+   "layer": "src/app/gmail",
+   "loc": 17,
+   "test": false,
+   "exports": [
+    "Callback"
    ],
    "fanIn": 0,
    "fanOut": 0
@@ -409,6 +431,18 @@
    ],
    "fanIn": 0,
    "fanOut": 4
+  },
+  {
+   "id": "src/app/studio/page.tsx",
+   "layer": "src/app/studio",
+   "loc": 12,
+   "test": false,
+   "exports": [
+    "metadata",
+    "Page"
+   ],
+   "fanIn": 0,
+   "fanOut": 2
   },
   {
    "id": "src/components/async-operation.ts",
@@ -475,57 +509,42 @@
    "exports": [
     "BENCH"
    ],
-   "fanIn": 2,
-   "fanOut": 0
-  },
-  {
-   "id": "src/components/home/chapters.tsx",
-   "layer": "src/components/home",
-   "loc": 652,
-   "test": false,
-   "exports": [
-    "HeroChapter",
-    "WriteChapter",
-    "FindChapter",
-    "NextChapter",
-    "NumberChapter"
-   ],
    "fanIn": 1,
-   "fanOut": 4
+   "fanOut": 0
   },
   {
    "id": "src/components/home/hero-recall.tsx",
    "layer": "src/components/home",
-   "loc": 364,
+   "loc": 216,
    "test": false,
    "exports": [
     "KindGlyph",
     "HeroRecall"
    ],
-   "fanIn": 2,
-   "fanOut": 3
+   "fanIn": 1,
+   "fanOut": 2
   },
   {
    "id": "src/components/home/home-screen.tsx",
    "layer": "src/components/home",
-   "loc": 466,
+   "loc": 458,
    "test": false,
    "exports": [
     "HomeScreen"
    ],
    "fanIn": 4,
-   "fanOut": 16
+   "fanOut": 15
   },
   {
-   "id": "src/components/home/stories-teaser.tsx",
+   "id": "src/components/home/log-hero.tsx",
    "layer": "src/components/home",
-   "loc": 59,
+   "loc": 143,
    "test": false,
    "exports": [
-    "StoriesTeaser"
+    "LogHero"
    ],
    "fanIn": 1,
-   "fanOut": 0
+   "fanOut": 5
   },
   {
    "id": "src/components/home/story.tsx",
@@ -663,20 +682,9 @@
    "fanOut": 1
   },
   {
-   "id": "src/components/today/capture-loop.tsx",
-   "layer": "src/components/today",
-   "loc": 48,
-   "test": false,
-   "exports": [
-    "CaptureLoop"
-   ],
-   "fanIn": 1,
-   "fanOut": 0
-  },
-  {
    "id": "src/components/today/compose.ts",
    "layer": "src/components/today",
-   "loc": 92,
+   "loc": 91,
    "test": false,
    "exports": [
     "detectKind",
@@ -690,19 +698,19 @@
     "timeOf",
     "formatMs"
    ],
-   "fanIn": 7,
+   "fanIn": 8,
    "fanOut": 3
   },
   {
    "id": "src/components/today/composer.tsx",
    "layer": "src/components/today",
-   "loc": 332,
+   "loc": 336,
    "test": false,
    "exports": [
     "Composer"
    ],
-   "fanIn": 4,
-   "fanOut": 7
+   "fanIn": 5,
+   "fanOut": 8
   },
   {
    "id": "src/components/today/draft.ts",
@@ -739,7 +747,7 @@
    "exports": [
     "Glyph"
    ],
-   "fanIn": 4,
+   "fanIn": 5,
    "fanOut": 1
   },
   {
@@ -792,13 +800,13 @@
   {
    "id": "src/components/today/today-app.tsx",
    "layer": "src/components/today",
-   "loc": 191,
+   "loc": 196,
    "test": false,
    "exports": [
     "TodayApp"
    ],
    "fanIn": 1,
-   "fanOut": 10
+   "fanOut": 9
   },
   {
    "id": "src/components/today/use-daily.ts",
@@ -838,24 +846,13 @@
   {
    "id": "src/components/ui/brand-mark.tsx",
    "layer": "src/components/ui",
-   "loc": 46,
+   "loc": 45,
    "test": false,
    "exports": [
     "BrandMark"
    ],
    "fanIn": 3,
    "fanOut": 0
-  },
-  {
-   "id": "src/components/ui/brand-splash.tsx",
-   "layer": "src/components/ui",
-   "loc": 63,
-   "test": false,
-   "exports": [
-    "BrandSplash"
-   ],
-   "fanIn": 1,
-   "fanOut": 1
   },
   {
    "id": "src/components/ui/stage-announcer.tsx",
@@ -900,14 +897,14 @@
   {
    "id": "src/components/workbench.tsx",
    "layer": "src/components",
-   "loc": 697,
+   "loc": 684,
    "test": false,
    "exports": [
     "WorkbenchInitial",
     "Workbench"
    ],
    "fanIn": 4,
-   "fanOut": 28
+   "fanOut": 27
   },
   {
    "id": "src/daily/bench.ts",
@@ -925,14 +922,15 @@
   {
    "id": "src/daily/clash.ts",
    "layer": "src/daily",
-   "loc": 188,
+   "loc": 208,
    "test": false,
    "exports": [
     "Clash",
+    "settles",
     "clashBetween",
     "clashesWith"
    ],
-   "fanIn": 2,
+   "fanIn": 4,
    "fanOut": 3
   },
   {
@@ -947,7 +945,7 @@
     "ReconfirmItem",
     "DailyEngine"
    ],
-   "fanIn": 21,
+   "fanIn": 22,
    "fanOut": 9
   },
   {
@@ -995,7 +993,7 @@
     "CorpusStats",
     "LexicalIndex"
    ],
-   "fanIn": 7,
+   "fanIn": 8,
    "fanOut": 1
   },
   {
@@ -1069,7 +1067,7 @@
     "redactEvent",
     "MemoryStore"
    ],
-   "fanIn": 16,
+   "fanIn": 17,
    "fanOut": 1
   },
   {
@@ -1089,13 +1087,13 @@
     "WorkspaceState",
     "Receipt"
    ],
-   "fanIn": 19,
+   "fanIn": 20,
    "fanOut": 1
   },
   {
    "id": "src/daily/validity.ts",
    "layer": "src/daily",
-   "loc": 219,
+   "loc": 235,
    "test": false,
    "exports": [
     "Window",
@@ -1134,7 +1132,7 @@
     "LIMITS",
     "UNSAFE_KEYS"
    ],
-   "fanIn": 13,
+   "fanIn": 14,
    "fanOut": 0
   },
   {
@@ -1200,7 +1198,7 @@
     "memoryRefSchema",
     "memoryRelationSchema"
    ],
-   "fanIn": 87,
+   "fanIn": 89,
    "fanOut": 1
   },
   {
@@ -1381,7 +1379,7 @@
     "detectFormat",
     "sanitizeLabel"
    ],
-   "fanIn": 97,
+   "fanIn": 99,
    "fanOut": 5
   },
   {
@@ -1452,7 +1450,7 @@
   {
    "id": "src/import/pdf/read-structured.ts",
    "layer": "src/import/pdf",
-   "loc": 114,
+   "loc": 118,
    "test": false,
    "exports": [
     "PDF_MAX_PAGES",
@@ -1490,7 +1488,7 @@
     "readPdfBuffer",
     "pdfTruncationNote"
    ],
-   "fanIn": 5,
+   "fanIn": 6,
    "fanOut": 1
   },
   {
@@ -1739,7 +1737,7 @@
     "catmullRomPath",
     "rng"
    ],
-   "fanIn": 7,
+   "fanIn": 5,
    "fanOut": 0
   },
   {
@@ -1752,7 +1750,7 @@
     "useScrollScene",
     "place"
    ],
-   "fanIn": 1,
+   "fanIn": 0,
    "fanOut": 1
   },
   {
@@ -2274,7 +2272,7 @@
   {
    "id": "src/search/words.ts",
    "layer": "src/search",
-   "loc": 28,
+   "loc": 32,
    "test": false,
    "exports": [
     "fold",
@@ -2402,6 +2400,158 @@
    "fanOut": 1
   },
   {
+   "id": "src/studio/brief.ts",
+   "layer": "src/studio",
+   "loc": 94,
+   "test": false,
+   "exports": [
+    "example",
+    "Point",
+    "Brief",
+    "toBrief",
+    "parseBrief"
+   ],
+   "fanIn": 9,
+   "fanOut": 3
+  },
+  {
+   "id": "src/studio/design.ts",
+   "layer": "src/studio",
+   "loc": 48,
+   "test": false,
+   "exports": [
+    "themes",
+    "priorities",
+    "formats",
+    "recipeSchema",
+    "Recipe",
+    "Theme",
+    "defaults",
+    "focusLabels",
+    "selectPoints"
+   ],
+   "fanIn": 6,
+   "fanOut": 2
+  },
+  {
+   "id": "src/studio/gmail.ts",
+   "layer": "src/studio",
+   "loc": 72,
+   "test": false,
+   "exports": [
+    "gmailConfigured",
+    "mime",
+    "createDraft",
+    "authorizeAndDraft"
+   ],
+   "fanIn": 2,
+   "fanOut": 0
+  },
+  {
+   "id": "src/studio/import.ts",
+   "layer": "src/studio",
+   "loc": 41,
+   "test": false,
+   "exports": [
+    "readLocal"
+   ],
+   "fanIn": 1,
+   "fanOut": 3
+  },
+  {
+   "id": "src/studio/mail-panel.tsx",
+   "layer": "src/studio",
+   "loc": 53,
+   "test": false,
+   "exports": [
+    "MailPanel"
+   ],
+   "fanIn": 1,
+   "fanOut": 3
+  },
+  {
+   "id": "src/studio/parse.worker.ts",
+   "layer": "src/studio",
+   "loc": 10,
+   "test": false,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 1
+  },
+  {
+   "id": "src/studio/postcard.ts",
+   "layer": "src/studio",
+   "loc": 187,
+   "test": false,
+   "exports": [
+    "wrap",
+    "drawPostcard"
+   ],
+   "fanIn": 1,
+   "fanOut": 2
+  },
+  {
+   "id": "src/studio/publish.ts",
+   "layer": "src/studio",
+   "loc": 36,
+   "test": false,
+   "exports": [
+    "escapeMarkup",
+    "emailHtml",
+    "emailText",
+    "download"
+   ],
+   "fanIn": 5,
+   "fanOut": 2
+  },
+  {
+   "id": "src/studio/sheet.ts",
+   "layer": "src/studio",
+   "loc": 57,
+   "test": false,
+   "exports": [
+    "columns",
+    "sheetRows",
+    "workbook"
+   ],
+   "fanIn": 2,
+   "fanOut": 3
+  },
+  {
+   "id": "src/studio/studio.tsx",
+   "layer": "src/studio",
+   "loc": 235,
+   "test": false,
+   "exports": [
+    "Studio"
+   ],
+   "fanIn": 1,
+   "fanOut": 10
+  },
+  {
+   "id": "src/studio/templates.tsx",
+   "layer": "src/studio",
+   "loc": 50,
+   "test": false,
+   "exports": [
+    "Templates"
+   ],
+   "fanIn": 1,
+   "fanOut": 3
+  },
+  {
+   "id": "src/studio/ui.tsx",
+   "layer": "src/studio",
+   "loc": 35,
+   "test": false,
+   "exports": [
+    "Icon",
+    "Dialog"
+   ],
+   "fanIn": 3,
+   "fanOut": 0
+  },
+  {
    "id": "src/understanding/archetype.ts",
    "layer": "src/understanding",
    "loc": 263,
@@ -2432,6 +2582,17 @@
    ],
    "fanIn": 4,
    "fanOut": 1
+  },
+  {
+   "id": "src/understanding/errands.ts",
+   "layer": "src/understanding",
+   "loc": 31,
+   "test": false,
+   "exports": [
+    "errandOf"
+   ],
+   "fanIn": 2,
+   "fanOut": 0
   },
   {
    "id": "src/understanding/graph.ts",
@@ -2467,7 +2628,7 @@
   {
    "id": "src/understanding/infer-events.ts",
    "layer": "src/understanding",
-   "loc": 451,
+   "loc": 458,
    "test": false,
    "exports": [
     "InferredTimeline",
@@ -2476,7 +2637,7 @@
     "inferActions"
    ],
    "fanIn": 4,
-   "fanOut": 9
+   "fanOut": 10
   },
   {
    "id": "src/understanding/inference.ts",
@@ -2613,7 +2774,7 @@
     "applyProjectionTitles",
     "projectAdaptiveMemories"
    ],
-   "fanIn": 5,
+   "fanIn": 6,
    "fanOut": 2
   },
   {
@@ -2797,7 +2958,7 @@
   {
    "id": "tests/e2e/email-handoff.spec.ts",
    "layer": "tests/e2e",
-   "loc": 94,
+   "loc": 88,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2806,7 +2967,7 @@
   {
    "id": "tests/e2e/semantic-disable-midflight.spec.ts",
    "layer": "tests/e2e",
-   "loc": 117,
+   "loc": 116,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2815,7 +2976,7 @@
   {
    "id": "tests/e2e/semantic-recovery.spec.ts",
    "layer": "tests/e2e",
-   "loc": 78,
+   "loc": 77,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2824,7 +2985,16 @@
   {
    "id": "tests/e2e/story.spec.ts",
    "layer": "tests/e2e",
-   "loc": 52,
+   "loc": 51,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 0
+  },
+  {
+   "id": "tests/e2e/studio.spec.ts",
+   "layer": "tests/e2e",
+   "loc": 123,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2833,7 +3003,7 @@
   {
    "id": "tests/e2e/today.spec.ts",
    "layer": "tests/e2e",
-   "loc": 196,
+   "loc": 190,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2842,7 +3012,7 @@
   {
    "id": "tests/e2e/validity.spec.ts",
    "layer": "tests/e2e",
-   "loc": 46,
+   "loc": 45,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2851,7 +3021,7 @@
   {
    "id": "tests/e2e/workbench.spec.ts",
    "layer": "tests/e2e",
-   "loc": 419,
+   "loc": 410,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -2874,6 +3044,15 @@
    "exports": [],
    "fanIn": 0,
    "fanOut": 5
+  },
+  {
+   "id": "tests/integration/composer-change-of-mind.test.tsx",
+   "layer": "tests/integration",
+   "loc": 54,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 3
   },
   {
    "id": "tests/integration/empty-import-announce.test.tsx",
@@ -2968,7 +3147,7 @@
   {
    "id": "tests/unit/any-language.test.ts",
    "layer": "tests/unit",
-   "loc": 59,
+   "loc": 64,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -3085,7 +3264,7 @@
   {
    "id": "tests/unit/clash.test.ts",
    "layer": "tests/unit",
-   "loc": 101,
+   "loc": 113,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -3236,6 +3415,15 @@
    "fanOut": 3
   },
   {
+   "id": "tests/unit/design-rules.test.ts",
+   "layer": "tests/unit",
+   "loc": 24,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 0
+  },
+  {
    "id": "tests/unit/doc-library-differential.test.ts",
    "layer": "tests/unit",
    "loc": 161,
@@ -3338,6 +3526,15 @@
    "id": "tests/unit/entry-text-markdown-cleanup.test.ts",
    "layer": "tests/unit",
    "loc": 74,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 2
+  },
+  {
+   "id": "tests/unit/errands.test.ts",
+   "layer": "tests/unit",
+   "loc": 35,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -4262,6 +4459,15 @@
    "fanOut": 5
   },
   {
+   "id": "tests/unit/studio.test.ts",
+   "layer": "tests/unit",
+   "loc": 145,
+   "test": true,
+   "exports": [],
+   "fanIn": 0,
+   "fanOut": 6
+  },
+  {
    "id": "tests/unit/sunday-letter.test.tsx",
    "layer": "tests/unit",
    "loc": 114,
@@ -4480,7 +4686,7 @@
   {
    "id": "tests/unit/validity.test.ts",
    "layer": "tests/unit",
-   "loc": 137,
+   "loc": 154,
    "test": true,
    "exports": [],
    "fanIn": 0,
@@ -4721,6 +4927,14 @@
    "to": "src/story/story-page.tsx"
   },
   {
+   "from": "src/app/studio/page.tsx",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/app/studio/page.tsx",
+   "to": "src/studio/studio.tsx"
+  },
+  {
    "from": "src/components/blocks/blocks-panel.tsx",
    "to": "src/domain/memory/schema.ts"
   },
@@ -4769,32 +4983,12 @@
    "to": "src/utils/mailto.ts"
   },
   {
-   "from": "src/components/home/chapters.tsx",
-   "to": "src/motion/curves.ts"
-  },
-  {
-   "from": "src/components/home/chapters.tsx",
-   "to": "src/motion/scroll-scene.ts"
-  },
-  {
-   "from": "src/components/home/chapters.tsx",
-   "to": "src/components/home/hero-recall.tsx"
-  },
-  {
-   "from": "src/components/home/chapters.tsx",
-   "to": "src/components/home/bench-results.ts"
-  },
-  {
    "from": "src/components/home/hero-recall.tsx",
    "to": "src/search/engine.ts"
   },
   {
    "from": "src/components/home/hero-recall.tsx",
    "to": "src/search/analyze.ts"
-  },
-  {
-   "from": "src/components/home/hero-recall.tsx",
-   "to": "src/motion/curves.ts"
   },
   {
    "from": "src/components/home/home-screen.tsx",
@@ -4826,11 +5020,7 @@
   },
   {
    "from": "src/components/home/home-screen.tsx",
-   "to": "src/components/home/stories-teaser.tsx"
-  },
-  {
-   "from": "src/components/home/home-screen.tsx",
-   "to": "src/components/home/chapters.tsx"
+   "to": "src/components/home/log-hero.tsx"
   },
   {
    "from": "src/components/home/home-screen.tsx",
@@ -4859,6 +5049,26 @@
   {
    "from": "src/components/home/home-screen.tsx",
    "to": "src/components/import/import-stages.ts"
+  },
+  {
+   "from": "src/components/home/log-hero.tsx",
+   "to": "src/daily/clash.ts"
+  },
+  {
+   "from": "src/components/home/log-hero.tsx",
+   "to": "src/daily/lexical.ts"
+  },
+  {
+   "from": "src/components/home/log-hero.tsx",
+   "to": "src/components/today/compose.ts"
+  },
+  {
+   "from": "src/components/home/log-hero.tsx",
+   "to": "src/components/today/glyph.tsx"
+  },
+  {
+   "from": "src/components/home/log-hero.tsx",
+   "to": "src/daily/types.ts"
   },
   {
    "from": "src/components/home/story.tsx",
@@ -4994,6 +5204,10 @@
   },
   {
    "from": "src/components/today/composer.tsx",
+   "to": "src/daily/clash.ts"
+  },
+  {
+   "from": "src/components/today/composer.tsx",
    "to": "src/daily/validity.ts"
   },
   {
@@ -5114,10 +5328,6 @@
   },
   {
    "from": "src/components/today/today-app.tsx",
-   "to": "src/components/today/capture-loop.tsx"
-  },
-  {
-   "from": "src/components/today/today-app.tsx",
    "to": "src/components/today/composer.tsx"
   },
   {
@@ -5191,10 +5401,6 @@
   {
    "from": "src/components/topbar.tsx",
    "to": "src/stats/doc-library.ts"
-  },
-  {
-   "from": "src/components/ui/brand-splash.tsx",
-   "to": "src/components/ui/brand-mark.tsx"
   },
   {
    "from": "src/components/workbench-state.ts",
@@ -5299,10 +5505,6 @@
   {
    "from": "src/components/workbench.tsx",
    "to": "src/components/ui/stage-announcer.tsx"
-  },
-  {
-   "from": "src/components/workbench.tsx",
-   "to": "src/components/ui/brand-splash.tsx"
   },
   {
    "from": "src/components/workbench.tsx",
@@ -6233,6 +6435,134 @@
    "to": "src/motion/curves.ts"
   },
   {
+   "from": "src/studio/brief.ts",
+   "to": "src/domain/memory/schema.ts"
+  },
+  {
+   "from": "src/studio/brief.ts",
+   "to": "src/import/import-source.ts"
+  },
+  {
+   "from": "src/studio/brief.ts",
+   "to": "src/understanding/projection-profiles.ts"
+  },
+  {
+   "from": "src/studio/design.ts",
+   "to": "src/domain/memory/schema.ts"
+  },
+  {
+   "from": "src/studio/design.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/import.ts",
+   "to": "src/domain/memory/limits.ts"
+  },
+  {
+   "from": "src/studio/import.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/import.ts",
+   "to": "src/import/read-pdf.ts"
+  },
+  {
+   "from": "src/studio/mail-panel.tsx",
+   "to": "src/studio/gmail.ts"
+  },
+  {
+   "from": "src/studio/mail-panel.tsx",
+   "to": "src/studio/publish.ts"
+  },
+  {
+   "from": "src/studio/mail-panel.tsx",
+   "to": "src/studio/ui.tsx"
+  },
+  {
+   "from": "src/studio/parse.worker.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/postcard.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/postcard.ts",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "src/studio/publish.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/publish.ts",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "src/studio/sheet.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/sheet.ts",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "src/studio/sheet.ts",
+   "to": "src/studio/publish.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/components/ui/brand-mark.tsx"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/import.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/mail-panel.tsx"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/postcard.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/publish.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/sheet.ts"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/templates.tsx"
+  },
+  {
+   "from": "src/studio/studio.tsx",
+   "to": "src/studio/ui.tsx"
+  },
+  {
+   "from": "src/studio/templates.tsx",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "src/studio/templates.tsx",
+   "to": "src/studio/publish.ts"
+  },
+  {
+   "from": "src/studio/templates.tsx",
+   "to": "src/studio/ui.tsx"
+  },
+  {
    "from": "src/understanding/archetype.ts",
    "to": "src/ai/v6/schema.ts"
   },
@@ -6339,6 +6669,10 @@
   {
    "from": "src/understanding/infer-events.ts",
    "to": "src/understanding/archetype.ts"
+  },
+  {
+   "from": "src/understanding/infer-events.ts",
+   "to": "src/understanding/errands.ts"
   },
   {
    "from": "src/understanding/infer-events.ts",
@@ -6555,6 +6889,18 @@
   {
    "from": "tests/integration/atlas-pipeline.test.ts",
    "to": "src/render/render-bundle.ts"
+  },
+  {
+   "from": "tests/integration/composer-change-of-mind.test.tsx",
+   "to": "src/components/today/composer.tsx"
+  },
+  {
+   "from": "tests/integration/composer-change-of-mind.test.tsx",
+   "to": "src/daily/engine.ts"
+  },
+  {
+   "from": "tests/integration/composer-change-of-mind.test.tsx",
+   "to": "src/daily/store.ts"
   },
   {
    "from": "tests/integration/empty-import-announce.test.tsx",
@@ -7047,6 +7393,14 @@
   {
    "from": "tests/unit/entry-text-markdown-cleanup.test.ts",
    "to": "src/import/text/patterns.ts"
+  },
+  {
+   "from": "tests/unit/errands.test.ts",
+   "to": "src/import/import-source.ts"
+  },
+  {
+   "from": "tests/unit/errands.test.ts",
+   "to": "src/understanding/errands.ts"
   },
   {
    "from": "tests/unit/evidence-core.test.ts",
@@ -7959,6 +8313,30 @@
   {
    "from": "tests/unit/story-plan.test.ts",
    "to": "src/story/motion.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/studio/brief.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/studio/design.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/studio/sheet.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/studio/publish.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/studio/gmail.ts"
+  },
+  {
+   "from": "tests/unit/studio.test.ts",
+   "to": "src/app/api/gmail/token/route.ts"
   },
   {
    "from": "tests/unit/sunday-letter.test.tsx",

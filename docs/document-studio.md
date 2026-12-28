@@ -1,8 +1,8 @@
 # Private document studio
 
-Open `/`, choose a document or paste text. The Alpine example runs through the same parser as an imported Markdown file. Click any highlight to compare the display text with the originating block and edit the wording. A checkmark includes a passage. The page controls step through one postcard per selection. Emails and sheets include the full selection.
+Open `/studio`, choose a document or paste text. The Alpine example runs through the same parser as an imported Markdown file. Click any highlight to compare the display text with the originating block and edit the wording. A checkmark includes a passage. The page controls step through one postcard per selection. Emails and sheets include the full selection.
 
-The engineering journal and original workbench remain at `/workspace`. Existing `/#workspace` and `/today` links lead there. The studio's local-only guarantee applies to its import path. The original workbench has separate optional integrations.
+The engineering journal and original workbench are the home page. `/workspace` and `/today` links lead there. The studio's local-only guarantee applies to its import path. The original workbench has separate optional integrations.
 
 ## What runs locally
 

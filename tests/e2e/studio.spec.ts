@@ -9,7 +9,7 @@ const upload = (page: Page, text = source) => file(page).setInputFiles({
 
 test("reads private files locally, preserves the preview on failure and clears the document", async ({page}) => {
   const requests: string[] = [];
-  await page.goto("/");
+  await page.goto("/studio");
   await expect(button(page, "PNG")).toBeEnabled();
   await page.route("**/*", async (route) => {
     const req = route.request(), url = new URL(req.url());
@@ -37,7 +37,7 @@ test("reads private files locally, preserves the preview on failure and clears t
 });
 
 test("edits stay separate from evidence and rejected passages stay out of exports", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/studio");
   await button(page,"Paste text").click();
   await page.getByLabel("Document text").fill(source);
   await button(page,"Find highlights").click();
@@ -64,7 +64,7 @@ test("edits stay separate from evidence and rejected passages stay out of export
 });
 
 test("saves design instructions only and reapplies them after reload", async ({page}) => {
-  await page.goto("/");
+  await page.goto("/studio");
   await upload(page);
   await expect(page.locator(".st-file")).toContainText("confidential-sentinel");
   await button(page,"Press").click();
@@ -86,10 +86,23 @@ test("saves design instructions only and reapplies them after reload", async ({p
   await expect(page.locator(".st-mail")).not.toContainText("youngest trees");
 });
 
-test("old journal bookmarks still reach the same workspace", async ({page}) => {
-  await page.goto("/#workspace");
+test("every address the journal has had still opens it", async ({page}) => {
+  for (const [from, to] of [["/#workspace", /\/#workspace$/], ["/workspace#find", /\/#find$/], ["/today", /\/#workspace$/]] as const) {
+    await page.goto(from);
+    await expect(page.locator("#workspace")).toBeAttached();
+    await expect(page).toHaveURL(to);
+  }
+  // A link from an old email carries its instruction across the redirect.
+  await page.goto("/workspace?letter=off#workspace");
+  await expect(page.getByText("The Sunday letter is off.")).toBeVisible();
+});
+
+test("the studio and the journal link to each other", async ({page}) => {
+  await page.goto("/");
+  await page.getByRole("link", {name: /make postcards/}).click();
+  await expect(page.getByRole("heading", {name: "Document studio"})).toBeVisible();
+  await page.getByRole("link", {name: "memoRABLE home"}).click();
   await expect(page.locator("#workspace")).toBeAttached();
-  await expect(page).toHaveURL(/\/workspace#workspace$/);
 });
 
 test("uses the latest highlight count if the reader finishes after a template change", async ({page}) => {
@@ -102,7 +115,7 @@ test("uses the latest highlight count if the reader finishes after a template ch
       } else original.call(this, message);
     };
   });
-  await page.goto("/");
+  await page.goto("/studio");
   await upload(page);
   await expect(page.locator("html")).toHaveAttribute("data-waiting", "yes");
   await page.getByLabel("Template highlight count").selectOption("1");

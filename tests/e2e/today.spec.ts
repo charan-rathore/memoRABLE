@@ -8,7 +8,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const ws = (page: Page) => page.locator("#workspace");
 
-async function openWorkspace(page: Page, path = "/workspace") {
+async function openWorkspace(page: Page, path = "/") {
   await page.goto(path);
   await ws(page).scrollIntoViewIfNeeded();
   await expect(ws(page).getByText("Saved on this device")).toBeVisible();

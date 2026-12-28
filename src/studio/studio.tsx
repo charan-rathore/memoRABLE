@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/ui/brand-mark";
 import type { Brief, Point } from "./brief";
@@ -44,10 +45,6 @@ export function Studio({ sample }: { sample: Brief }) {
   const valid = Boolean(heading && current && !busy);
 
   useEffect(() => {
-    // Keep old workspace bookmarks, including review links with query params.
-    if (/^#(workspace|try|write|find|briefs|stories)$/.test(location.hash)) {
-      location.replace("/workspace" + location.search + location.hash);
-    }
     return () => job.current?.abort();
   }, []);
   useEffect(() => {
@@ -105,10 +102,10 @@ export function Studio({ sample }: { sample: Brief }) {
   const close = () => setModal(null);
   return <main className="studio" spellCheck={false}>
     <header className="st-bar">
-      <div className="st-logo"><BrandMark size={29} /><span>memo<b>RABLE</b></span></div>
+      <Link className="st-logo" href="/" aria-label="memoRABLE home"><BrandMark size={29} /><span>memo<b>RABLE</b></span></Link>
       <div className="st-private"><Icon name="lock" /> Files stay on this device</div>
       <nav aria-label="Studio">
-        <a href="/workspace#workspace">Journal ↗</a>
+        <Link href="/#workspace">Your log</Link>
         <button className="st-btn" onClick={() => setModal("templates")}><Icon name="templates" />Templates</button>
       </nav>
     </header>
@@ -202,7 +199,7 @@ export function Studio({ sample }: { sample: Brief }) {
           </div>
         </section>
       </div>
-      <footer><span>Review extracted text before sharing. Clearing the document discards your edits.</span><a href="/workspace#briefs">Open the original workbench ↗</a></footer>
+      <footer><span>Review extracted text before sharing. Clearing the document discards your edits.</span><Link href="/#briefs">Turn it into a brief instead</Link></footer>
     </div>
     {modal === "templates" && <Templates recipe={recipe} apply={apply} close={close} />}
     {modal === "gmail" && <MailPanel title={heading} html={html} plain={emailText(heading,picked)} close={close} />}

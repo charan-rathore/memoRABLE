@@ -1,21 +1,13 @@
 <h1 align="center">memo<b>RABLE</b></h1>
 
 <p align="center">
-  <b>Turn a document into a postcard, a rich email or an Excel sheet.</b><br>
-  Review the source of each highlight, edit the text and reuse your design.<br>
-  Your file stays in the browser. Gmail drafts are optional.
+  <b>A daily log for engineers that notices when you change your mind.</b><br>
+  Write one line when you fix, learn or decide something. Find it next month, with the reason.
 </p>
-
-[Document studio and Gmail setup](docs/document-studio.md) · [Run locally](#run-it)
-
-Open `/` with a text PDF, Markdown file or plain text. Try the Alpine example without a file. The studio uses local rules to find decisions, dates and figures. Check the selection before sharing. Only creating a Gmail draft shares the selected email content with Google.
-
-## Engineering journal
-
-The journal and search workbench live at `/workspace`. Write one line when you fix, learn or decide something. Find it next month.
 
 <p align="center">
   <a href="https://memo-rable.vercel.app/#workspace"><b>Open the journal</b></a> ·
+  <a href="https://memo-rable.vercel.app/studio">Document studio</a> ·
   <a href="docs/how-it-works.md">How it works</a> ·
   <a href="docs/search/results.md">Search results</a> ·
   <a href="#run-it">Run it</a>

@@ -247,7 +247,7 @@ export function HomeScreen({
             <h2 id="briefs-h" className="st-h">Turn a document into a brief you can forward.</h2>
             <p className="st-lede home-sub">
               Bring a report, RFC, research paper or meeting notes. memoRABLE reads it on this device and lays out the claims, numbers and risks, each linked to the passage it came from.
-              Export it as an email, a web page or a document. You can also <Link href="/story">scroll through it as a story</Link>.
+              Export it as an email, a web page or a document. You can also <Link href="/story">scroll through it as a story</Link> or <Link href="/studio">make postcards and a spreadsheet from it</Link>.
             </p>
 
             {understanding ? (

@@ -21,7 +21,6 @@ import { PreviewPane } from "./preview/preview-pane";
 import { SourceModal } from "./preview/source-modal";
 import { PublishPanel } from "./export/publish-panel";
 import { StageAnnouncer } from "./ui/stage-announcer";
-import { BrandSplash } from "./ui/brand-splash";
 import { recordDocument, recordPublished } from "@/stats/local-stats";
 import { rememberLibraryDoc } from "@/stats/doc-library";
 import type { PublishThemeId } from "@/render/themes";
@@ -66,8 +65,6 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
   const [reducedMotion, setReducedMotion] = useState(false);
   /** The workbench is withheld until the visitor has brought something to it. */
   const [view, setView] = useState<"home" | "workbench">("home");
-  /** Splash plays on every arrival at home. reload included. */
-  const [splash, setSplash] = useState(true);
   const [importProgress, setImportProgress] = useState<{ stage: ImportStage; percent: number } | null>(null);
   const [hoveredBlockId, setHoveredBlockId] = useState<string | null>(null);
   const [sourceMeta, setSourceMeta] = useState<SourceMeta | null>(null);
@@ -380,7 +377,6 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
     if (replay.active) replay.cancel();
     setPublishOpen(false);
     setSourceModal(null);
-    setSplash(true);
     setView("home");
     announce("Back to the start. Your memories are kept.");
   }, [replay, announce, invalidateWork]);
@@ -408,25 +404,16 @@ export function Workbench({ initial }: { initial: WorkbenchInitial }) {
     }
   }, [state.document, state.sourceText, state.sourceLabel, sourceMeta, regenerateBusy, runImport, announce]);
 
-  const finishSplash = useCallback(() => {
-    setSplash(false);
-
-  }, []);
-
   if (view === "home") {
     return (
       <>
-        {splash && <BrandSplash onFinished={finishSplash} />}
-        <div className={splash ? "app-behind" : undefined}>
-          <HomeScreen
-            errors={[...state.errors]}
-            fileOperations={homeFileWork.current}
-            onImport={(text, label, meta) => runImport(text, label, meta, true)}
-            onUseExample={loadExample}
-            onReplayBrand={() => setSplash(true)}
-            understanding={importProgress}
-          />
-        </div>
+        <HomeScreen
+          errors={[...state.errors]}
+          fileOperations={homeFileWork.current}
+          onImport={(text, label, meta) => runImport(text, label, meta, true)}
+          onUseExample={loadExample}
+          understanding={importProgress}
+        />
         <StageAnnouncer message={announcement} />
       </>
     );

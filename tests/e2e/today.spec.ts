@@ -10,7 +10,6 @@ const ws = (page: Page) => page.locator("#workspace");
 
 async function openWorkspace(page: Page, path = "/workspace") {
   await page.goto(path);
-  await page.getByTestId("brand-splash").waitFor({ state: "detached" });
   await ws(page).scrollIntoViewIfNeeded();
   await expect(ws(page).getByText("Saved on this device")).toBeVisible();
 }
@@ -131,14 +130,9 @@ test("/today redirects to the workspace on the homepage", async ({ page }) => {
   expect(new URL(page.url()).hash).toBe("#workspace");
 });
 
-test("the page is pitch black and the empty state demo respects reduced motion", async ({ page }) => {
+test("the page is pitch black", async ({ page }) => {
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(bg).toBe("rgb(0, 0, 0)");
-  const loop = page.locator(".td-loop");
-  if (await loop.count()) {
-    const anim = await loop.locator(".td-loop-new").evaluate((el) => getComputedStyle(el).animationName);
-    expect(anim).toBe("none");
-  }
 });
 
 test("connects a GitHub repo and searches its issues alongside notes", async ({ page }) => {

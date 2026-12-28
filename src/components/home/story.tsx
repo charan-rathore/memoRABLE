@@ -18,7 +18,7 @@ export function SearchProof() {
       <div className="st-proof-copy">
         <h2 id="proof-h" className="st-h">Search that reads engineering text.</h2>
         <p className="st-lede">
-          Identifiers, versions, paths and stack traces are not prose. memoRABLE keeps <code>readFileSync</code> whole for exact matches and splits it into the words you&apos;d type.
+          Search keeps <code>readFileSync</code> whole for exact matches and splits it into the words you&apos;d type.
           Versions stay intact. Error lines are reduced to a fingerprint, so two reports of the same crash meet even when their paths differ.
         </p>
         <label className="st-try">
@@ -35,7 +35,7 @@ export function SearchProof() {
 
       <figure className="st-bench">
         <figcaption>
-          <strong>Measured, not claimed.</strong> {BENCH.queries} duplicate issues that VS Code and Next.js maintainers linked by hand. For each one, is the original
+          {BENCH.queries} duplicate issues that VS Code and Next.js maintainers linked by hand. For each one, is the original
           in the top 10 results? Each search only sees issues filed before it.
         </figcaption>
         <div className="st-bars" role="table" aria-label="Share of duplicates whose original is in the top 10">

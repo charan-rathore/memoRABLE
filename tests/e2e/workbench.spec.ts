@@ -15,7 +15,7 @@ const MEMORY_NAMES = [
   "Actions",
 ];
 
-// Entrance animations. the brand splash above all. settle immediately, so
+// Entrance animations settle immediately, so
 // tests wait on state rather than on choreography.
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -29,15 +29,8 @@ function memNames(page: Page) {
  * The app opens on the home screen. Every workbench test starts by bringing
  * the board brief in, which is also the journey a first-time visitor takes.
  */
-async function dismissOverlays(page: Page) {
-  // The brand splash covers the page while it plays; under reduced motion this
-  // is a short hold.
-  await page.getByTestId("brand-splash").waitFor({ state: "detached" });
-}
-
 async function enterWorkbench(page: Page) {
   await page.goto("/workspace");
-  await dismissOverlays(page);
   await page.getByRole("button", { name: "Open a sample brief" }).click();
   await page.locator(".shell").waitFor();
 }
@@ -54,10 +47,9 @@ async function openMobileTab(page: Page, tab: "Bring" | "Memories" | "Publish", 
 test.describe("home screen", () => {
   test("offers file and paste entry with a real sample and clear purpose", async ({ page }) => {
     await page.goto("/workspace");
-    await dismissOverlays(page);
 
     const home = page.getByTestId("home-screen");
-    await expect(home.getByRole("heading", { level: 1, name: "Your work, remembered." })).toBeVisible();
+    await expect(home.getByRole("heading", { level: 1, name: "Your log knows when you change your mind" })).toBeVisible();
     await expect(home.getByRole("heading", { name: "Turn a document into a brief you can forward." })).toBeVisible();
     await expect(home.locator(".home-card")).toHaveCount(2);
     await expect(home.getByText("Drop a file")).toBeVisible();
@@ -74,7 +66,6 @@ test.describe("home screen", () => {
 
   test("the hero searches a demo memory live, with the current decision first", async ({ page }) => {
     await page.goto("/workspace");
-    await dismissOverlays(page);
     const hero = page.getByRole("search");
     await hero.getByRole("searchbox").fill("why did we stop using Redis?");
     const results = page.locator(".hx-result");
@@ -89,10 +80,8 @@ test.describe("home screen", () => {
 
   test("the home screen is back after a reload", async ({ page }) => {
     await page.goto("/workspace");
-    await dismissOverlays(page);
     await expect(page.getByTestId("home-screen")).toBeVisible();
     await page.reload();
-    await dismissOverlays(page);
     await expect(page.getByTestId("home-screen")).toBeVisible();
   });
 
@@ -104,25 +93,31 @@ test.describe("home screen", () => {
       });
     });
     await page.goto("/workspace");
-    await dismissOverlays(page);
     await expect(page.getByTestId("home-screen")).toBeVisible();
   });
 
-  test("the brand splash plays every time the home screen loads", async ({ page }) => {
+  test("the first screen catches a changed decision, and what you type wins over the example", async ({ page }) => {
     await page.goto("/workspace");
-    await expect(page.getByTestId("brand-splash")).toBeVisible();
-    await dismissOverlays(page);
-    await expect(page.getByTestId("home-screen")).toBeVisible();
+    const line = page.getByLabel("Write a line in the sample log");
+    await line.fill("Raise the request timeout to 30 seconds");
+    await page.getByRole("button", { name: "Yes, replace it" }).click();
+    const old = page.locator(".lg-lines .is-old");
+    await expect(old).toContainText("Request timeout is 5 seconds");
+    await expect(old).toContainText("now “Raise the request timeout to 30 seconds”");
+    await expect(line).toHaveValue("");
+    await line.fill("Logs were missing for 2 days");
+    await expect(page.getByRole("button", { name: "Yes, replace it" })).toHaveCount(0);
+  });
 
-    // A full reload must play the splash again. it is not a once-per-session toll.
-    await page.reload();
-    await expect(page.getByTestId("brand-splash")).toBeVisible();
-    await page.getByTestId("brand-splash").waitFor({ state: "detached" });
+  test("your own log is within reach: right after the first screen, not at the end of a tour", async ({ page }) => {
+    await page.goto("/workspace");
+    await expect(page.getByLabel("Entry text")).toBeVisible();
+    const top = await page.getByLabel("Entry text").evaluate((el) => el.getBoundingClientRect().top + scrollY);
+    expect(top).toBeLessThan(page.viewportSize()!.height * 2);
   });
 
   test("pasting text moves the visitor into the workbench", async ({ page }) => {
     await page.goto("/workspace");
-    await dismissOverlays(page);
 
     await page.getByRole("button", { name: /Paste text/ }).click();
     await page
@@ -138,14 +133,12 @@ test.describe("home screen", () => {
   test("the wordmark returns to the start", async ({ page }) => {
     await enterWorkbench(page);
     await page.getByRole("button", { name: "memoRABLE home" }).click();
-    await page.getByTestId("brand-splash").waitFor({ state: "detached" });
     await expect(page.getByTestId("home-screen")).toBeVisible();
     await expect(page.locator(".shell")).toHaveCount(0);
   });
 
   test("counts what this browser has done, and says where the count lives", async ({ page }) => {
     await page.goto("/workspace");
-    await dismissOverlays(page);
 
     // A first visit has nothing to report, and three zeros are worse than silence.
     await expect(page.getByTestId("local-tally")).toHaveCount(0);
@@ -153,7 +146,6 @@ test.describe("home screen", () => {
     await page.getByRole("button", { name: "Open a sample brief" }).click();
     await page.locator(".shell").waitFor();
     await page.getByRole("button", { name: "memoRABLE home" }).click();
-    await page.getByTestId("brand-splash").waitFor({ state: "detached" });
 
     const tally = page.getByTestId("local-tally");
     await expect(tally).toContainText("1 document remembered · 6 memories");
@@ -163,7 +155,6 @@ test.describe("home screen", () => {
   test("has no critical or serious accessibility violations", async ({ page }) => {
     const { AxeBuilder } = await import("@axe-core/playwright");
     await page.goto("/workspace");
-    await dismissOverlays(page);
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => v.impact === "critical" || v.impact === "serious");
     expect(serious, JSON.stringify(serious, null, 2)).toEqual([]);
@@ -390,7 +381,7 @@ test.describe("source-backed entry and AI request contract", () => {
       outgoing = route.request().postDataJSON();
       await route.fulfill({status:503,json:{ok:false,message:"Test provider unavailable; local result unchanged."}});
     });
-    await page.goto("/workspace"); await dismissOverlays(page);
+    await page.goto("/workspace");
     await page.getByLabel("Choose a PDF, JSON, Markdown or text file").setInputFiles(`tests/fixtures/archetypes/${id}.md`);
     await expect(page.locator(".shell")).toBeVisible();
     await openMobileTab(page,"Bring",isMobile);
@@ -407,7 +398,7 @@ test.describe("source-backed entry and AI request contract", () => {
   test("a slow sample cannot replace a later pasted document",async({page})=>{
     let release!:()=>void; const delayed=new Promise<void>(r=>{release=r});
     await page.route("**/examples/sample-invoice.md",async route=>{await delayed;try{await route.fulfill({body:"# Old sample invoice"})}catch{}});
-    await page.goto("/workspace"); await dismissOverlays(page);
+    await page.goto("/workspace");
     await page.getByRole("button",{name:"Open this sample",exact:true}).click();
     await page.getByText("Paste text",{exact:true}).click();
     await page.getByRole("textbox",{name:"Paste JSON, Markdown or plain text"}).fill("# Newer user source\n\n## Signals\n- Revenue: $42");

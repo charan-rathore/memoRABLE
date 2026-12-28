@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createAsyncOperation } from "../async-operation";
 import type { Diagnostic } from "@/reliability/diagnostics";
@@ -10,9 +11,8 @@ import { BrandMark } from "../ui/brand-mark";
 import { TodayApp } from "../today/today-app";
 import { HeroRecall } from "./hero-recall";
 import { SearchProof } from "./story";
-import { StoriesTeaser } from "./stories-teaser";
-import { FindChapter, HeroChapter, NextChapter, NumberChapter, WriteChapter } from "./chapters";
-import "./chapters.css";
+import { LogHero } from "./log-hero";
+import "./log-hero.css";
 import "../today/today.css";
 import "./landing.css";
 import { formatBytes, readTextFileWithProgress } from "../import/read-file";
@@ -47,7 +47,6 @@ export function HomeScreen({
   errors,
   onImport,
   onUseExample,
-  onReplayBrand,
   understanding,
   fileOperations,
 }: {
@@ -62,7 +61,6 @@ export function HomeScreen({
     },
   ) => void | Promise<void>;
   onUseExample: (id: "atlas-json" | "atlas-notes") => void;
-  onReplayBrand?: () => void;
   understanding?: { stage: ImportStage; percent: number } | null;
   /** Workbench owns PDF refinement across the home-to-workbench transition. */
   fileOperations?: ReturnType<typeof createAsyncOperation>;
@@ -220,30 +218,28 @@ export function HomeScreen({
   };
 
   return (
-    <main className="home lp" data-testid="home-screen">
+    <main className="home lp" id="top" data-testid="home-screen">
       <nav className="lp-nav" aria-label="Site">
-        <button type="button" className="home-brand lp-brand" onClick={onReplayBrand} aria-label="memoRABLE: play the brand moment again">
+        <a className="home-brand lp-brand" href="#top" aria-label="memoRABLE, back to top">
           <BrandMark size={26} />
           <span className="home-word">memo<b>RABLE</b></span>
-        </button>
+        </a>
         <div className="lp-links">
-          <a href="#write">How it works</a>
+          <a href="#workspace">Your log</a>
           <a href="#find">Search</a>
-          <a href="#briefs">Briefs</a>
-          <a href="#stories">Stories</a>
+          <a href="#briefs">Documents</a>
         </div>
-        <button type="button" className="lp-cta" onClick={openWorkspace}>Open your workspace</button>
+        <a className="lp-source" href="https://github.com/charan-rathore/memoRABLE">GitHub</a>
       </nav>
 
-      <HeroChapter onOpenWorkspace={openWorkspace} />
-      <WriteChapter />
-      <FindChapter />
-      <NextChapter />
-      <NumberChapter />
-      <div id="proof" className="lp-section"><SearchProof /></div>
-      <div id="try"><HeroRecall onOpenWorkspace={openWorkspace} /></div>
+      <LogHero onStart={openWorkspace} />
 
-      <StoriesTeaser />
+      <section id="workspace" className="lp-workspace" aria-label="Your workspace">
+        <TodayApp embedded />
+      </section>
+
+      <div id="find"><HeroRecall onOpenWorkspace={openWorkspace} /></div>
+      <div id="proof" className="lp-section"><SearchProof /></div>
 
       <section id="briefs" className="lp-section lp-briefs" aria-labelledby="briefs-h">
         <div className="home-entry-grid">
@@ -251,7 +247,7 @@ export function HomeScreen({
             <h2 id="briefs-h" className="st-h">Turn a document into a brief you can forward.</h2>
             <p className="st-lede home-sub">
               Bring a report, RFC, research paper or meeting notes. memoRABLE reads it on this device and lays out the claims, numbers and risks, each linked to the passage it came from.
-              Export it as an email, a web page or a document.
+              Export it as an email, a web page or a document. You can also <Link href="/story">scroll through it as a story</Link>.
             </p>
 
             {understanding ? (
@@ -395,10 +391,6 @@ export function HomeScreen({
             </ul>
           </div>
         )}
-      </section>
-
-      <section id="workspace" className="lp-workspace" aria-label="Your workspace">
-        <TodayApp embedded />
       </section>
 
       <footer className="lp-foot">

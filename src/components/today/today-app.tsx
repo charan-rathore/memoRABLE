@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LetterPrompt } from "./letter-prompt";
 import type { Entry } from "@/daily/types";
-import { CaptureLoop } from "./capture-loop";
 import { Composer } from "./composer";
 import { dayKey, formatMs } from "./compose";
 import { EntryStream } from "./entry-stream";
@@ -86,6 +85,8 @@ export function TodayApp({ embedded = false }: { embedded?: boolean } = {}) {
 
   const todayKey = now ? dayKey(now.toISOString()) : "";
   const todayCount = entries.filter((e) => dayKey(e.createdAt) === todayKey).length;
+  // Next and Review have nothing to say about an empty log.
+  const tabs = entries.length ? TABS : TABS.slice(0, 2);
   const openTasks = entries.filter((e) => e.kind === "task" && (e.task === "open" || e.task === "accepted")).length;
   const last = engine?.receipts.at(-1);
 
@@ -101,7 +102,7 @@ export function TodayApp({ embedded = false }: { embedded?: boolean } = {}) {
       </header>
       {embedded && (
         <nav className="td-tabs" aria-label="Sections">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button key={t.id} type="button" className={tab === t.id ? "is-on" : ""} aria-current={tab === t.id ? "page" : undefined} onClick={() => setTab(t.id)}>{t.label}</button>
           ))}
         </nav>
@@ -125,7 +126,7 @@ export function TodayApp({ embedded = false }: { embedded?: boolean } = {}) {
             <>
               <LetterPrompt engine={engine} run={run} onAnnounce={say} onHandle={openHandle} />
               <Composer engine={engine} rev={rev} run={run} inputRef={composerRef} prefill={prefill} onSaved={(m, id) => { say(m); flash(id); }} />
-              {entries.length === 0 ? <CaptureLoop /> : (
+              {entries.length > 0 && (
                 <EntryStream engine={engine} entries={entries} run={run} flashId={flashId} onReplace={replace} onAnnounce={say} onHandle={openHandle} />
               )}
             </>
@@ -135,11 +136,15 @@ export function TodayApp({ embedded = false }: { embedded?: boolean } = {}) {
         <aside className="td-col td-col-side" aria-label="Next, recall and review">
           {engine && (
             <>
-              <div data-pane="next"><NextPanel engine={engine} rev={rev} run={run} onAnnounce={say} onHandle={openHandle} /></div>
-              <div data-pane="next"><StillTruePanel engine={engine} rev={rev} run={run} onAnnounce={say} onReplace={replace} onHandle={openHandle} /></div>
+              {entries.length > 0 && <>
+                <div data-pane="next"><NextPanel engine={engine} rev={rev} run={run} onAnnounce={say} onHandle={openHandle} /></div>
+                <div data-pane="next"><StillTruePanel engine={engine} rev={rev} run={run} onAnnounce={say} onReplace={replace} onHandle={openHandle} /></div>
+              </>}
               <div data-pane="recall"><RecallPanel engine={engine} rev={rev} query={query} setQuery={setQuery} inputRef={searchRef} onHandle={openHandle} repo={repo} /></div>
-              <div data-pane="review"><ReviewPanel engine={engine} rev={rev} /></div>
-              <div data-pane="review"><LookBackPanel engine={engine} rev={rev} onHandle={openHandle} /></div>
+              {entries.length > 0 && <>
+                <div data-pane="review"><ReviewPanel engine={engine} rev={rev} /></div>
+                <div data-pane="review"><LookBackPanel engine={engine} rev={rev} onHandle={openHandle} /></div>
+              </>}
             </>
           )}
         </aside>
@@ -156,7 +161,7 @@ export function TodayApp({ embedded = false }: { embedded?: boolean } = {}) {
 
       {!embedded && (
         <nav className="td-tabs" aria-label="Sections">
-          {TABS.map((t) => (
+          {tabs.map((t) => (
             <button key={t.id} type="button" className={tab === t.id ? "is-on" : ""} aria-current={tab === t.id ? "page" : undefined} onClick={() => setTab(t.id)}>{t.label}</button>
           ))}
         </nav>

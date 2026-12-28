@@ -5,7 +5,7 @@
 .lg-start { margin-top: 18px; height: 44px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: var(--on-ink); font: 560 15px/1 var(--sans); letter-spacing: -0.01em; }
 .lg-start:hover { background: #dcdce1; }
 
-.lg-cords { display: block; width: 100%; height: 252px; margin-top: clamp(10px, 2vh, 22px); touch-action: pan-y; cursor: grab; font-family: var(--sans); }
+.lg-depth { display: block; width: 100vw; margin: clamp(2px, 1vh, 10px) calc(50% - 50vw) 0; height: 316px; pointer-events: none; font-family: var(--sans); }
 .lg-page { --row: 54px; }
 .lg-new, .lg-lines li { display: grid; grid-template-columns: 64px 12px minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
 .lg-day { font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -42,7 +42,7 @@
   .lg-top { grid-template-columns: 1fr; gap: 16px; }
   .lg-say p { font-size: 16px; }
   .lg-page { --row: 66px; }
-  .lg-cords { height: 186px; margin-top: 16px; }
+  .lg-depth { height: 220px; }
   .lg-new, .lg-lines li { padding: 0 14px; column-gap: 10px; }
   .lg-new { grid-template-columns: 12px minmax(0, 1fr) auto; height: 60px; }
   .lg-new .lg-day { display: none; }

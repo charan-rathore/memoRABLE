@@ -6,7 +6,7 @@ import { stem } from "@/daily/lexical";
 import { highlight } from "../today/compose";
 import { Glyph } from "../today/glyph";
 import type { EntryKind } from "@/daily/types";
-import { LogCords } from "./log-cords";
+import { LogDepth } from "./log-depth";
 
 type Line = { id: number; ago: number; day: string; kind: EntryKind; text: string; why: string; replacedBy?: string };
 
@@ -17,7 +17,6 @@ const SAMPLE: Line[] = [
   { id: 3, ago: 39, day: "19 Nov", kind: "decided", text: "Use npm in the monorepo", why: "one less tool to install" },
   { id: 2, ago: 51, day: "7 Nov", kind: "decided", text: "Store sessions in Redis", why: "we already run it for the queue" },
 ];
-const KNOWN = SAMPLE.map((l): [number, EntryKind] => [l.ago, l.kind]);
 const TRY = ["Sessions move to Postgres", "Raise the request timeout to 30 seconds", "Use pnpm in the monorepo"];
 
 function clashIn(lines: Line[], text: string) {
@@ -94,7 +93,7 @@ export function LogHero({ onStart }: { onStart: () => void }) {
         </div>
       </div>
 
-      <LogCords known={KNOWN} found={found && found.line.ago ? found.line.ago : null} gone={gone} typed={typed.length} />
+      <LogDepth text={typed} found={found && found.line.ago ? found.line.ago : null} gone={gone} />
 
       <div className="lg-page">
         <form className="lg-new" onSubmit={(e) => { e.preventDefault(); if (!found) save(); }}>
@@ -150,7 +149,7 @@ export function LogHero({ onStart }: { onStart: () => void }) {
             </li>
           ))}
         </ol>
-        <p className="lg-foot">A sample log. Each cord is a day and each knot is a line, the way the Inca kept records on khipu. Pull one. Yours starts empty and stays in this browser.</p>
+        <p className="lg-foot">A sample log. Behind the box is everything written before it, fading by the same forgetting curve that decides when memoRABLE asks you about a line again. Yours starts empty and stays in this browser.</p>
       </div>
     </section>
   );
